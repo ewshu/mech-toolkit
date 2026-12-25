@@ -8,7 +8,12 @@ import NotBuilt from '@/pages/NotBuilt'
 import NotFound from '@/pages/NotFound'
 
 // Loaded only when opened, so the home page doesn't download the unit and equation libraries
-const built = { '/solver/beam': lazy(() => import('@/pages/Beam')) }
+const built = {
+  '/solver/bolts': lazy(() => import('@/pages/Bolts')),
+  '/solver/beam': lazy(() => import('@/pages/Beam')),
+  '/solver/bearings': lazy(() => import('@/pages/Bearings')),
+  '/solver/thermal': lazy(() => import('@/pages/Thermal')),
+}
 
 export default function App() {
   return (

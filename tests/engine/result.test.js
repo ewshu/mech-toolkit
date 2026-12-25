@@ -6,7 +6,7 @@ const valid = {
   inputs: [item('Length', 'L', 0.5, 'length')],
   equations: ['\\Delta L = \\alpha L \\Delta T'],
   outputs: [primary('Growth', '\\Delta L', 0.00069, 'length')],
-  references: ["Shigley's Mechanical Engineering Design, ch. 3"],
+  references: ["OpenStax, University Physics Volume 2, section 1.3"],
 }
 
 test('has every field in BUILD_SPEC section 4.2', () => {

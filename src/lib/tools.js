@@ -5,13 +5,13 @@ export const calculators = [
     path: '/solver/bolts',
     title: 'Bolt preload and torque',
     subtitle: 'Preload, tightening torque, and joint separation',
-    reference: 'Shigley ch. 8',
+    reference: 'ISO 898-1, SAE J429',
   },
   {
     path: '/solver/beam',
     title: 'Beam deflection and stress',
     subtitle: 'Deflection, bending stress, and safety factor',
-    reference: 'Shigley Table A-9',
+    reference: 'AWC Design Aid 6',
   },
   {
     path: '/solver/bearings',
@@ -29,13 +29,13 @@ export const calculators = [
     path: '/solver/springs',
     title: 'Helical compression springs',
     subtitle: 'Rate, shear stress, solid height, and buckling',
-    reference: 'Shigley ch. 10',
+    reference: 'ASTM A228',
   },
   {
     path: '/solver/thermal',
     title: 'Thermal expansion',
     subtitle: 'Free growth, constrained stress, and mismatch',
-    reference: 'Shigley ch. 3',
+    reference: 'OpenStax Physics 2',
   },
 ]
 

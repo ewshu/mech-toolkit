@@ -4,6 +4,8 @@ import { checkAtLeast, checkAtMost, createResult, item, primary, textItem } from
 
 const { PI } = Math
 
+const reference = (figure) => `American Wood Council, Design Aid No. 6, Beam Design Formulas with Shear and Moment Diagrams (2005), figure ${figure}`
+
 // `load` is P (a point load, N) or w (a uniform load, N/m).
 // `deflection(x)` is the elastic curve times EI, for x from the left end; fixed ends are on the left.
 export const beamCases = {
@@ -15,6 +17,7 @@ export const beamCases = {
     maxDeflection: (P, L) => (P * L ** 3) / 3,
     maxMoment: (P, L) => P * L,
     deflection: (P, L, x) => (P * x ** 2 * (3 * L - x)) / 6,
+    reference: reference(13),
     equations: ['\\delta_{max} = \\frac{P L^3}{3 E I}', 'M_{max} = P L'],
   },
   'cantilever-uniform': {
@@ -25,6 +28,7 @@ export const beamCases = {
     maxDeflection: (w, L) => (w * L ** 4) / 8,
     maxMoment: (w, L) => (w * L ** 2) / 2,
     deflection: (w, L, x) => (w * x ** 2 * (x ** 2 + 6 * L ** 2 - 4 * L * x)) / 24,
+    reference: reference(12),
     equations: ['\\delta_{max} = \\frac{w L^4}{8 E I}', 'M_{max} = \\frac{w L^2}{2}'],
   },
   'ss-center': {
@@ -38,6 +42,7 @@ export const beamCases = {
       const a = Math.min(x, L - x) // the curve is symmetric about midspan
       return (P * a * (3 * L ** 2 - 4 * a ** 2)) / 48
     },
+    reference: reference(7),
     equations: ['\\delta_{max} = \\frac{P L^3}{48 E I}', 'M_{max} = \\frac{P L}{4}'],
   },
   'ss-uniform': {
@@ -48,6 +53,7 @@ export const beamCases = {
     maxDeflection: (w, L) => (5 * w * L ** 4) / 384,
     maxMoment: (w, L) => (w * L ** 2) / 8,
     deflection: (w, L, x) => (w * x * (L ** 3 - 2 * L * x ** 2 + x ** 3)) / 24,
+    reference: reference(1),
     equations: ['\\delta_{max} = \\frac{5 w L^4}{384 E I}', 'M_{max} = \\frac{w L^2}{8}'],
   },
 }
@@ -166,7 +172,7 @@ export function solveBeam(inputs) {
     checks: [],
     warnings: [],
     notes: ['Assumes a straight, uniform beam and small deflections. Self-weight and shear deflection are not included.'],
-    references: ["Shigley's Mechanical Engineering Design, Table A-9 (beam deflection)"],
+    references: [beam.reference],
     diagram: {
       type: 'beam',
       load: beam.load,

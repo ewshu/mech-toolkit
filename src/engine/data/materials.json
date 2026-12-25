@@ -9,49 +9,67 @@
     "cda-c360": { "title": "Copper Development Association, C36000 alloy data", "url": "https://alloys.copper.org/alloy/C36000" },
     "delrin-grades": { "title": "Delrin Product Reference Guide, North America (2024)", "url": "https://www.delrin.com/wp-content/uploads/2024/06/Delrin-Product-Reference-Guide-NA-FNL.pdf" },
     "delrin-design": { "title": "DuPont, Delrin acetal resin Design Guide, Module III, 230323C (95.1) (archived 2006-05-16)", "url": "https://web.archive.org/web/20060516093643/http://plastics.dupont.com/plastics/pdflit/americas/delrin/230323c.pdf" },
-    "shigley-ch3": { "title": "Shigley's Mechanical Engineering Design, ch. 3, table of coefficients of thermal expansion" },
+    "delrin-2006": { "title": "DuPont, Delrin Product and Property Guide (2006) (archived 2011-05-10)", "url": "https://web.archive.org/web/20110510215324/http://plastics.dupont.com/plastics/pdflit/americas/delrin/DELRIN_Prod_Prop_11_06.pdf" },
+    "astm-b16": { "title": "ASTM B16-85, Free-Cutting Brass Rod, Bar and Shapes for Use in Screw Machines", "url": "https://archive.org/details/gov.law.astm.b16.1985" },
+    "azom-1018": { "title": "AZoM, AISI 1018 Carbon Steel (UNS G10180)", "url": "https://www.azom.com/article.aspx?ArticleID=9138" },
+    "mif-1018": { "title": "MakeItFrom, SAE-AISI 1018 (G10180) Carbon Steel", "url": "https://www.makeitfrom.com/material-properties/SAE-AISI-1018-G10180-Carbon-Steel" },
+    "mif-a228": { "title": "MakeItFrom, ASTM A228 (SWP-A, K08500) Music Wire", "url": "https://makeitfrom.com/material-properties/ASTM-A228-SWP-A-K08500-Music-Wire" },
+    "ovako-42crmo4": { "title": "Ovako, 42CrMo4 material data sheet (3 February 2026)", "url": "https://www.ovako.com/media/165/42crmo4.pdf" },
     "isotropic": { "title": "Calculated from the other two elastic constants with E = 2G(1 + ν)" }
   },
   "materials": [
     {
       "id": "1018-cd",
-      "name": "1018 steel, cold drawn",
+      "name": "1018 cold-drawn steel (spec and size not stated)",
       "verified": false,
       "E": { "value": 200, "unit": "GPa", "source": "matweb-1018" },
       "G": { "value": 78, "unit": "GPa", "source": "matweb-1018" },
       "nu": { "value": 0.29, "unit": "", "source": "matweb-1018" },
-      "alpha": { "value": 10.8, "unit": "ppm/K", "source": "shigley-ch3", "where": "carbon steel", "range": "mean, 0 to 100 °C" },
+      "alpha": { "value": 12, "unit": "ppm/K", "source": "mif-1018", "check": "MakeItFrom rounds to two significant figures. Cross-check: [AmesWeb](https://amesweb.info/Materials/Linear_Thermal_Expansion_Coefficient_of_Steel.aspx) lists 11.7 × 10⁻⁶/K for annealed 1020, 0 to 100 °C." },
       "density": { "value": 7.87, "unit": "g/cm^3", "source": "matweb-1018" },
-      "yield": { "value": 370, "unit": "MPa", "basis": "typical", "appliesTo": "cold-drawn stock, size not stated", "source": "matweb-1018" },
+      "yield": { "value": 370, "unit": "MPa", "basis": "typical", "appliesTo": "cold-drawn stock, size not stated", "source": "azom-1018", "check": "Cross-check: [Online Metals](https://www.onlinemetals.com/en/buy/carbon-steel/0-125-x-0-5-carbon-steel-rectangle-bar-1018-cold-finish/pid/4802) lists 54 ksi (372 MPa) for cold-finished bar." },
       "note": "Hot-rolled 1018 has a much lower yield strength."
     },
     {
       "id": "4140-b7",
-      "name": "4140 steel, quenched and tempered to ASTM A193 Grade B7",
+      "name": "4140 Q&T bolting steel (ASTM A193 B7, up to 2.5 in)",
       "verified": false,
       "E": { "value": 29000, "unit": "ksi", "source": "mil-hdbk-5j", "where": "Table 2.3.1.0(g2), p. 2-25" },
       "G": { "value": 11000, "unit": "ksi", "source": "mil-hdbk-5j", "where": "Table 2.3.1.0(g2), p. 2-25" },
       "nu": { "value": 0.32, "unit": "", "source": "mil-hdbk-5j", "where": "Table 2.3.1.0(g2), p. 2-25" },
       "alpha": { "value": 12.2, "unit": "ppm/K", "source": "azom-4140", "range": "mean, 0 to 100 °C" },
       "density": { "value": 0.283, "unit": "lb/in^3", "source": "mil-hdbk-5j", "where": "Table 2.3.1.0(g2), p. 2-25" },
-      "yield": { "value": 105, "unit": "ksi", "basis": "minimum", "appliesTo": "bar up to 2.5 in diameter", "source": "portland-a193", "where": "mechanical properties table, Grade B7" },
-      "note": "A lower tempering temperature gives a higher yield strength, so check the heat treatment on your drawing."
+      "yield": { "value": 105, "unit": "ksi", "basis": "minimum", "appliesTo": "Grade B7 up to 2.5 in diameter", "source": "portland-a193", "where": "mechanical properties table, Grade B7" },
+      "note": "Other 4140 heat treatments have other yield strengths, so check the condition on your drawing."
+    },
+    {
+      "id": "4140-qt-round",
+      "name": "42CrMo4 / 4140 Q&T round bar, 25–40 mm",
+      "verified": false,
+      "E": { "value": 210, "unit": "GPa", "source": "ovako-42crmo4", "where": "other properties" },
+      "G": { "value": 80, "unit": "GPa", "source": "ovako-42crmo4", "where": "other properties" },
+      "nu": { "value": 0.3, "unit": "", "source": "ovako-42crmo4", "where": "other properties" },
+      "alpha": { "value": 12, "unit": "ppm/K", "source": "ovako-42crmo4", "where": "other properties", "range": "mean, 20 to 300 °C" },
+      "density": { "value": 7800, "unit": "kg/m^3", "source": "ovako-42crmo4", "where": "other properties" },
+      "yield": { "value": 750, "unit": "MPa", "basis": "minimum", "appliesTo": "+QT round bar, 25 mm to under 40 mm", "source": "ovako-42crmo4", "where": "mechanical properties, variants 6082 and 327A, +QT" },
+      "tensile": { "min": 1000, "max": 1200, "unit": "MPa", "source": "ovako-42crmo4", "where": "mechanical properties, variants 6082 and 327A, +QT" },
+      "note": "Larger bar is weaker: the yield minimum is 650 MPa from 40 mm and 550 MPa from 100 mm."
     },
     {
       "id": "304-annealed",
-      "name": "304 stainless steel, annealed",
+      "name": "304 annealed sheet and plate (ASTM A240)",
       "verified": false,
-      "E": { "value": 29000, "unit": "ksi", "source": "mil-hdbk-5j", "where": "Table 2.7.1.0(b), p. 2-223" },
-      "G": { "value": 11200, "unit": "ksi", "source": "mil-hdbk-5j", "where": "Table 2.7.1.0(b), p. 2-223" },
+      "E": { "value": 193, "unit": "GPa", "source": "azom-304", "where": "physical properties table" },
+      "G": { "value": 76, "unit": "GPa", "source": "isotropic" },
       "nu": { "value": 0.27, "unit": "", "source": "mil-hdbk-5j", "where": "Table 2.7.1.0(b), p. 2-223" },
       "alpha": { "value": 17.2, "unit": "ppm/K", "source": "azom-304", "where": "physical properties table", "range": "mean, 0 to 100 °C" },
-      "density": { "value": 0.286, "unit": "lb/in^3", "source": "mil-hdbk-5j", "where": "Table 2.7.1.0(b), p. 2-223" },
-      "yield": { "value": 30, "unit": "ksi", "basis": "minimum", "appliesTo": "sheet and strip up to 0.187 in, across the rolling direction", "source": "mil-hdbk-5j", "where": "Table 2.7.1.0(b), p. 2-223" },
-      "note": "The same table gives 26 ksi along the rolling direction. Cold-worked 304 is stronger."
+      "density": { "value": 8000, "unit": "kg/m^3", "source": "azom-304", "where": "physical properties table" },
+      "yield": { "value": 205, "unit": "MPa", "basis": "minimum", "appliesTo": "annealed sheet, plate, and coil to ASTM A240", "source": "azom-304", "where": "Table 2, mechanical properties" },
+      "note": "Bar and pipe have their own specifications. Cold-worked 304 is stronger."
     },
     {
       "id": "6061-t6",
-      "name": "6061-T6 and T651 aluminum, rolled or cold-finished bar",
+      "name": "6061-T6 bar (AMS-QQ-A-225/8, up to 8 in)",
       "verified": false,
       "E": { "value": 9900, "unit": "ksi", "source": "mil-hdbk-5j", "where": "Table 3.6.2.0(d), p. 3-269" },
       "G": { "value": 3800, "unit": "ksi", "source": "mil-hdbk-5j", "where": "Table 3.6.2.0(d), p. 3-269" },
@@ -63,7 +81,7 @@
     },
     {
       "id": "7075-t6",
-      "name": "7075-T6 and T651 aluminum, rolled or cold-finished bar",
+      "name": "7075-T6 bar (up to 4 in)",
       "verified": false,
       "E": { "value": 10300, "unit": "ksi", "source": "mil-hdbk-5j", "where": "Table 3.7.6.0(d), p. 3-380" },
       "G": { "value": 3900, "unit": "ksi", "source": "mil-hdbk-5j", "where": "Table 3.7.6.0(d), p. 3-380" },
@@ -75,7 +93,7 @@
     },
     {
       "id": "ti-6al-4v",
-      "name": "Ti-6Al-4V titanium, annealed bar (AMS 4928)",
+      "name": "Ti-6Al-4V annealed bar (AMS 4928, up to 4 in)",
       "verified": false,
       "E": { "value": 16900, "unit": "ksi", "source": "mil-hdbk-5j", "where": "Table 5.4.1.0(c1), p. 5-54" },
       "G": { "value": 6200, "unit": "ksi", "source": "mil-hdbk-5j", "where": "Table 5.4.1.0(c1), p. 5-54" },
@@ -87,39 +105,39 @@
     },
     {
       "id": "c360-h02",
-      "name": "C360 brass, half-hard (H02) bar",
+      "name": "C360 half-hard (H02) rod (ASTM B16, up to 1 in)",
       "verified": false,
       "E": { "value": 14000, "unit": "ksi", "source": "cda-c360" },
       "G": { "value": 5300, "unit": "ksi", "source": "cda-c360" },
       "nu": { "value": 0.321, "unit": "", "source": "isotropic" },
       "alpha": { "value": 11.4, "unit": "ppm/degF", "source": "cda-c360", "range": "mean, 68 to 572 °F" },
       "density": { "value": 0.307, "unit": "lb/in^3", "source": "cda-c360" },
-      "yield": { "value": 17, "unit": "ksi", "basis": "minimum", "appliesTo": "bar, 1.5 in section", "source": "cda-c360", "where": "mechanical properties table, Bar H02" },
-      "note": "The same table lists 45 ksi as typical for 1 in half-hard rod."
+      "yield": { "value": 25, "unit": "ksi", "basis": "minimum", "appliesTo": "half-hard rod up to 1 in", "source": "astm-b16", "where": "Table 2, Rod, H02" },
+      "note": "The minimum drops to 20 ksi for rod over 1 in to 2 in, and 15 ksi above that. Rectangular bar has its own minimums."
     },
     {
       "id": "pom-h-delrin-500p",
-      "name": "Acetal homopolymer (POM-H), Delrin 500P NC010",
+      "name": "Delrin 500P NC010 acetal (POM-H), molded",
       "verified": false,
       "E": { "value": 3100, "unit": "MPa", "source": "delrin-grades", "where": "grade table, 500P NC010, ISO 527" },
       "G": { "value": 1.15, "unit": "GPa", "source": "isotropic" },
       "nu": { "value": 0.35, "unit": "", "source": "delrin-design", "where": "section on Poisson’s ratio, Delrin 500 at 23 °C" },
-      "alpha": { "value": 122, "unit": "ppm/K", "source": "delrin-design", "where": "Table 2, standard Delrin 500", "range": "mean, 29 to 60 °C" },
-      "density": { "value": 1.42, "unit": "g/cm^3", "source": "delrin-design", "where": "Table 2, standard Delrin 500" },
+      "alpha": { "value": 110, "unit": "ppm/K", "source": "delrin-2006", "where": "p. 3, 500P NC010, CLTE parallel and normal", "range": "mean, 23 to 55 °C" },
+      "density": { "value": 1.42, "unit": "g/cm^3", "source": "delrin-2006", "where": "p. 4, 500P NC010" },
       "yield": { "value": 71, "unit": "MPa", "basis": "typical", "appliesTo": "molded test bar at 23 °C", "source": "delrin-grades", "where": "grade table, 500P NC010, ISO 527" },
-      "note": "Stiffness and strength fall with temperature and with time under load. Below 29 °C the expansion coefficient is 104 × 10⁻⁶/K."
+      "note": "Stiffness and strength fall with temperature and with time under load. Expansion is about 100 × 10⁻⁶/K from −40 to 23 °C and 150 to 160 × 10⁻⁶/K from 55 to 100 °C."
     },
     {
       "id": "music-wire",
-      "name": "Music wire (ASTM A228), cold drawn",
+      "name": "Music wire, cold drawn (ASTM A228)",
       "verified": false,
       "E": { "value": 210, "unit": "GPa", "source": "matweb-a228" },
       "G": { "value": 80, "unit": "GPa", "source": "matweb-a228" },
       "nu": { "value": 0.313, "unit": "", "source": "matweb-a228" },
-      "alpha": { "value": 10.8, "unit": "ppm/K", "source": "shigley-ch3", "where": "carbon steel", "range": "mean, 0 to 100 °C" },
+      "alpha": { "value": 12, "unit": "ppm/K", "source": "mif-a228", "check": "MakeItFrom rounds to two significant figures." },
       "density": { "value": 7.8, "unit": "g/cm^3", "source": "matweb-a228" },
       "yield": null,
-      "note": "No yield is given because strength depends on wire diameter. G here is a general value: the spring calculator will use G by wire size from Shigley Table 10-5."
+      "note": "No yield is given because strength depends on wire diameter."
     }
   ]
 }

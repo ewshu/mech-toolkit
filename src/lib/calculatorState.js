@@ -2,8 +2,9 @@
 //
 // A calculator is described by:
 //   choices: { key: { default, options: [ids] } }
-//   fields:  { key: { quantity, default: { text, unit } } }
+//   fields:  { key: { label, quantity, default: { text, unit }, hint? } }
 //   visibleFields(choices): keys of the fields those choices use
+//   optional: keys of fields that may be left empty
 import { defaultUnit, fromSI, parseQuantity, quantities, toSI } from '@/engine/units'
 
 const NUMBER = /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i
@@ -12,6 +13,22 @@ const NUMBER = /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i
 export function readNumber(text) {
   const trimmed = text.trim()
   return NUMBER.test(trimmed) && Number.isFinite(Number(trimmed)) ? Number(trimmed) : null
+}
+
+// The visible inputs in SI for the engine, and a message for each field that can't be used.
+// `validate` is the engine's own check, given the same inputs.
+export function readInputs(spec, { choices, fields }, validate) {
+  const inputs = { ...choices }
+  const errors = {}
+  for (const key of spec.visibleFields(choices)) {
+    const { text, unit } = fields[key]
+    if (text.trim() === '' && spec.optional?.includes(key)) continue
+    const value = readNumber(text)
+    if (value === null) errors[key] = text.trim() === '' ? 'Enter a value' : 'Enter a number, such as 10 or 2.5'
+    else inputs[key] = toSI(value, unit, spec.fields[key].quantity)
+  }
+  // The engine would also flag the fields that couldn't be read, so its messages go underneath
+  return { inputs, errors: { ...validate(inputs), ...errors } }
 }
 
 // Enough digits that converting there and back returns what was typed

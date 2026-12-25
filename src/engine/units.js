@@ -25,6 +25,8 @@ export const quantities = {
   expansion: { si: '1/K', metric: 'ppm/K', imperial: 'ppm/degF', units: ['1/K', 'ppm/K', '1/degF', 'ppm/degF'] },
   time: { si: 's', metric: 'hour', imperial: 'hour', units: ['s', 'minute', 'hour'] },
   speed: { si: 'rad/s', metric: 'rpm', imperial: 'rpm', units: ['rad/s', 'rpm'] },
+  // Bearing life is quoted in millions of revolutions, so that is the base unit here
+  revolutions: { si: 'Mrev', metric: 'Mrev', imperial: 'Mrev', units: ['Mrev'] },
 }
 
 // Units mathjs doesn't know by our name, as [mathjs expression, scale]
@@ -61,6 +63,7 @@ const labels = {
   'ppm/K': '×10⁻⁶/K',
   '1/degF': '1/°F',
   'ppm/degF': '×10⁻⁶/°F',
+  Mrev: 'million rev',
   minute: 'min',
   hour: 'h',
 }

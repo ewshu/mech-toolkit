@@ -1,0 +1,110 @@
+{
+  "sources": {
+    "iso898": { "title": "IS 1367-3:2002, identical to ISO 898-1:1999", "url": "https://law.resource.org/pub/in/bis/S01/is.1367.3.2002.pdf" },
+    "iso262": { "title": "IS 4218-4:2001, identical to ISO 262:1998", "url": "https://law.resource.org/pub/in/bis/S01/is.4218.4.2001.pdf" },
+    "j429": { "title": "Portland Bolt, SAE J429", "url": "https://www.portlandbolt.com/technical/specifications/sae-j429/" },
+    "unbrako": { "title": "Unbrako Engineering Guide", "url": "https://unbrako.com/images/downloads/engguide.pdf" },
+    "rp1228": { "title": "NASA RP-1228, Fastener Design Manual (1990)", "url": "https://ntrs.nasa.gov/citations/19900009424" }
+  },
+  "verified": false,
+  "classes": [
+    {
+      "id": "8.8",
+      "name": "Class 8.8",
+      "thread": "metric",
+      "unit": "MPa",
+      "smallest": 1.6,
+      "proof": [
+        { "upTo": 16, "value": 580 },
+        { "upTo": 39, "value": 600 }
+      ],
+      "source": "iso898",
+      "where": "Table 3, stress under proof load"
+    },
+    {
+      "id": "10.9",
+      "name": "Class 10.9",
+      "thread": "metric",
+      "unit": "MPa",
+      "smallest": 1.6,
+      "proof": [
+        { "upTo": 39, "value": 830 }
+      ],
+      "source": "iso898",
+      "where": "Table 3, stress under proof load"
+    },
+    {
+      "id": "12.9",
+      "name": "Class 12.9",
+      "thread": "metric",
+      "unit": "MPa",
+      "smallest": 1.6,
+      "proof": [
+        { "upTo": 39, "value": 970 }
+      ],
+      "source": "iso898",
+      "where": "Table 3, stress under proof load"
+    },
+    {
+      "id": "sae5",
+      "name": "SAE grade 5",
+      "thread": "unified",
+      "unit": "ksi",
+      "smallest": 0.25,
+      "proof": [
+        { "upTo": 1, "value": 85 },
+        { "upTo": 1.5, "value": 74 }
+      ],
+      "source": "j429",
+      "where": "mechanical requirements table, proof load"
+    },
+    {
+      "id": "sae8",
+      "name": "SAE grade 8",
+      "thread": "unified",
+      "unit": "ksi",
+      "smallest": 0.25,
+      "proof": [
+        { "upTo": 1.5, "value": 120 }
+      ],
+      "source": "j429",
+      "where": "mechanical requirements table, proof load"
+    }
+  ],
+  "coarsePitches": {
+    "source": "iso262",
+    "where": "Table 1, coarse pitch",
+    "sizes": [
+      { "d": 1.6, "p": 0.35 },
+      { "d": 1.8, "p": 0.35 },
+      { "d": 2, "p": 0.4 },
+      { "d": 2.5, "p": 0.45 },
+      { "d": 3, "p": 0.5 },
+      { "d": 3.5, "p": 0.6 },
+      { "d": 4, "p": 0.7 },
+      { "d": 5, "p": 0.8 },
+      { "d": 6, "p": 1 },
+      { "d": 7, "p": 1 },
+      { "d": 8, "p": 1.25 },
+      { "d": 10, "p": 1.5 },
+      { "d": 12, "p": 1.75 },
+      { "d": 14, "p": 2 },
+      { "d": 16, "p": 2 },
+      { "d": 18, "p": 2.5 },
+      { "d": 20, "p": 2.5 },
+      { "d": 22, "p": 2.5 },
+      { "d": 24, "p": 3 },
+      { "d": 27, "p": 3 },
+      { "d": 30, "p": 3.5 },
+      { "d": 33, "p": 3.5 },
+      { "d": 36, "p": 4 },
+      { "d": 39, "p": 4 }
+    ]
+  },
+  "nutFactors": [
+    { "K": 0.2, "condition": "As-received steel bolts in steel holes", "source": "unbrako", "where": "p. 62" },
+    { "K": 0.15, "condition": "Cadmium-plated steel bolts", "source": "unbrako", "where": "p. 62" },
+    { "K": 0.28, "condition": "Zinc-plated steel bolts", "source": "unbrako", "where": "p. 62" },
+    { "K": 0.133, "condition": "Friction coefficient of 0.10 at the threads and head", "source": "rp1228", "where": "Table VI, p. 18" }
+  ]
+}

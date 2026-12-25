@@ -30,26 +30,29 @@ afterEach(() => {
 test.each([
   ['#/', 'Calculators and tolerance stack-ups for mechanical design.'],
   ['#/about', 'About'],
-  ['#/solver/bolts', 'Bolt preload and torque'],
+  ['#/solver/fits', 'Limits and fits'],
   ['#/nowhere', 'Page not found'],
 ])('%s renders', async (hash, heading) => {
   open(hash)
   expect(await screen.findByRole('heading', { level: 1, name: heading })).toBeTruthy()
 })
 
+const field = (name) => screen.getByRole('textbox', { name })
+const type = (name, value) => fireEvent.change(field(name), { target: { value } })
+const output = (name) => screen.getByText(name, { selector: 'dt' }).nextSibling.textContent
+const headline = () => document.querySelector('[aria-live]').textContent
+const choose = (name) => fireEvent.click(screen.getByRole('radio', { name }))
+
 describe('beam calculator', () => {
   const openBeam = async (search = '') => {
     open(`#/solver/beam${search}`)
     await screen.findByRole('heading', { name: 'Checks' }, { timeout: 5000 }).catch(() => {})
   }
-  const field = (name) => screen.getByRole('textbox', { name })
-  const type = (name, value) => fireEvent.change(field(name), { target: { value } })
-  const output = (name) => screen.getByText(name, { selector: 'dt' }).nextSibling.textContent
 
   test('opens on the BUILD_SPEC test case', async () => {
     await openBeam()
     // 1000 N, 1 m, 20 × 40 mm, 200 GPa: 0.9766 mm and 46.88 MPa
-    expect(document.querySelector('[aria-live]').textContent).toBe('0.9766 mm')
+    expect(headline()).toBe('0.9766 mm')
     expect(output('Maximum bending stress')).toBe('46.88 MPa')
     expect(output('Maximum bending moment')).toBe('250 N·m')
     expect(screen.getAllByText('Pass')).toHaveLength(2)
@@ -59,7 +62,7 @@ describe('beam calculator', () => {
     await openBeam()
     type('Point load, P', '2000')
     await waitFor(() => expect(window.location.hash).toContain('P=2000N'))
-    expect(document.querySelector('[aria-live]').textContent).toBe('1.953 mm')
+    expect(headline()).toBe('1.953 mm')
   })
 
   test('opens a link with its own units, without changing the saved preference', async () => {
@@ -93,6 +96,13 @@ describe('beam calculator', () => {
     expect(picker.value).toBe('')
   })
 
+  test('shows the tensile range where the source gives one', async () => {
+    await openBeam()
+    fireEvent.change(screen.getByRole('combobox', { name: 'Material' }), { target: { value: '4140-qt-round' } })
+    expect(field('Yield strength (optional)').value).toBe('750')
+    expect(screen.getByText(/Yield: 750 MPa minimum, for \+QT round bar.*Tensile: 1,000 MPa to 1,200 MPa/)).toBeTruthy()
+  })
+
   test('a material without a yield strength skips the safety factor', async () => {
     await openBeam()
     fireEvent.change(screen.getByRole('combobox', { name: 'Material' }), { target: { value: 'music-wire' } })
@@ -123,5 +133,132 @@ describe('beam calculator', () => {
   test('says so when part of a link cannot be read', async () => {
     await openBeam('?case=bridge&L=1m')
     expect(screen.getByText(/could not be read \(case=bridge\)/)).toBeTruthy()
+  })
+})
+
+describe('thermal expansion calculator', () => {
+  const openThermal = async (search = '') => {
+    open(`#/solver/thermal${search}`)
+    await screen.findByText('Use a negative number for cooling.', undefined, { timeout: 5000 })
+  }
+
+  test('free expansion from a link', async () => {
+    await openThermal('?mode=free&L=500mm&alpha=23ppm/K&dT=60degC')
+    expect(headline()).toBe('0.69 mm')
+    expect(screen.queryByRole('heading', { name: 'Checks' })).toBeNull()
+  })
+
+  test('the picker shows expansion, with its temperature range where one is given', async () => {
+    await openThermal()
+    const picker = screen.getByRole('combobox', { name: 'Material' })
+    expect(within(picker).getByRole('option', { name: /6061-T6 bar.*expansion 23.4/ })).toBeTruthy()
+    fireEvent.change(picker, { target: { value: '1018-cd' } })
+    expect(field('Expansion coefficient, α').value).toBe('12')
+    expect(screen.getByText(/^Expansion: 12 ×10⁻⁶\/K\. /)).toBeTruthy()
+    fireEvent.change(picker, { target: { value: '4140-qt-round' } })
+    expect(screen.getByText(/^Expansion: 12 ×10⁻⁶\/K, mean, 20 to 300 °C\. /)).toBeTruthy()
+  })
+
+  test('constrained mode shows compression and checks yield', async () => {
+    await openThermal('?mat=&alpha=12ppm/K&E=200GPa&Sy=100MPa&dT=50degC')
+    choose('Constrained')
+    expect(headline()).toBe('−120 MPa')
+    expect(screen.getByText('Thermal stress (compression)')).toBeTruthy()
+    expect(screen.getByText('Fail').parentElement.textContent).toBe('Stress against yield120 MPa (max 100)Fail')
+  })
+
+  test('two materials', async () => {
+    await openThermal('?mode=mismatch')
+    // (23.4 − 12) × 10⁻⁶ × 500 × 60 = 0.342 mm
+    expect(headline()).toBe('0.342 mm')
+    fireEvent.change(screen.getByRole('combobox', { name: 'Part 2 material' }), { target: { value: '6061-t6' } })
+    expect(headline()).toBe('0 mm')
+  })
+
+  test('a change of 60 °C becomes 108 °F, not 140', async () => {
+    await openThermal()
+    choose('Imperial')
+    await waitFor(() => expect(field('Temperature change, ΔT').value).toBe('108'))
+  })
+})
+
+describe('bearing calculator', () => {
+  const openBearings = async (search = '') => {
+    open(`#/solver/bearings${search}`)
+    await screen.findByRole('combobox', { name: 'Reliability' }, { timeout: 5000 })
+  }
+
+  test('opens on the BUILD_SPEC test case', async () => {
+    await openBearings()
+    expect(headline()).toBe('11,110 h')
+    expect(output('Basic rating life, L10')).toBe('1,000 million rev')
+    expect(screen.getByText('Pass')).toBeTruthy()
+  })
+
+  test('reliability changes the life and the link', async () => {
+    await openBearings()
+    fireEvent.change(screen.getByRole('combobox', { name: 'Reliability' }), { target: { value: '95' } })
+    expect(headline()).toBe('7,111 h')
+    expect(screen.getByText('Fail')).toBeTruthy()
+    await waitFor(() => expect(window.location.hash).toContain('reliability=95'))
+  })
+
+  test('radial and axial loads need X and Y from the catalog', async () => {
+    await openBearings()
+    choose('Radial and axial')
+    expect(screen.getAllByText('Enter a value')).toHaveLength(2)
+    type('Radial factor, X', '1')
+    type('Axial factor, Y', '0')
+    expect(output('Equivalent load, P')).toBe('3,000 N')
+    expect(headline()).toBe('11,110 h')
+  })
+})
+
+describe('bolt calculator', () => {
+  const openBolts = async (search = '') => {
+    open(`#/solver/bolts${search}`)
+    await screen.findByRole('combobox', { name: 'Bolt surface' }, { timeout: 5000 })
+  }
+
+  test('opens on the BUILD_SPEC test case', async () => {
+    await openBolts()
+    expect(headline()).toBe('72.2 N·m')
+    expect(output('Tensile stress area')).toBe('57.99 mm²')
+    expect(output('Preload')).toBe('36,100 N')
+    expect(screen.queryByRole('heading', { name: 'Checks' })).toBeNull()
+  })
+
+  test('class 8.8 picks its proof strength by size', async () => {
+    await openBolts('?metricClass=8.8&size=M16')
+    expect(output('Proof strength')).toBe('580 MPa')
+    fireEvent.change(screen.getByRole('combobox', { name: 'Size' }), { target: { value: 'M20' } })
+    expect(output('Proof strength')).toBe('600 MPa')
+  })
+
+  test('unified threads in imperial units', async () => {
+    await openBolts('?thread=unified&du=0.5in&tpi=13&unifiedGrade=sae5&units=imperial')
+    expect(output('Tensile stress area')).toBe('0.1419 in²')
+    expect(output('Proof strength')).toBe('85 ksi')
+    type('Diameter, d', '2')
+    expect(screen.getByText(/SAE grade 5 covers 0.25 to 1.5 in/)).toBeTruthy()
+  })
+
+  test('the bolt surface list fills K, and typing K clears it', async () => {
+    await openBolts()
+    const surface = screen.getByRole('combobox', { name: 'Bolt surface' })
+    fireEvent.change(surface, { target: { value: '0.15' } })
+    expect(field('Nut factor, K').value).toBe('0.15')
+    type('Nut factor, K', '0.17')
+    expect(surface.value).toBe('')
+    expect(within(surface).getByRole('option', { name: 'Custom nut factor' })).toBeTruthy()
+  })
+
+  test('an external load needs a joint constant, then adds the checks', async () => {
+    await openBolts()
+    choose('Tension')
+    expect(screen.getByText('Enter a value')).toBeTruthy()
+    type('Joint constant, C', '0.25')
+    expect(screen.getAllByText('Pass')).toHaveLength(2)
+    expect(output('Bolt load')).toBe('38,600 N') // 36,099 + 0.25 × 10,000, to four figures
   })
 })

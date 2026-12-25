@@ -1,27 +1,10 @@
-import { readFileSync } from 'node:fs'
 import { describe, expect, test } from 'vitest'
 import data from '@/engine/data/materials.json'
-import { materialProperties, materials } from '@/engine/materials'
+import { matchesMaterial, materialProperties, materials } from '@/engine/materials'
+import { verifySection } from '../verifySection'
+import { materialLines } from '../verifyLines'
 
-const verifyList = readFileSync('VERIFY.md', 'utf8').replaceAll('\r\n', '\n')
 const find = (id) => materials.find((material) => material.id === id)
-
-const names = { E: 'E', G: 'G', nu: 'ν', alpha: 'α', density: 'Density', yield: 'Yield' }
-const unitText = {
-  'ppm/K': '× 10⁻⁶/K',
-  'ppm/degF': '× 10⁻⁶/°F',
-  'g/cm^3': 'g/cm³',
-  'lb/in^3': 'lb/in³',
-}
-
-// The text after the checkbox in VERIFY.md
-function verifyLine(key, property) {
-  const { title, url } = data.sources[property.source]
-  const unit = property.unit && ` ${unitText[property.unit] ?? property.unit}`
-  const detail = key === 'yield' ? `${property.basis}: ${property.appliesTo}` : property.range
-  const where = property.where ? `, ${property.where}` : ''
-  return `${names[key]}: ${property.value}${unit}${detail ? ` (${detail})` : ''}. ${url ? `[${title}](${url})` : title}${where}`
-}
 
 test('ids are unique', () => {
   expect(new Set(materials.map(({ id }) => id)).size).toBe(materials.length)
@@ -39,6 +22,26 @@ test('values are converted to SI', () => {
 
 test('music wire has no single yield', () => {
   expect(find('music-wire')).toMatchObject({ yield: null, yieldBasis: null, yieldAppliesTo: null })
+})
+
+test('C360 is rod up to 1 in, per ASTM B16', () => {
+  expect(find('c360-h02').yield / 1e6).toBeCloseTo(172.37, 2) // 25 × 6.894757
+  expect(find('c360-h02').yieldBasis).toBe('minimum')
+})
+
+test('every source is used, and none is Shigley', () => {
+  const used = new Set(data.materials.flatMap((entry) => Object.keys(materialProperties).map((key) => entry[key]?.source)))
+  expect(Object.keys(data.sources).filter((id) => !used.has(id))).toEqual([])
+  expect(JSON.stringify(data)).not.toMatch(/shigley/i)
+})
+
+test('a material is matched on the values given, within field rounding', () => {
+  const steel = find('1018-cd')
+  expect(matchesMaterial(steel, { E: 200e9, Sy: 370e6 })).toBe(true)
+  expect(matchesMaterial(steel, { alpha: steel.alpha * 1.00001 })).toBe(true)
+  expect(matchesMaterial(steel, { E: 200e9, Sy: 380e6 })).toBe(false)
+  expect(matchesMaterial(steel, { E: 200e9, Sy: undefined })).toBe(false)
+  expect(matchesMaterial(find('music-wire'), { E: 210e9, Sy: undefined })).toBe(true)
 })
 
 describe.each(data.materials.map((entry) => [entry.id, entry]))('%s', (id, entry) => {
@@ -63,9 +66,8 @@ describe.each(data.materials.map((entry) => [entry.id, entry]))('%s', (id, entry
   })
 
   test('matches VERIFY.md, and is verified only when every box is ticked', () => {
-    const section = verifyList.split(`### ${entry.name}\n`)[1]?.split('\n### ')[0] ?? ''
-    const lines = section.split('\n').filter((line) => line.startsWith('- ['))
-    expect(lines.map((line) => line.slice(6))).toEqual(listed.map((key) => verifyLine(key, entry[key])))
-    expect(entry.verified).toBe(lines.every((line) => line.startsWith('- [x]')))
+    const { lines, ticked } = verifySection(entry.name)
+    expect(lines).toEqual(materialLines(entry, data.sources))
+    expect(entry.verified).toBe(ticked)
   })
 })

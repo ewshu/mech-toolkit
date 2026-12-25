@@ -34,12 +34,16 @@ export default function ResultPanel({ result, system }) {
           </div>
         ))}
       </dl>
-      <h2 className="mt-4 text-[14px] font-medium text-ink">Checks</h2>
-      <ul className="divide-y divide-dashed divide-dash">
-        {result.checks.map((check) => (
-          <CheckRow key={check.label} check={check} system={system} />
-        ))}
-      </ul>
+      {result.checks.length > 0 && (
+        <>
+          <h2 className="mt-4 text-[14px] font-medium text-ink">Checks</h2>
+          <ul className="divide-y divide-dashed divide-dash">
+            {result.checks.map((check) => (
+              <CheckRow key={check.label} check={check} system={system} />
+            ))}
+          </ul>
+        </>
+      )}
       {result.warnings.length > 0 && (
         <ul className="mt-3 space-y-2 normal-nums">
           {result.warnings.map((warning) => (

@@ -139,7 +139,7 @@ Notes on tokens:
 - The solver index on the home page uses this pattern. Each calculator is a row with:
   - title (Inter 500, `ink`)
   - a subtitle saying what it solves (`sub`)
-  - the governing reference in the right column (e.g., "Shigley ch. 8", "ISO 281"), styled like the portfolio's year column
+  - the governing reference in the right column (e.g., "ISO 898-1", "ISO 281"), styled like the portfolio's year column
 
 **Buttons**
 - Same as the portfolio's Resume pill: `inline-flex items-center rounded-lg text-xs px-2 py-1 bg-panel border border-line hover:bg-hover`, with a 12 px lucide icon on the left.
@@ -274,7 +274,7 @@ Each material has E, G, ν, α, density, and yield, plus a `source`. A material 
   - SAE grade 5, grade 8
   - Data from ISO 898-1 and SAE J429, with sources. Note that class 8.8 proof strength differs above and below 16 mm.
 - Preload fraction: 0.75 reusable, 0.90 permanent (editable).
-- Nut factor K: default 0.20 for unstated condition (Shigley), editable, with a short list of common values from a cited source.
+- Nut factor K: default 0.20 for unstated condition, editable, with a short list of common values from a cited source.
 - Optional external tensile load P and joint constant C (0–1, user-supplied).
 
 **Equations**
@@ -293,7 +293,7 @@ Each material has E, G, ν, α, density, and yield, plus a `source`. A material 
 **Also show**
 - The preload range produced by K ± 0.05 (editable), since nut-factor scatter dominates torque-controlled preload.
 
-**Reference:** Shigley's Mechanical Engineering Design, ch. 8.
+**Reference:** ISO 898-1 (proof strength and stress area), SAE J429, and NASA RP-1228 (torque and joint load).
 
 **Test**
 - M10×1.5, class 10.9 (Sp = 830 MPa), fraction 0.75, K = 0.20.
@@ -329,7 +329,7 @@ Each material has E, G, ν, α, density, and yield, plus a `source`. A material 
 - Deflection ≤ allowable, entered as L/x (default L/360) or as an absolute value.
 
 **Visual**
-- Elastic curve along the beam as SVG, using standard elastic-curve equations (Shigley Table A-9).
+- Elastic curve along the beam as SVG, using standard elastic-curve equations (American Wood Council, Design Aid No. 6).
 
 **Test**
 - Simply supported, center load P = 1 kN, L = 1 m, E = 200 GPa, rectangle b = 20 mm, h = 40 mm.
@@ -398,10 +398,10 @@ Each material has E, G, ν, α, density, and yield, plus a `source`. A material 
 - Mean coil diameter D (or OD, with `D = OD − d`).
 - Active coils Na.
 - Shear modulus G (from the material picker).
-- End type: plain, plain-ground, squared, squared-ground. Total coils and solid height come from Shigley Table 10-1.
+- End type: plain, plain-ground, squared, squared-ground. Total coils and solid height come from a cited source.
 - Free length L0.
 - Applied force F or deflection y.
-- Allowable shear Ssy, entered directly. Optional helper: `Sut = A/d^m` with A and m from a cited data file (Shigley Table 10-4; add to VERIFY.md).
+- Allowable shear Ssy, entered directly. Optional helper: `Sut = A/d^m` with A and m from a cited data file (ASTM A228 and a spring wire manufacturer; add to VERIFY.md).
 - End-condition constant α for the buckling check.
 
 **Equations**
@@ -430,7 +430,7 @@ Each material has E, G, ν, α, density, and yield, plus a `source`. A material 
 - **Fully constrained:** stress `σ = −E·α·ΔT` (compressive on heating).
 - **Two-material mismatch:** two parts sharing a span; `Δ = (α1 − α2)·L·ΔT`.
 
-**Reference:** Shigley's Mechanical Engineering Design, ch. 3.
+**Reference:** OpenStax, University Physics Volume 2, section 1.3.
 
 **Tests**
 - Aluminum, α = 23×10⁻⁶/K, L = 500 mm, ΔT = 60 K → ΔL = 0.69 mm.
