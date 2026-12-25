@@ -384,6 +384,8 @@ Each material has E, G, ν, α, density, and yield, plus a `source`. A material 
 - Optional hole and shaft materials plus an operating temperature.
 - Grow each diameter by `α·d·(T − 20 °C)` and show the fit at temperature next to the fit at 20 °C.
 
+**References:** ISO 286. Fit at temperature also cites ISO 1, which sets 20 °C as the reference temperature the tolerances apply at.
+
 **Tests** (25 mm)
 - H7 = +21/0 µm; g6 = −7/−20 µm → clearance 7 to 41 µm, clearance fit.
 - p6 = +35/+22 µm → with H7, interference 1 to 35 µm, interference fit.
@@ -427,6 +429,8 @@ Each material has E, G, ν, α, density, and yield, plus a `source`. A material 
 - **Free:** `ΔL = α·L·ΔT`, strain `ε = α·ΔT`.
 - **Fully constrained:** stress `σ = −E·α·ΔT` (compressive on heating).
 - **Two-material mismatch:** two parts sharing a span; `Δ = (α1 − α2)·L·ΔT`.
+
+**Reference:** Shigley's Mechanical Engineering Design, ch. 3.
 
 **Tests**
 - Aluminum, α = 23×10⁻⁶/K, L = 500 mm, ΔT = 60 K → ΔL = 0.69 mm.

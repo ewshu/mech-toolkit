@@ -3,7 +3,171 @@
 @tailwind utilities;
 
 @layer base {
+  /* Theme colors: cream by default, night when <html data-theme="night"> */
+  :root {
+    color-scheme: light;
+    --paper: #F4F2EC;
+    --ink: #111111;
+    --text: #333333;
+    --sub: #5F646D;
+    --body2: #4E5562;
+    --rule: #9EA3AE;
+    --line: #E2DED2;
+    --dash: #D3D0C7;
+    --panel: #FBFAF6;
+    --hover: #ECE9E1;
+    --btnb: #C9C5BA;
+    --strong: #1F1F1F;
+    --pillbg: #333333;
+    --pillfg: #F4F2EC;
+    --beli: #1F6B4F;
+    --warn: #9C3D2E;
+
+    /* shadcn/ui variables, copied unchanged from the portfolio */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+    --primary: 0 0% 0%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 0%;
+    --radius: 0.5rem;
+  }
+
+  html[data-theme="night"] {
+    color-scheme: dark;
+    --paper: #141311;
+    --ink: #F3EFE7;
+    --text: #DAD5CB;
+    --sub: #A29D93;
+    --body2: #BDB8AE;
+    --rule: #5A5750;
+    --line: #2F2D29;
+    --dash: #3B3934;
+    --panel: #1C1B18;
+    --hover: #262420;
+    --btnb: #4D4A44;
+    --strong: #F3EFE7;
+    --pillbg: #ECE7DD;
+    --pillfg: #141311;
+    --beli: #7CC7A4;
+    --warn: #E39A86;
+  }
+
+  html {
+    background-color: var(--paper);
+    color: var(--text);
+  }
+
   body {
     @apply font-serif text-base;
+  }
+
+  /* Garamond's old-style numerals don't line up in columns, so controls and tables use Inter */
+  button,
+  input,
+  label,
+  select,
+  table,
+  textarea {
+    @apply font-sans tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .section-heading {
+    @apply font-display;
+    margin: 0;
+    font-size: clamp(24px, 6.7vw, 28px);
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+}
+
+/* Cream / night switch in the header, same as the portfolio */
+.theme-switch {
+  position: relative;
+  box-sizing: border-box;
+  width: 60px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid #D8C99E;
+  border-radius: 9999px;
+  background-color: #E9DCB8;
+  transition: background-color 0.7s ease, border-color 0.7s ease;
+}
+
+.theme-switch-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background-color: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .18);
+  transform: translateX(0);
+  transition: transform 0.5s cubic-bezier(.4, 0, .2, 1), background-color 0.7s ease;
+}
+
+.theme-switch-sun,
+.theme-switch-moon {
+  position: absolute;
+  top: 7px;
+  display: block;
+  transition: color 0.7s ease;
+}
+
+.theme-switch-sun {
+  left: 7px;
+  color: #9A6410;
+}
+
+.theme-switch-moon {
+  left: 37px;
+  color: #6E6658;
+}
+
+html[data-theme="night"] .theme-switch {
+  background-color: #000000;
+  border-color: #3B3934;
+}
+
+html[data-theme="night"] .theme-switch-knob {
+  background-color: #F3EFE7;
+  transform: translateX(30px);
+}
+
+html[data-theme="night"] .theme-switch-sun {
+  color: #8F8A80;
+}
+
+html[data-theme="night"] .theme-switch-moon {
+  color: #111111;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition: none !important;
   }
 }

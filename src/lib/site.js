@@ -1,0 +1,5 @@
+export const SITE_NAME = 'Design calcs'
+export const AUTHOR = 'Eshwar Pamula'
+export const PORTFOLIO_URL = 'https://eshwarp.com'
+export const GITHUB_URL = 'https://github.com/ewshu'
+export const LINKEDIN_URL = 'https://linkedin.com/in/eshwarpamula'

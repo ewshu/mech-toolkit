@@ -4,6 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Design calcs</title>
+    <script>
+      // Set the theme before anything paints, so night mode never flashes cream
+      (function () {
+        var theme = "cream"
+        try {
+          if (localStorage.getItem("theme") === "night") theme = "night"
+        } catch (e) {}
+        document.documentElement.dataset.theme = theme
+      })()
+    </script>
+    <style>
+      /* Paper color for the moment before index.css loads. Same values as --paper in src/index.css. */
+      html { background-color: #F4F2EC; color-scheme: light; }
+      html[data-theme="night"] { background-color: #141311; color-scheme: dark; }
+    </style>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
