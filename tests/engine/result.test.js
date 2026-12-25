@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { checkAtLeast, checkAtMost, createResult, item, primary } from '@/engine/result'
+import { checkAtLeast, checkAtMost, createResult, item, primary, textItem } from '@/engine/result'
 
 const valid = {
   title: 'Free expansion',
@@ -16,7 +16,13 @@ test('has every field in BUILD_SPEC section 4.2', () => {
     outputs: [{ name: 'Growth', symbol: '\\Delta L', value: 0.00069, quantity: 'length', unit: 'm', primary: true }],
     checks: [],
     warnings: [],
+    notes: [],
+    diagram: null,
   })
+})
+
+test('a choice is stored as text', () => {
+  expect(textItem('Section', 'Rectangle')).toMatchObject({ value: 'Rectangle', quantity: 'text', unit: '' })
 })
 
 test('needs exactly one primary output', () => {

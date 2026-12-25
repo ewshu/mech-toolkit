@@ -8,6 +8,11 @@ export function item(name, symbol, value, quantity) {
   return { name, symbol, value, quantity, unit: quantities[quantity].si }
 }
 
+// A choice rather than a number, such as the load case
+export function textItem(name, value) {
+  return { name, symbol: '', value, quantity: 'text', unit: '' }
+}
+
 // The headline output. A result has exactly one.
 export function primary(name, symbol, value, quantity) {
   return { ...item(name, symbol, value, quantity), primary: true }
@@ -27,9 +32,11 @@ export function checkAtMost(label, value, limit, quantity = 'number') {
   return check(label, value, limit, quantity, '≤', value <= limit)
 }
 
-export function createResult({ title, inputs, equations, outputs, checks = [], warnings = [], references }) {
+// `notes` are assumptions that always apply; `warnings` are about these particular inputs.
+// `diagram` is optional data for a drawing.
+export function createResult({ title, inputs, equations, outputs, checks = [], warnings = [], notes = [], references, diagram = null }) {
   if (outputs.filter((output) => output.primary).length !== 1) {
     throw new Error(`"${title}" needs exactly one primary output`)
   }
-  return { title, inputs, equations, outputs, checks, warnings, references }
+  return { title, inputs, equations, outputs, checks, warnings, notes, references, diagram }
 }

@@ -100,6 +100,15 @@
     line-height: 1.25;
     color: var(--ink);
   }
+
+  /* Text boxes and drop-downs */
+  .field {
+    @apply h-9 w-full min-w-0 rounded-md border border-line bg-panel px-2 text-[14px] text-ink;
+  }
+
+  .field[aria-invalid='true'] {
+    border-color: var(--warn);
+  }
 }
 
 /* Cream / night switch in the header, same as the portfolio */

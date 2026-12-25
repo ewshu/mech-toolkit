@@ -34,3 +34,9 @@ export const materials = data.materials.map((entry) => {
   }
   return material
 })
+
+// True while E and yield still hold this material's values, allowing for rounding in the fields
+export function matchesMaterial(material, { E, Sy }) {
+  const close = (a, b) => Math.abs(a - b) <= Math.abs(b) * 1e-4
+  return close(E, material.E) && (material.yield === null ? Sy === undefined : close(Sy, material.yield))
+}

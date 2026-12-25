@@ -1,0 +1,34 @@
+import { lazy, Suspense } from 'react'
+import { HashRouter, Route, Routes } from 'react-router-dom'
+import { calculators, stackUp } from '@/lib/tools'
+import About from '@/pages/About'
+import Home from '@/pages/Home'
+import Loading from '@/pages/Loading'
+import NotBuilt from '@/pages/NotBuilt'
+import NotFound from '@/pages/NotFound'
+
+// Loaded only when opened, so the home page doesn't download the unit and equation libraries
+const built = { '/solver/beam': lazy(() => import('@/pages/Beam')) }
+
+export default function App() {
+  return (
+    <HashRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        {[...calculators, stackUp].map(({ path, title }) => {
+          const Tool = built[path]
+          const element = Tool ? (
+            <Suspense fallback={<Loading title={title} />}>
+              <Tool />
+            </Suspense>
+          ) : (
+            <NotBuilt title={title} />
+          )
+          return <Route key={path} path={path} element={element} />
+        })}
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </HashRouter>
+  )
+}

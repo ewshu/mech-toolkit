@@ -19,16 +19,23 @@ function subscribe(listener) {
   return () => listeners.delete(listener)
 }
 
-export function setUnitSystem(system) {
+export function getUnitSystem() {
+  return current
+}
+
+// `save: false` is for a shared link, which shouldn't change the visitor's own preference
+export function setUnitSystem(system, { save = true } = {}) {
   current = system
-  try {
-    localStorage.setItem(KEY, system)
-  } catch {
-    // Storage can be blocked; the choice still works until the page is closed
+  if (save) {
+    try {
+      localStorage.setItem(KEY, system)
+    } catch {
+      // Storage can be blocked; the choice still works until the page is closed
+    }
   }
   listeners.forEach((listener) => listener())
 }
 
 export function useUnitSystem() {
-  return useSyncExternalStore(subscribe, () => current)
+  return useSyncExternalStore(subscribe, getUnitSystem)
 }
