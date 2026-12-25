@@ -1,0 +1,125 @@
+{
+  "sources": {
+    "mil-hdbk-5j": { "title": "MIL-HDBK-5J (31 January 2003)", "url": "https://archive.org/details/milhdbk-5-j" },
+    "matweb-1018": { "title": "MatWeb, AISI 1018 Steel, cold drawn (archived 2015-05-29)", "url": "https://web.archive.org/web/20150529142948/http://www.matweb.com:80/search/DataSheet.aspx?MatGUID=3a9cc570fbb24d119f08db22a53e2421" },
+    "matweb-a228": { "title": "MatWeb, ASTM A228 Steel (UNS K08500) (archived 2021-04-16)", "url": "https://web.archive.org/web/20210416165525/http://www.matweb.com/search/DataSheet.aspx?MatGUID=4bcaab41d4eb43b3824d9de31c2c6849" },
+    "azom-4140": { "title": "AZoM, AISI 4140 Alloy Steel (UNS G41400)", "url": "https://www.azom.com/article.aspx?ArticleID=6769" },
+    "azom-304": { "title": "AZoM, Stainless Steel Grade 304 (UNS S30400)", "url": "https://www.azom.com/article.aspx?ArticleID=965" },
+    "portland-a193": { "title": "Portland Bolt, ASTM A193", "url": "https://www.portlandbolt.com/technical/specifications/astm-a193/" },
+    "cda-c360": { "title": "Copper Development Association, C36000 alloy data", "url": "https://alloys.copper.org/alloy/C36000" },
+    "delrin-grades": { "title": "Delrin Product Reference Guide, North America (2024)", "url": "https://www.delrin.com/wp-content/uploads/2024/06/Delrin-Product-Reference-Guide-NA-FNL.pdf" },
+    "delrin-design": { "title": "DuPont, Delrin acetal resin Design Guide, Module III, 230323C (95.1) (archived 2006-05-16)", "url": "https://web.archive.org/web/20060516093643/http://plastics.dupont.com/plastics/pdflit/americas/delrin/230323c.pdf" },
+    "shigley-ch3": { "title": "Shigley's Mechanical Engineering Design, ch. 3, table of coefficients of thermal expansion" },
+    "isotropic": { "title": "Calculated from the other two elastic constants with E = 2G(1 + ν)" }
+  },
+  "materials": [
+    {
+      "id": "1018-cd",
+      "name": "1018 steel, cold drawn",
+      "verified": false,
+      "E": { "value": 200, "unit": "GPa", "source": "matweb-1018" },
+      "G": { "value": 78, "unit": "GPa", "source": "matweb-1018" },
+      "nu": { "value": 0.29, "unit": "", "source": "matweb-1018" },
+      "alpha": { "value": 10.8, "unit": "ppm/K", "source": "shigley-ch3", "where": "carbon steel", "range": "mean, 0 to 100 °C" },
+      "density": { "value": 7.87, "unit": "g/cm^3", "source": "matweb-1018" },
+      "yield": { "value": 370, "unit": "MPa", "basis": "typical", "appliesTo": "cold-drawn stock, size not stated", "source": "matweb-1018" },
+      "note": "Hot-rolled 1018 has a much lower yield strength."
+    },
+    {
+      "id": "4140-b7",
+      "name": "4140 steel, quenched and tempered to ASTM A193 Grade B7",
+      "verified": false,
+      "E": { "value": 29000, "unit": "ksi", "source": "mil-hdbk-5j", "where": "Table 2.3.1.0(g2), p. 2-25" },
+      "G": { "value": 11000, "unit": "ksi", "source": "mil-hdbk-5j", "where": "Table 2.3.1.0(g2), p. 2-25" },
+      "nu": { "value": 0.32, "unit": "", "source": "mil-hdbk-5j", "where": "Table 2.3.1.0(g2), p. 2-25" },
+      "alpha": { "value": 12.2, "unit": "ppm/K", "source": "azom-4140", "range": "mean, 0 to 100 °C" },
+      "density": { "value": 0.283, "unit": "lb/in^3", "source": "mil-hdbk-5j", "where": "Table 2.3.1.0(g2), p. 2-25" },
+      "yield": { "value": 105, "unit": "ksi", "basis": "minimum", "appliesTo": "bar up to 2.5 in diameter", "source": "portland-a193", "where": "mechanical properties table, Grade B7" },
+      "note": "A lower tempering temperature gives a higher yield strength, so check the heat treatment on your drawing."
+    },
+    {
+      "id": "304-annealed",
+      "name": "304 stainless steel, annealed",
+      "verified": false,
+      "E": { "value": 29000, "unit": "ksi", "source": "mil-hdbk-5j", "where": "Table 2.7.1.0(b), p. 2-223" },
+      "G": { "value": 11200, "unit": "ksi", "source": "mil-hdbk-5j", "where": "Table 2.7.1.0(b), p. 2-223" },
+      "nu": { "value": 0.27, "unit": "", "source": "mil-hdbk-5j", "where": "Table 2.7.1.0(b), p. 2-223" },
+      "alpha": { "value": 17.2, "unit": "ppm/K", "source": "azom-304", "where": "physical properties table", "range": "mean, 0 to 100 °C" },
+      "density": { "value": 0.286, "unit": "lb/in^3", "source": "mil-hdbk-5j", "where": "Table 2.7.1.0(b), p. 2-223" },
+      "yield": { "value": 30, "unit": "ksi", "basis": "minimum", "appliesTo": "sheet and strip up to 0.187 in, across the rolling direction", "source": "mil-hdbk-5j", "where": "Table 2.7.1.0(b), p. 2-223" },
+      "note": "The same table gives 26 ksi along the rolling direction. Cold-worked 304 is stronger."
+    },
+    {
+      "id": "6061-t6",
+      "name": "6061-T6 and T651 aluminum, rolled or cold-finished bar",
+      "verified": false,
+      "E": { "value": 9900, "unit": "ksi", "source": "mil-hdbk-5j", "where": "Table 3.6.2.0(d), p. 3-269" },
+      "G": { "value": 3800, "unit": "ksi", "source": "mil-hdbk-5j", "where": "Table 3.6.2.0(d), p. 3-269" },
+      "nu": { "value": 0.33, "unit": "", "source": "mil-hdbk-5j", "where": "Table 3.6.2.0(d), p. 3-269" },
+      "alpha": { "value": 13, "unit": "ppm/degF", "source": "mil-hdbk-5j", "where": "Figure 3.6.2.0, p. 3-273, read from the graph", "range": "mean, 70 to 200 °F" },
+      "density": { "value": 0.098, "unit": "lb/in^3", "source": "mil-hdbk-5j", "where": "Table 3.6.2.0(d), p. 3-269" },
+      "yield": { "value": 35, "unit": "ksi", "basis": "minimum", "appliesTo": "bar and rod up to 8 in thick, along the grain", "source": "mil-hdbk-5j", "where": "Table 3.6.2.0(d), p. 3-269" },
+      "note": "Sheet, plate, and extrusions have their own minimums in the same handbook."
+    },
+    {
+      "id": "7075-t6",
+      "name": "7075-T6 and T651 aluminum, rolled or cold-finished bar",
+      "verified": false,
+      "E": { "value": 10300, "unit": "ksi", "source": "mil-hdbk-5j", "where": "Table 3.7.6.0(d), p. 3-380" },
+      "G": { "value": 3900, "unit": "ksi", "source": "mil-hdbk-5j", "where": "Table 3.7.6.0(d), p. 3-380" },
+      "nu": { "value": 0.33, "unit": "", "source": "mil-hdbk-5j", "where": "Table 3.7.6.0(d), p. 3-380" },
+      "alpha": { "value": 12.7, "unit": "ppm/degF", "source": "mil-hdbk-5j", "where": "Figure 3.7.6.0, p. 3-388, read from the graph", "range": "mean, 70 to 200 °F" },
+      "density": { "value": 0.101, "unit": "lb/in^3", "source": "mil-hdbk-5j", "where": "Table 3.7.6.0(d), p. 3-380" },
+      "yield": { "value": 66, "unit": "ksi", "basis": "minimum", "appliesTo": "bar and rod up to 4 in thick, along the grain", "source": "mil-hdbk-5j", "where": "Table 3.7.6.0(d), p. 3-380" },
+      "note": "Across the grain the minimum drops to 60 ksi for 3 to 4 in bar. Thick plate is lower again."
+    },
+    {
+      "id": "ti-6al-4v",
+      "name": "Ti-6Al-4V titanium, annealed bar (AMS 4928)",
+      "verified": false,
+      "E": { "value": 16900, "unit": "ksi", "source": "mil-hdbk-5j", "where": "Table 5.4.1.0(c1), p. 5-54" },
+      "G": { "value": 6200, "unit": "ksi", "source": "mil-hdbk-5j", "where": "Table 5.4.1.0(c1), p. 5-54" },
+      "nu": { "value": 0.31, "unit": "", "source": "mil-hdbk-5j", "where": "Table 5.4.1.0(c1), p. 5-54" },
+      "alpha": { "value": 5, "unit": "ppm/degF", "source": "mil-hdbk-5j", "where": "Figure 5.4.1.0, p. 5-60, read from the graph", "range": "mean, 70 to 200 °F" },
+      "density": { "value": 0.16, "unit": "lb/in^3", "source": "mil-hdbk-5j", "where": "Table 5.4.1.0(c1), p. 5-54" },
+      "yield": { "value": 120, "unit": "ksi", "basis": "minimum", "appliesTo": "bar up to 4 in, along the grain", "source": "mil-hdbk-5j", "where": "Table 5.4.1.0(c1), p. 5-54" },
+      "note": "Bar up to 2 in has a higher minimum of 125 ksi."
+    },
+    {
+      "id": "c360-h02",
+      "name": "C360 brass, half-hard (H02) bar",
+      "verified": false,
+      "E": { "value": 14000, "unit": "ksi", "source": "cda-c360" },
+      "G": { "value": 5300, "unit": "ksi", "source": "cda-c360" },
+      "nu": { "value": 0.321, "unit": "", "source": "isotropic" },
+      "alpha": { "value": 11.4, "unit": "ppm/degF", "source": "cda-c360", "range": "mean, 68 to 572 °F" },
+      "density": { "value": 0.307, "unit": "lb/in^3", "source": "cda-c360" },
+      "yield": { "value": 17, "unit": "ksi", "basis": "minimum", "appliesTo": "bar, 1.5 in section", "source": "cda-c360", "where": "mechanical properties table, Bar H02" },
+      "note": "The same table lists 45 ksi as typical for 1 in half-hard rod."
+    },
+    {
+      "id": "pom-h-delrin-500p",
+      "name": "Acetal homopolymer (POM-H), Delrin 500P NC010",
+      "verified": false,
+      "E": { "value": 3100, "unit": "MPa", "source": "delrin-grades", "where": "grade table, 500P NC010, ISO 527" },
+      "G": { "value": 1.15, "unit": "GPa", "source": "isotropic" },
+      "nu": { "value": 0.35, "unit": "", "source": "delrin-design", "where": "section on Poisson’s ratio, Delrin 500 at 23 °C" },
+      "alpha": { "value": 122, "unit": "ppm/K", "source": "delrin-design", "where": "Table 2, standard Delrin 500", "range": "mean, 29 to 60 °C" },
+      "density": { "value": 1.42, "unit": "g/cm^3", "source": "delrin-design", "where": "Table 2, standard Delrin 500" },
+      "yield": { "value": 71, "unit": "MPa", "basis": "typical", "appliesTo": "molded test bar at 23 °C", "source": "delrin-grades", "where": "grade table, 500P NC010, ISO 527" },
+      "note": "Stiffness and strength fall with temperature and with time under load. Below 29 °C the expansion coefficient is 104 × 10⁻⁶/K."
+    },
+    {
+      "id": "music-wire",
+      "name": "Music wire (ASTM A228), cold drawn",
+      "verified": false,
+      "E": { "value": 210, "unit": "GPa", "source": "matweb-a228" },
+      "G": { "value": 80, "unit": "GPa", "source": "matweb-a228" },
+      "nu": { "value": 0.313, "unit": "", "source": "matweb-a228" },
+      "alpha": { "value": 10.8, "unit": "ppm/K", "source": "shigley-ch3", "where": "carbon steel", "range": "mean, 0 to 100 °C" },
+      "density": { "value": 7.8, "unit": "g/cm^3", "source": "matweb-a228" },
+      "yield": null,
+      "note": "No yield is given because strength depends on wire diameter. G here is a general value: the spring calculator will use G by wire size from Shigley Table 10-5."
+    }
+  ]
+}
