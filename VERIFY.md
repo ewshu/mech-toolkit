@@ -1,12 +1,13 @@
 # Values to verify
 
-Tick a box once you have checked that value against its source. If a value is wrong, correct it in `src/engine/data/` and here. When every box for a material is ticked, set `"verified": true` for it in `materials.json`. The bolt, bearing, and ISO 286 files each have one `"verified"` for the whole file. A test fails if this list and the data files disagree.
+Tick a box once you have checked that value against its source. If a value is wrong, correct it in `src/engine/data/` and here. When every box for a material is ticked, set `"verified": true` for it in `materials.json`. The bolt, bearing, ISO 286, and spring files each have one `"verified"` for the whole file. A test fails if this list and the data files disagree.
 
 I opened and read every source below on 2026-12-25, with these exceptions, which come from you:
 
 - MakeItFrom and Online Metals refused automated access. You checked both pages.
 - EN 10083-3, ISO 1:2022, ISO 14405-1, and the facts about the 2010 edition of ISO 286-2.
 - The list of items in ISO 286-2:1988/Cor 1:2006.
+- Every spring value, from Shigley's Mechanical Engineering Design, 11th ed. I have not opened the book.
 
 ## Check these first
 
@@ -25,6 +26,8 @@ I opened and read every source below on 2026-12-25, with these exceptions, which
 - **ISO 286 shaft grades.** The lists cover grades 5 to 11 only. The tables go further for some letters.
 - **Reliability factors.** These are the ISO 281:2007 values, read from JTEKT Koyo's site. ISO 281:1990 lists lower ones.
 - **α for 6061, 7075, and Ti-6Al-4V.** Read from graphs, so good to about ± 0.1 × 10⁻⁶/°F.
+- **Spring formulas.** The rate, shear stress, and Bergsträsser factor are the ones in BUILD_SPEC.md section 5.5. I found no open source that states them to check against.
+- **Spring tensile strength.** The calculator uses A = 2211 MPa·mm^m in both unit systems. The 201 kpsi·in^m figure gives a strength about 0.2% higher, from rounding.
 - **Preload fractions of 0.75 and 0.90.** The bolt page mentions these as common choices. They come from BUILD_SPEC.md, and I have no source for them.
 
 ## Materials
@@ -239,3 +242,36 @@ I opened and read every source below on 2026-12-25, with these exceptions, which
 - [ ] Shaft p: up to 50 mm, 5 to 10; over 50 to 500 mm, 5 to 8. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 26, p. 32
 - [ ] Shaft r: up to 50 mm, 5 to 10; over 50 to 500 mm, 5 to 8. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 27, p. 33
 - [ ] Shaft s: up to 50 mm, 5 to 10; over 50 to 500 mm, 5 to 9. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 28, p. 34
+
+## Springs
+
+### Music wire
+
+- [ ] Diameter range: 0.1 to 6.5 mm (0.004 to 0.256 in). Shigley's Mechanical Engineering Design, 11th ed., Table 10-4. From you.
+- [ ] Tensile strength, Sut = A/d^m: m = 0.145. Shigley's Mechanical Engineering Design, 11th ed., Table 10-4. From you.
+- [ ] Tensile strength, Sut = A/d^m: A = 2211 MPa·mm^m. Shigley's Mechanical Engineering Design, 11th ed., Table 10-4. From you.
+- [ ] Tensile strength, Sut = A/d^m: A = 201 kpsi·in^m. Shigley's Mechanical Engineering Design, 11th ed., Table 10-4. From you.
+- [ ] E, up to 0.032 in: 29.5 Mpsi (203.4 GPa). Shigley's Mechanical Engineering Design, 11th ed., Table 10-5. From you.
+- [ ] G, up to 0.032 in: 12 Mpsi (82.7 GPa). Shigley's Mechanical Engineering Design, 11th ed., Table 10-5. From you.
+- [ ] E, over 0.032 to 0.063 in: 29 Mpsi (200 GPa). Shigley's Mechanical Engineering Design, 11th ed., Table 10-5. From you.
+- [ ] G, over 0.032 to 0.063 in: 11.85 Mpsi (81.7 GPa). Shigley's Mechanical Engineering Design, 11th ed., Table 10-5. From you.
+- [ ] E, over 0.063 to 0.125 in: 28.5 Mpsi (196.5 GPa). Shigley's Mechanical Engineering Design, 11th ed., Table 10-5. From you.
+- [ ] G, over 0.063 to 0.125 in: 11.75 Mpsi (81 GPa). Shigley's Mechanical Engineering Design, 11th ed., Table 10-5. From you.
+- [ ] E, over 0.125 in: 28 Mpsi (193 GPa). Shigley's Mechanical Engineering Design, 11th ed., Table 10-5. From you.
+- [ ] G, over 0.125 in: 11.6 Mpsi (80 GPa). Shigley's Mechanical Engineering Design, 11th ed., Table 10-5. From you.
+- [ ] Allowable shear, Ssy: 0.45 × Sut (static torsion, set not removed). Shigley's Mechanical Engineering Design, 11th ed., Table 10-6. From you.
+
+### Spring ends
+
+- [ ] Plain: Nt = Na, L0 = p·Na + d, Ls = d(Nt + 1). Shigley's Mechanical Engineering Design, 11th ed., Table 10-1. From you.
+- [ ] Plain and ground: Nt = Na + 1, L0 = p(Na + 1), Ls = d·Nt. Shigley's Mechanical Engineering Design, 11th ed., Table 10-1. From you.
+- [ ] Squared (closed): Nt = Na + 2, L0 = p·Na + 3d, Ls = d(Nt + 1). Shigley's Mechanical Engineering Design, 11th ed., Table 10-1. From you.
+- [ ] Squared and ground: Nt = Na + 2, L0 = p·Na + 2d, Ls = d·Nt. Shigley's Mechanical Engineering Design, 11th ed., Table 10-1. From you.
+
+### Spring buckling
+
+- [ ] Both ends on flat parallel surfaces: α = 0.5. Shigley's Mechanical Engineering Design, 11th ed., Table 10-2. From you.
+- [ ] One end flat, the other pivoted: α = 0.707. Shigley's Mechanical Engineering Design, 11th ed., Table 10-2. From you.
+- [ ] Both ends pivoted: α = 1. Shigley's Mechanical Engineering Design, 11th ed., Table 10-2. From you.
+- [ ] One end clamped, the other free: α = 2. Shigley's Mechanical Engineering Design, 11th ed., Table 10-2. From you.
+- [ ] Absolutely stable if L0 < 2.63·D/α, for steel. Shigley's Mechanical Engineering Design, 11th ed., Table 10-2. From you.

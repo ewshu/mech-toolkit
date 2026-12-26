@@ -1,0 +1,36 @@
+{
+  "source": { "title": "Shigley's Mechanical Engineering Design, 11th ed." },
+  "verified": false,
+  "material": "Music wire (ASTM A228)",
+  "diameter": { "mm": [0.1, 6.5], "in": [0.004, 0.256], "where": "Table 10-4" },
+  "strength": { "m": 0.145, "A": { "MPa·mm^m": 2211, "kpsi·in^m": 201 }, "where": "Table 10-4" },
+  "moduli": {
+    "where": "Table 10-5",
+    "rows": [
+      { "upTo": 0.032, "E": { "Mpsi": 29.5, "GPa": 203.4 }, "G": { "Mpsi": 12.0, "GPa": 82.7 } },
+      { "upTo": 0.063, "E": { "Mpsi": 29.0, "GPa": 200.0 }, "G": { "Mpsi": 11.85, "GPa": 81.7 } },
+      { "upTo": 0.125, "E": { "Mpsi": 28.5, "GPa": 196.5 }, "G": { "Mpsi": 11.75, "GPa": 81.0 } },
+      { "upTo": null, "E": { "Mpsi": 28.0, "GPa": 193.0 }, "G": { "Mpsi": 11.6, "GPa": 80.0 } }
+    ]
+  },
+  "allowable": { "fraction": 0.45, "condition": "static torsion, set not removed", "where": "Table 10-6" },
+  "ends": {
+    "where": "Table 10-1",
+    "types": [
+      { "id": "plain", "name": "Plain", "endCoils": 0, "pitchCoils": 0, "freeWires": 1, "solidCoils": 1 },
+      { "id": "plain-ground", "name": "Plain and ground", "endCoils": 1, "pitchCoils": 1, "freeWires": 0, "solidCoils": 0 },
+      { "id": "squared", "name": "Squared (closed)", "endCoils": 2, "pitchCoils": 0, "freeWires": 3, "solidCoils": 1 },
+      { "id": "squared-ground", "name": "Squared and ground", "endCoils": 2, "pitchCoils": 0, "freeWires": 2, "solidCoils": 0 }
+    ]
+  },
+  "buckling": {
+    "where": "Table 10-2",
+    "steel": 2.63,
+    "supports": [
+      { "id": "flat", "name": "Both ends on flat parallel surfaces", "alpha": 0.5 },
+      { "id": "flat-pivot", "name": "One end flat, the other pivoted", "alpha": 0.707 },
+      { "id": "pivot", "name": "Both ends pivoted", "alpha": 1 },
+      { "id": "free", "name": "One end clamped, the other free", "alpha": 2 }
+    ]
+  }
+}

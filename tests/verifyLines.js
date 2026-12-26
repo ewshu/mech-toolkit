@@ -76,3 +76,31 @@ export function fitLines({ source, corrigendum, tolerances, hole, shafts }) {
     }),
   }
 }
+
+export function springLines({ source, diameter, strength, moduli, allowable, ends, buckling }) {
+  // The owner supplied these values, and nobody else has opened the book
+  const from = (where) => `${source.title}, ${where}. From you.`
+  const times = (count, unit) => (count === 1 ? unit : `${count}${unit}`)
+  return {
+    'Music wire': [
+      `Diameter range: ${diameter.mm.join(' to ')} mm (${diameter.in.join(' to ')} in). ${from(diameter.where)}`,
+      `Tensile strength, Sut = A/d^m: m = ${strength.m}. ${from(strength.where)}`,
+      ...Object.entries(strength.A).map(([unit, value]) => `Tensile strength, Sut = A/d^m: A = ${value} ${unit}. ${from(strength.where)}`),
+      ...moduli.rows.flatMap(({ upTo, E, G }, i, rows) => {
+        const range = upTo === null ? `over ${rows[i - 1].upTo} in` : `${i === 0 ? 'up' : `over ${rows[i - 1].upTo}`} to ${upTo} in`
+        return [['E', E], ['G', G]].map(([name, value]) => `${name}, ${range}: ${value.Mpsi} Mpsi (${value.GPa} GPa). ${from(moduli.where)}`)
+      }),
+      `Allowable shear, Ssy: ${allowable.fraction} × Sut (${allowable.condition}). ${from(allowable.where)}`,
+    ],
+    'Spring ends': ends.types.map(({ name, endCoils, pitchCoils, freeWires, solidCoils }) => {
+      const Nt = endCoils ? `Na + ${endCoils}` : 'Na'
+      const L0 = `${pitchCoils ? `p(Na + ${pitchCoils})` : 'p·Na'}${freeWires ? ` + ${times(freeWires, 'd')}` : ''}`
+      const Ls = solidCoils ? `d(Nt + ${solidCoils})` : 'd·Nt'
+      return `${name}: Nt = ${Nt}, L0 = ${L0}, Ls = ${Ls}. ${from(ends.where)}`
+    }),
+    'Spring buckling': [
+      ...buckling.supports.map(({ name, alpha }) => `${name}: α = ${alpha}. ${from(buckling.where)}`),
+      `Absolutely stable if L0 < ${buckling.steel}·D/α, for steel. ${from(buckling.where)}`,
+    ],
+  }
+}

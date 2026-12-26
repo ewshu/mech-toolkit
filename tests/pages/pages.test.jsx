@@ -333,3 +333,34 @@ describe('limits and fits calculator', () => {
     expect(output('Hole upper deviation, ES')).toBe('+1.181 mil') // 30 µm
   })
 })
+
+describe('spring calculator', () => {
+  const openSprings = async (search = '') => {
+    open(`#/solver/springs${search}`)
+    await screen.findByRole('combobox', { name: 'End type' }, { timeout: 5000 })
+  }
+
+  test('opens on the BUILD_SPEC spring, with G from the wire size', async () => {
+    await openSprings()
+    expect(headline()).toBe('2.025 N/mm') // 2.0425 × 81.0 / 81.7
+    expect(screen.getByText('Listed for this wire: G 81 GPa, E 196.5 GPa.')).toBeTruthy()
+    choose('Enter')
+    type('Shear modulus, G', '81.7')
+    expect(headline()).toBe('2.043 N/mm') // 2.0425
+    expect(output('Shear stress at the load')).toBe('144.5 MPa')
+    expect(screen.getByText('For static loading only. Fatigue and surge are not checked.')).toBeTruthy()
+  })
+
+  test('outer diameter and total coils, from a link', async () => {
+    await openSprings('?size=outer&end=plain-ground&coils=total&d=2.5mm&OD=31mm&Nt=14&L0=60mm')
+    expect(headline()).toBe('1.314 N/mm')
+    expect(output('Active coils')).toBe('13 ')
+    expect(output('Solid height')).toBe('35 mm')
+  })
+
+  test('wire outside the table gets an error, not a result', async () => {
+    await openSprings('?d=7mm&D=60mm&L0=200mm')
+    expect(screen.getByText('The music wire data covers 0.1 to 6.5 mm (0.004 to 0.256 in)')).toBeTruthy()
+    expect(screen.queryByText('Spring rate')).toBeNull()
+  })
+})

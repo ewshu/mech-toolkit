@@ -64,6 +64,7 @@ test.each([
   ['#/solver/bolts', null],
   ['#/solver/bearings', null],
   ['#/solver/fits', 'Tolerance zones'],
+  ['#/solver/springs', null],
   ['#/solver/thermal', null],
 ])('%s has a sheet with every section, and Back returns', async (hash, chart) => {
   await open(hash)

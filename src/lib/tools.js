@@ -29,7 +29,7 @@ export const calculators = [
     path: '/solver/springs',
     title: 'Helical compression springs',
     subtitle: 'Rate, shear stress, solid height, and buckling',
-    reference: 'ASTM A228',
+    reference: 'Shigley, 11th ed.',
   },
   {
     path: '/solver/thermal',

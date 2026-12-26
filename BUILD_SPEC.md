@@ -398,11 +398,12 @@ Each material has E, G, ν, α, density, and yield, plus a `source`. A material 
 - Wire diameter d.
 - Mean coil diameter D (or OD, with `D = OD − d`).
 - Active coils Na.
-- Shear modulus G (from the material picker).
+- Shear modulus G, from the wire size or entered. The wire table is used, not the music wire entry in `materials.json`.
 - End type: plain, plain-ground, squared, squared-ground. Total coils and solid height come from a cited source.
 - Free length L0.
 - Applied force F or deflection y.
-- Allowable shear Ssy, entered directly. Optional helper: `Sut = A/d^m` with A and m from a cited data file (ASTM A228 and a spring wire manufacturer; add to VERIFY.md).
+- Allowable shear, `Ssy = fraction · Sut`, with the fraction editable (0.45 by default) and `Sut = A/d^m`.
+- Material: music wire (ASTM A228) only, 0.10 to 6.5 mm. Other diameters are refused.
 - End-condition constant α for the buckling check.
 
 **Equations**
@@ -420,9 +421,13 @@ Each material has E, G, ν, α, density, and yield, plus a `source`. A material 
 - Spring index outside 4–12.
 
 **Test**
-- d = 2 mm, D = 20 mm, Na = 10, G = 81.7 GPa.
+- d = 2 mm, D = 20 mm, Na = 10, G = 81.7 GPa, entered.
 - Expected: k ≈ 2.04 N/mm.
 - At F = 20 N: C = 10, KB ≈ 1.135, τ ≈ 144.5 MPa.
+- Music wire, d = 2.5 mm, OD = 31 mm, plain and ground, Nt = 14: k ≈ 1.314 N/mm, Ls = 35 mm, Sut ≈ 1936 MPa, Ssy ≈ 871 MPa.
+- d = 7 mm is refused.
+
+**Reference:** Shigley's Mechanical Engineering Design, 11th ed., Tables 10-1, 10-2, and 10-4 to 10-6. Values from the owner.
 
 ### 5.6 Thermal expansion
 
