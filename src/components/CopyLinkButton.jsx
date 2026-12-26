@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link2 } from 'lucide-react'
 
-// The address bar always holds the current inputs, so the link is the page's own address
-export default function CopyLinkButton() {
+// The address bar holds the current inputs, so the link is the page's own address unless `getLink` says otherwise
+export default function CopyLinkButton({ getLink = () => window.location.href }) {
   const [message, setMessage] = useState('')
 
   useEffect(() => {
@@ -13,7 +13,7 @@ export default function CopyLinkButton() {
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(window.location.href)
+      await navigator.clipboard.writeText(getLink())
       setMessage('Link copied')
     } catch {
       setMessage('The browser blocked copying. Copy the address from the address bar instead.')

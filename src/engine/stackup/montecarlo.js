@@ -131,6 +131,7 @@ export function simulateStack({ rows, count = defaultSampleCount, seed = default
   return {
     count,
     seed,
+    limits: { lower, upper },
     mean: sampleMean,
     sigma,
     min: samples[0],

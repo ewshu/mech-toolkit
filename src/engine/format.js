@@ -15,14 +15,15 @@ export function formatNumber(number, digits = 4) {
   return value.toLocaleString('en-US', { maximumSignificantDigits: digits }).replace('-', '−')
 }
 
+function withDecimals(number, [minimumFractionDigits, maximumFractionDigits]) {
+  const text = number.toLocaleString('en-US', { minimumFractionDigits, maximumFractionDigits })
+  return text.replace(/^-(?=[0.]+$)/, '').replace('-', '−') // no sign on a value that rounds to 0
+}
+
 // An SI value in the given unit, as text without the unit
 export function formatQuantity(value, unit, quantity) {
   const { decimals, signed } = quantities[quantity]
   const number = fromSI(value, unit, quantity)
-  if (decimals) {
-    const [minimumFractionDigits, maximumFractionDigits] = decimals[unit]
-    return number.toLocaleString('en-US', { minimumFractionDigits, maximumFractionDigits }).replace('-', '−')
-  }
-  const text = formatNumber(number)
+  const text = decimals ? withDecimals(number, decimals[unit]) : formatNumber(number)
   return signed && number > 0 ? `+${text}` : text
 }

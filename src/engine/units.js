@@ -13,6 +13,9 @@ export const quantities = {
   nominalSize: { si: 'm', metric: 'mm', imperial: 'mm', units: ['mm'] },
   // A limit such as 24.993 mm, where 4 significant figures would hide the tolerance
   limitOfSize: { si: 'm', metric: 'mm', imperial: 'in', units: ['mm', 'in'], decimals: { mm: [3, 4], in: [5, 5] } },
+  // A dimension as it would be written on a drawing, without extra zeros
+  dimension: { si: 'm', metric: 'mm', imperial: 'in', units: ['mm', 'in'], decimals: { mm: [0, 4], in: [0, 5] } },
+  tolerance: { si: 'm', metric: 'mm', imperial: 'in', units: ['mm', 'in'], decimals: { mm: [0, 4], in: [0, 5] }, signed: true },
   // How far a limit is from the nominal size, written with its sign
   deviation: { si: 'm', metric: 'um', imperial: 'mil', units: ['um', 'mil'], signed: true },
   clearance: { si: 'm', metric: 'um', imperial: 'mil', units: ['um', 'mil'] },

@@ -14,6 +14,7 @@ const built = {
   '/solver/bearings': lazy(() => import('@/pages/Bearings')),
   '/solver/fits': lazy(() => import('@/pages/Fits')),
   '/solver/thermal': lazy(() => import('@/pages/Thermal')),
+  '/stack-up': lazy(() => import('@/pages/StackUp')),
 }
 
 export default function App() {

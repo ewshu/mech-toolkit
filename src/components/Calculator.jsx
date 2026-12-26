@@ -1,8 +1,8 @@
 import CopyLinkButton from '@/components/CopyLinkButton'
-import Equation from '@/components/Equation'
 import Page from '@/components/Page'
 import ResultPanel from '@/components/ResultPanel'
 import Section from '@/components/Section'
+import Working from '@/components/Working'
 
 // Null when the numbers are so extreme that the answer overflows
 function attempt(solve) {
@@ -50,25 +50,7 @@ export default function Calculator({ title, state, errors, solve, drawing, child
       {result && (
         <>
           {drawing?.(result)}
-          <Section title="Equations">
-            <div className="grid gap-x-8 pt-3 sm:grid-cols-2">
-              {result.equations.map((latex) => (
-                <Equation key={latex} latex={latex} />
-              ))}
-            </div>
-            {result.notes.map((note) => (
-              <p key={note} className="pt-2">
-                {note}
-              </p>
-            ))}
-          </Section>
-          <Section title="References">
-            <ul className="space-y-1 pt-3">
-              {result.references.map((reference) => (
-                <li key={reference}>{reference}</li>
-              ))}
-            </ul>
-          </Section>
+          <Working result={result} />
         </>
       )}
     </Page>
