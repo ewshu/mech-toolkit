@@ -184,6 +184,7 @@ Notes on tokens:
 
 - Buttons name the action: "Add dimension", "Import CSV", "Export CSV", "Export calc sheet", "Copy link", "Copy as Markdown".
 - Errors say what is wrong and how to fix it.
+- Every tool page starts with a collapsible "How to use" panel: what it does, inputs, and assumptions and limits, in 80 to 150 words. It is open on the first visit and remembers per tool if it was closed.
 - Empty stack-up state: "Add the first dimension in your loop, or import a CSV."
 - No all-caps labels, no marketing language.
 

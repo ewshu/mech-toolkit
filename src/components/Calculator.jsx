@@ -1,4 +1,5 @@
 import CalcSheet from '@/components/CalcSheet'
+import HowTo from '@/components/HowTo'
 import Page from '@/components/Page'
 import ResultActions from '@/components/ResultActions'
 import ResultPanel from '@/components/ResultPanel'
@@ -44,6 +45,7 @@ export default function Calculator({ title, state, errors, solve, chart, childre
             Part of this link could not be read ({unknown.join(', ')}). The default was used instead, so check the inputs.
           </p>
         )}
+        <HowTo />
         <div className="grid gap-8 pt-5 md:grid-cols-2">
           <form className="min-w-0 space-y-3" onSubmit={(event) => event.preventDefault()}>
             {children}

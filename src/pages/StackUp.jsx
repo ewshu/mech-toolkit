@@ -2,6 +2,7 @@ import { useId, useState } from 'react'
 import { FileText, Plus, TriangleAlert, Undo2 } from 'lucide-react'
 import Button from '@/components/Button'
 import CalcSheet from '@/components/CalcSheet'
+import HowTo from '@/components/HowTo'
 import Histogram from '@/components/Histogram'
 import Page from '@/components/Page'
 import ParetoBars from '@/components/ParetoBars'
@@ -234,6 +235,7 @@ export default function StackUp() {
             The stack in this link could not be read. The link may have been cut short, so ask for it again.
           </p>
         )}
+        <HowTo />
         {file && (
           <p className="flex items-start gap-1.5 pt-3 font-sans text-[14px] text-text">
             <FileText size={14} aria-hidden="true" className="mt-[3px] shrink-0 text-sub" />

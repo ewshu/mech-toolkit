@@ -306,7 +306,7 @@ describe('limits and fits calculator', () => {
     expect(screen.getByText('ISO 286-2 has no g10 at this size. Use grade 5 to 8.')).toBeTruthy()
     expect(screen.getByRole('combobox', { name: 'Shaft grade' }).getAttribute('aria-invalid')).toBe('true')
     type('Nominal size', '501')
-    expect(screen.getByText(/up to 500 mm/)).toBeTruthy()
+    expect(screen.getByText(/covers sizes up to 500 mm/)).toBeTruthy()
   })
 
   test('the fit at temperature sits next to the fit at 20 °C', async () => {
