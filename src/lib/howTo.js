@@ -64,6 +64,7 @@ export const howTo = {
       'Sizes apply at 20 °C (ISO 1). The fit at temperature assumes both parts reach the same uniform temperature.',
       'Since 2010 the ISO 286 default is two-point size. If the fit depends on the envelope, add Ⓔ to the drawing callout.',
       'Press-fit stresses are not calculated.',
+      'Values from ISO 286-2:1988 with its 2006 corrigendum; not yet checked against the 2010 edition.',
     ],
   },
   '/solver/springs': {

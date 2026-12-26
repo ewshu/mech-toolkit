@@ -25,7 +25,7 @@ After each phase, review and reply "OK, next phase."
 
 A static website with two tools.
 
-**Solver.** Design calculators for:
+**Mechanical Solvers.** Design calculators for:
 - bolt preload and tightening torque
 - beam deflection and bending stress
 - rolling bearing L10 life
@@ -40,7 +40,7 @@ Every calculator and the stack-up produce:
 - a **shareable link** that reproduces the exact inputs
 - a **Copy as Markdown** export
 
-Working title: **Design calcs** (the owner may rename it). The site must look like the owner's portfolio (Section 3) so the two feel like one body of work. Portfolio source: https://github.com/ewshu/updated-portfolio
+Working title: **Mechanical Toolkit**. The site must look like the owner's portfolio (Section 3) so the two feel like one body of work. Portfolio source: https://github.com/ewshu/updated-portfolio
 
 ---
 
@@ -129,14 +129,14 @@ Notes on tokens:
 **Header** (same structure as the portfolio's `Header.jsx`)
 - Row 1: site name in Instrument Serif, linking home (left); theme switch (right).
 - Row 2, 15 px, `sub` color: "by Eshwar Pamula" linking to the portfolio (left); a Metric / Imperial segmented toggle (right).
-- Nav row with links "Solver", "Stack-up", "About", and "Portfolio" (external, with lucide `ArrowUpRight`).
+- Nav row with links "Mechanical Solvers", "Stack-up", "About", and "Portfolio" (external, with lucide `ArrowUpRight`).
   - Each link: 15 px, `sub` color, `px-[10px] py-1.5 rounded-md hover:bg-hover`.
   - The row is pulled left by 10 px so the first link aligns with the name.
   - The nav has `border-b border-line`.
 
 **Section pattern**
 - `section-heading`, then `border-t border-dotted border-rule`, then a list with `divide-y divide-dashed divide-dash`.
-- The solver index on the home page uses this pattern. Each calculator is a row with:
+- The Mechanical Solvers list on the home page uses this pattern. Each calculator is a row with:
   - title (Inter 500, `ink`)
   - a subtitle saying what it solves (`sub`)
   - the governing reference in the right column (e.g., "ISO 898-1", "ISO 281"), styled like the portfolio's year column
@@ -428,7 +428,7 @@ Each material has E, G, ν, α, density, and yield, plus a `source`. A material 
 - Music wire, d = 2.5 mm, OD = 31 mm, plain and ground, Nt = 14: k ≈ 1.314 N/mm, Ls = 35 mm, Sut ≈ 1936 MPa, Ssy ≈ 871 MPa.
 - d = 7 mm is refused.
 
-**Reference:** Shigley's Mechanical Engineering Design, 11th ed., Tables 10-1, 10-2, and 10-4 to 10-6. Values from the owner.
+**Reference:** Shigley's Mechanical Engineering Design, 11th ed., Tables 10-1, 10-2, and 10-4 to 10-6, and Eq. (10-13) for the stability limit. Values from the owner.
 
 ### 5.6 Thermal expansion
 
@@ -604,7 +604,7 @@ Behavior:
 - Lint passes; one placeholder Vitest test passes; `npm run build` succeeds.
 
 **Phase 2: Design shell.**
-- Tokens, fonts, theme switch, header, nav, footer, a Home page with the solver index list, and an About page.
+- Tokens, fonts, theme switch, header, nav, footer, a Home page with the Mechanical Solvers list, and an About page.
 - Matches the portfolio in both themes.
 - No theme flash on reload in night mode.
 - Visible keyboard focus everywhere.
@@ -614,7 +614,7 @@ Behavior:
 - `units.js`, `result.js`, `rng.js`, `materials.json` with sources, and `VERIFY.md` created.
 - Tests pass for unit conversion (including temperature vs. ΔT) and for RNG reproducibility.
 
-**Phase 4: Solver calculators.**
+**Phase 4: Mechanical Solvers.**
 - Build the beam calculator completely first: engine, tests, page, curve visual, checks, unit toggle, share link.
 - Stop for review.
 - Then build bolts, bearings, fits, springs, and thermal the same way.

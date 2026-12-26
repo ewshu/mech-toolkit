@@ -1,4 +1,4 @@
-// The solver index on the home page, and the routes behind it.
+// The Mechanical Solvers list on the home page, and the routes behind it.
 // `reference` is the governing source shown in the right column.
 export const calculators = [
   {

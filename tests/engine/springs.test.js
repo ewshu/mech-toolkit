@@ -60,6 +60,14 @@ test('music wire, d 2.5 mm, OD 31 mm, plain and ground, 14 total coils', () => {
   close(output(result, 'S_{sy}'), 871e6)
 })
 
+test('critical free length for stability, Eq. (10-13): D 28.5 mm, α 0.5', () => {
+  const result = solveSpring({ ...spec, d: mm(2.5), D: mm(28.5), L0: mm(149), support: 'flat' })
+  close(result.checks[1].limit, mm(149.91)) // 2.63 × 28.5 / 0.5
+  expect(result.checks[1].pass).toBe(true)
+  expect(solveSpring({ ...spec, d: mm(2.5), D: mm(28.5), L0: mm(151), support: 'flat' }).checks[1].pass).toBe(false)
+  expect(result.references.join('\n')).toContain('Eq. (10-13) (absolute stability)')
+})
+
 describe('wire data', () => {
   test('sizes outside the table are refused, and its ends are not', () => {
     const error = (d) => validateSpring({ ...spec, d, D: d * 8, L0: 1 }).d

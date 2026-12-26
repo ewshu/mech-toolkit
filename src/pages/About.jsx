@@ -10,7 +10,7 @@ export default function About() {
       <Section title="About" as="h1">
         <div className="space-y-3 pt-3">
           <p>
-            This site has two tools for mechanical design. The solver covers bolts, beams, bearings, fits, springs, and
+            Mechanical Toolkit has two parts. Mechanical Solvers covers bolts, beams, bearings, fits, springs, and
             thermal expansion. The stack-up tool works out how the tolerances in a chain of dimensions add up at a gap.
           </p>
           <p>

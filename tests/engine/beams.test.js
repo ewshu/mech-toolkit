@@ -117,7 +117,7 @@ describe('checks and warnings', () => {
   test('names the material, its yield basis, and its sources', () => {
     const material = materials.find(({ id }) => id === '1018-cd')
     const result = solveBeam({ ...spec, material })
-    expect(result.inputs.map(({ name }) => name)).toContain('Yield strength (typical)')
+    expect(result.inputs.map(({ name }) => name)).toContain('Yield strength (estimated minimum)')
     expect(result.references.join()).toContain('MatWeb, AISI 1018 Steel, cold drawn')
     expect(result.warnings.join()).toContain('have not been checked')
   })

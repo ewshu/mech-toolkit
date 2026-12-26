@@ -29,7 +29,7 @@ export default function Home() {
       <h1 className="mb-6 sm:mb-8 text-[21px] max-[760px]:text-[19px] font-medium leading-snug text-ink">
         Calculators and tolerance stack-ups for mechanical design.
       </h1>
-      <Section title="Solver">
+      <Section title="Mechanical Solvers">
         <ToolList tools={calculators} />
       </Section>
       <Section title="Stack-up">

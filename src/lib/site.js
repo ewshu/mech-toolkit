@@ -1,4 +1,4 @@
-export const SITE_NAME = 'Design calcs'
+export const SITE_NAME = 'Mechanical Toolkit'
 export const DISCLAIMER = 'For preliminary design. Verify against the governing standard before release.'
 export const AUTHOR = 'Eshwar Pamula'
 export const PORTFOLIO_URL = 'https://eshwarp.com'

@@ -29,10 +29,11 @@ test('C360 is rod up to 1 in, per ASTM B16', () => {
   expect(find('c360-h02').yieldBasis).toBe('minimum')
 })
 
-test('every source is used, and none is Shigley', () => {
+test('every source is used, and Shigley only for the 1018 yield', () => {
   const used = new Set(data.materials.flatMap((entry) => Object.keys(materialProperties).map((key) => entry[key]?.source)))
   expect(Object.keys(data.sources).filter((id) => !used.has(id))).toEqual([])
-  expect(JSON.stringify(data)).not.toMatch(/shigley/i)
+  const fromShigley = data.materials.flatMap((entry) => Object.keys(materialProperties).filter((key) => entry[key]?.source === 'shigley').map((key) => `${entry.id} ${key}`))
+  expect(fromShigley).toEqual(['1018-cd yield'])
 })
 
 test('a material is matched on the values given, within field rounding', () => {
@@ -54,7 +55,7 @@ describe.each(data.materials.map((entry) => [entry.id, entry]))('%s', (id, entry
 
   test('says whether the yield is a minimum or typical, and for what', () => {
     if (!entry.yield) return
-    expect(['minimum', 'typical']).toContain(entry.yield.basis)
+    expect(['minimum', 'estimated minimum', 'typical']).toContain(entry.yield.basis)
     expect(entry.yield.appliesTo).toBeTruthy()
   })
 

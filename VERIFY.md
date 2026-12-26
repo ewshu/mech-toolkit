@@ -7,39 +7,41 @@ I opened and read every source below on 2026-12-25, with these exceptions, which
 - MakeItFrom and Online Metals refused automated access. You checked both pages.
 - EN 10083-3, ISO 1:2022, ISO 14405-1, and the facts about the 2010 edition of ISO 286-2.
 - The list of items in ISO 286-2:1988/Cor 1:2006.
-- Every spring value and the preload fractions, from Shigley's Mechanical Engineering Design, 11th ed., and Machinery's Handbook, 31st ed. I have not opened either book.
+- Every spring value, the 1018 yield, and the preload fractions, from Shigley's Mechanical Engineering Design, 11th ed., and Machinery's Handbook, 31st ed. I have not opened either book.
+- Four pages you sent that did not open for me: the University of Idaho springs poster, Engineers Edge, Bossard's hardness white paper, and the Copper Development Association's free-cutting brass page. What this file says about the first three comes from you.
 
 ## Check these first
 
 - **ISO 286-2 corrigendum.** ISO 286-2:1988/Cor 1:2006 has four items. The list came from you; I have not seen the corrigendum. Only f9 is within the calculator's range (holes H6 to H11; shafts c to s, grades 5 to 11), and it is applied. All four are listed under "Limits and fits" below. If the calculator ever adds A, E, or R holes, apply the other three first.
 - **1018 and music wire expansion, 12 × 10⁻⁶/K.** You checked both. MakeItFrom rounds to two significant figures, so the true value could be anywhere from 11.5 to 12.5.
-- **1018 yield, 370 MPa.** AZoM doesn't say whether this is a minimum, or for what size, so it is marked typical. You checked the 54 ksi cross-check at Online Metals.
+- **1018 yield, 370 MPa.** Now an estimated ASTM minimum for 18 to 32 mm (3/4 to 1 1/4 in) bar, from Shigley Table A-20 (“Deterministic ASTM Minimum Tensile and Yield Strengths for Some Hot-Rolled and Cold-Drawn Steels”), which takes it from the 1986 SAE Handbook. The number did not change, but the source did, so its box is unticked again. AZoM and Online Metals are cross-checks. The other 1018 values are for cold-drawn 1018 with no size stated.
 - **42CrMo4 / 4140 round bar.** The 750 MPa is Ovako's lower yield strength (ReL) for its 42CrMo4 variants 6082 and 327A, and the size range stops just short of 40 mm. You confirmed that it matches the EN 10083-3 minimum. Ovako's 940 MPa row is for a separate special product (SB 4288 bar) and is not used.
 - **304 G, 76 GPa.** Calculated from the A240 page's E and ν = 0.27. That ν comes from a table for sheet and strip up to 0.187 in, not plate.
 - **304 yield, 205 MPa.** This is AZoM's listing of the ASTM A240 minimum. I did not have A240 itself.
-- **C360 yield, 25 ksi.** From the 1985 edition of ASTM B16, the only one I could open. Check it against the current edition.
+- **C360 yield, 25 ksi.** From the 1985 edition of ASTM B16, the only one I could open. The current edition is ASTM B16/B16M-24. Ferrobend's summary of B16/B16M lists the same 25 ksi for H02 rod up to 1/2 in and over 1/2 to 1 in, so the entry still covers up to 1 in. The Copper Development Association's [free-cutting brass page](https://copper.org/applications/rodbar/alloy360/free_cutting.php) returned “page not found”, so its minimum specs table is still to be checked.
 - **Delrin ν, 0.35.** Published for Delrin 500, not for 500P. G is calculated from it.
-- **Bolt proof strengths.** From the 1999 edition of ISO 898-1. The current edition is ISO 898-1:2013. I have not seen it, but AmesWeb's chart cites it and lists the same proof stresses (580, 600, 830, and 970 MPa).
-- **SAE J429 proof strengths.** From Portland Bolt's summary, not the standard.
+- **Bolt proof strengths.** From the 1999 edition of ISO 898-1. The current edition is ISO 898-1:2013. I have not seen it, but AmesWeb's chart cites it and lists the same proof stresses (580, 600, 830, and 970 MPa). It also lists 650 MPa for class 9.8, which the calculator does not offer. You report that Table 3 of [Bossard's hardness white paper](https://www.bossard.com/-/media/bossard-group/website/documents/white-paper/7-metallic-hardness-measurement-en-whitepaper.pdf?la=en-cn) lists the same values; that link returned “page not found” for me.
+- **SAE J429 proof strengths.** From Portland Bolt's summary. Fastenal's chart lists the same values for grades 5 and 8. Neither is the standard itself.
 - **ISO 286 edition.** The tables are from ISO 286-2:1988. The current edition is ISO 286-2:2010, which replaced it, incorporated Cor 1:2006, and has its own Cor 1:2013. These values have not been checked against the 2010 tables.
 - **ISO 286 consistency check.** Every printed limit the calculator covers (1,051 classes and size ranges) is in `tests/data/iso286Printed.js`. A test checks that upper minus lower equals IT, and that each letter has the same fundamental deviation in every grade. There is one mismatch: f9 over 250 to 315 mm, printed as −185 where −56 less IT9 (130) is −186. k changes at grade 8, as the standard intends. js has no mismatches, because this edition prints exact halves such as ±10.5; rounding them down is an option it leaves to national standards. A misprint that shifted both limits in every grade alike would not show up in this check.
 - **ISO 286 shaft grades.** The lists cover grades 5 to 11 only. The tables go further for some letters.
 - **Reliability factors.** These are the ISO 281:2007 values, read from JTEKT Koyo's site. ISO 281:1990 lists lower ones.
 - **α for 6061, 7075, and Ti-6Al-4V.** Read from graphs, so good to about ± 0.1 × 10⁻⁶/°F.
-- **Spring formulas.** The rate, shear stress, and Bergsträsser factor are the ones in BUILD_SPEC.md section 5.5. I found no open source that states them to check against.
+- **Spring formulas.** The rate, shear stress, and Bergsträsser factor now have open sources, listed under "Springs" below. The engrXiv report is about extension springs, but the body stress and the factor are the same. NPTEL gives the Ks and Wahl factors, not Bergsträsser's. You also sent [Engineers Edge](https://www.engineersedge.com/calculators/helical_spring_fatigue_loading_15645.htm) for the Bergsträsser factor; it refused automated access.
+- **Spring stability.** The α values are from Table 10-2, but the limit L0 < 2.63·D/α is Eq. (10-13). You sent the [University of Idaho springs poster](https://www.webpages.uidaho.edu/mindworks/machine_design/posters/pdf/springs.pdf) as a cross-check for the rate, critical deflection, and α. It did not open for me, so compare it by hand.
 - **Spring tensile strength.** The calculator uses A = 2211 MPa·mm^m in both unit systems. The 201 kpsi·in^m figure gives a strength about 0.2% higher, from rounding.
-- **Preload fractions of 0.75 and 0.90.** Both sources came from you. I have not opened either book, so the page or section is yours to confirm.
+- **Preload fractions of 0.75 and 0.90.** Both sources came from you, and I have not opened either book. Machinery's Handbook has them on p. 1653. The page in Shigley ch. 8 is yours to confirm: a secondary source puts it at p. 442 of the 9th edition.
 
 ## Materials
 
-### 1018 cold-drawn steel (spec and size not stated)
+### 1018 cold-drawn bar, 18–32 mm
 
 - [ ] E: 200 GPa. [MatWeb, AISI 1018 Steel, cold drawn (archived 2015-05-29)](https://web.archive.org/web/20150529142948/http://www.matweb.com:80/search/DataSheet.aspx?MatGUID=3a9cc570fbb24d119f08db22a53e2421). Cross-check: [AZoM](https://www.azom.com/article.aspx?ArticleID=9138) lists 205 GPa for cold-drawn 1018.
 - [ ] G: 78 GPa. [MatWeb, AISI 1018 Steel, cold drawn (archived 2015-05-29)](https://web.archive.org/web/20150529142948/http://www.matweb.com:80/search/DataSheet.aspx?MatGUID=3a9cc570fbb24d119f08db22a53e2421). Cross-check: [AZoM](https://www.azom.com/article.aspx?ArticleID=9138) lists 80 GPa, as typical for steel.
 - [ ] ν: 0.29. [MatWeb, AISI 1018 Steel, cold drawn (archived 2015-05-29)](https://web.archive.org/web/20150529142948/http://www.matweb.com:80/search/DataSheet.aspx?MatGUID=3a9cc570fbb24d119f08db22a53e2421). Cross-check: [AZoM](https://www.azom.com/article.aspx?ArticleID=9138) lists 0.29 for cold-drawn 1018.
 - [x] α: 12 × 10⁻⁶/K. [MakeItFrom, SAE-AISI 1018 (G10180) Carbon Steel](https://www.makeitfrom.com/material-properties/SAE-AISI-1018-G10180-Carbon-Steel). MakeItFrom rounds to two significant figures. Cross-check: [AmesWeb](https://amesweb.info/Materials/Linear_Thermal_Expansion_Coefficient_of_Steel.aspx) lists 11.7 × 10⁻⁶/K for annealed 1020, 0 to 100 °C.
 - [ ] Density: 7.87 g/cm³. [MatWeb, AISI 1018 Steel, cold drawn (archived 2015-05-29)](https://web.archive.org/web/20150529142948/http://www.matweb.com:80/search/DataSheet.aspx?MatGUID=3a9cc570fbb24d119f08db22a53e2421). Cross-check: [AZoM](https://www.azom.com/article.aspx?ArticleID=9138) lists 7.87 g/cm³.
-- [x] Yield: 370 MPa (typical: cold-drawn stock, size not stated). [AZoM, AISI 1018 Carbon Steel (UNS G10180)](https://www.azom.com/article.aspx?ArticleID=9138). Cross-check: [Online Metals](https://www.onlinemetals.com/en/buy/carbon-steel/0-125-x-0-5-carbon-steel-rectangle-bar-1018-cold-finish/pid/4802) lists 54 ksi (372 MPa) for cold-finished bar.
+- [ ] Yield: 370 MPa (estimated minimum: 18 to 32 mm (3/4 to 1 1/4 in) bar). Shigley's Mechanical Engineering Design, 11th ed., Table A-20. From you. Shigley takes this ASTM minimum from the 1986 SAE Handbook, and lists Sut as 440 MPa. Cross-checks: [AZoM](https://www.azom.com/article.aspx?ArticleID=9138) lists 370 MPa for cold-drawn 1018, and [Online Metals](https://www.onlinemetals.com/en/buy/carbon-steel/0-125-x-0-5-carbon-steel-rectangle-bar-1018-cold-finish/pid/4802) lists 54 ksi (372 MPa) for cold-finished bar.
 
 ### 4140 Q&T bolting steel (ASTM A193 B7, up to 2.5 in)
 
@@ -103,7 +105,7 @@ I opened and read every source below on 2026-12-25, with these exceptions, which
 - [ ] ν: 0.321. Calculated from the other two elastic constants with E = 2G(1 + ν)
 - [ ] α: 11.4 × 10⁻⁶/°F (mean, 68 to 572 °F). [Copper Development Association, C36000 alloy data](https://alloys.copper.org/alloy/C36000)
 - [ ] Density: 0.307 lb/in³. [Copper Development Association, C36000 alloy data](https://alloys.copper.org/alloy/C36000)
-- [ ] Yield: 25 ksi (minimum: half-hard rod up to 1 in). [ASTM B16-85, Free-Cutting Brass Rod, Bar and Shapes for Use in Screw Machines](https://archive.org/details/gov.law.astm.b16.1985), Table 2, Rod, H02
+- [ ] Yield: 25 ksi (minimum: half-hard rod up to 1 in). [ASTM B16-85, Free-Cutting Brass Rod, Bar and Shapes for Use in Screw Machines](https://archive.org/details/gov.law.astm.b16.1985), Table 2, Rod, H02. Cross-checks: [Ferrobend](https://ferrobend.com/specifications/astm/bars-rods/b16-b16m)'s summary of B16/B16M (edition not stated) lists 25 ksi up to 1/2 in and over 1/2 to 1 in. The [Copper Development Association](https://alloys.copper.org/alloy/C36000) lists 25 ksi as typical below 1/2 in, and no yield at 3/4 in.
 
 ### Delrin 500P NC010 acetal (POM-H), molded
 
@@ -130,9 +132,9 @@ I opened and read every source below on 2026-12-25, with these exceptions, which
 - [ ] Class 8.8, over 16 to 39 mm: 600 MPa. [IS 1367-3:2002, identical to ISO 898-1:1999](https://law.resource.org/pub/in/bis/S01/is.1367.3.2002.pdf), Table 3, stress under proof load. Cross-check: [AmesWeb, Metric Bolt Grades Chart](https://amesweb.info/Screws/metric-bolt-grades.aspx), which cites ISO 898-1:2013 and lists the same proof stress
 - [ ] Class 10.9, 1.6 to 39 mm: 830 MPa. [IS 1367-3:2002, identical to ISO 898-1:1999](https://law.resource.org/pub/in/bis/S01/is.1367.3.2002.pdf), Table 3, stress under proof load. Cross-check: [AmesWeb, Metric Bolt Grades Chart](https://amesweb.info/Screws/metric-bolt-grades.aspx), which cites ISO 898-1:2013 and lists the same proof stress
 - [ ] Class 12.9, 1.6 to 39 mm: 970 MPa. [IS 1367-3:2002, identical to ISO 898-1:1999](https://law.resource.org/pub/in/bis/S01/is.1367.3.2002.pdf), Table 3, stress under proof load. Cross-check: [AmesWeb, Metric Bolt Grades Chart](https://amesweb.info/Screws/metric-bolt-grades.aspx), which cites ISO 898-1:2013 and lists the same proof stress
-- [ ] SAE grade 5, 0.25 to 1 in: 85 ksi. [Portland Bolt, SAE J429](https://www.portlandbolt.com/technical/specifications/sae-j429/), mechanical requirements table, proof load
-- [ ] SAE grade 5, over 1 to 1.5 in: 74 ksi. [Portland Bolt, SAE J429](https://www.portlandbolt.com/technical/specifications/sae-j429/), mechanical requirements table, proof load
-- [ ] SAE grade 8, 0.25 to 1.5 in: 120 ksi. [Portland Bolt, SAE J429](https://www.portlandbolt.com/technical/specifications/sae-j429/), mechanical requirements table, proof load
+- [ ] SAE grade 5, 0.25 to 1 in: 85 ksi. [Portland Bolt, SAE J429](https://www.portlandbolt.com/technical/specifications/sae-j429/), mechanical requirements table, proof load. Cross-check: [Fastenal, Mechanical Properties of Inch Fasteners](https://crafter.fastenal.com/static-assets/pdfs/Mechanical_Properties_of_Inch_Fasteners.pdf), which lists the same proof load
+- [ ] SAE grade 5, over 1 to 1.5 in: 74 ksi. [Portland Bolt, SAE J429](https://www.portlandbolt.com/technical/specifications/sae-j429/), mechanical requirements table, proof load. Cross-check: [Fastenal, Mechanical Properties of Inch Fasteners](https://crafter.fastenal.com/static-assets/pdfs/Mechanical_Properties_of_Inch_Fasteners.pdf), which lists the same proof load
+- [ ] SAE grade 8, 0.25 to 1.5 in: 120 ksi. [Portland Bolt, SAE J429](https://www.portlandbolt.com/technical/specifications/sae-j429/), mechanical requirements table, proof load. Cross-check: [Fastenal, Mechanical Properties of Inch Fasteners](https://crafter.fastenal.com/static-assets/pdfs/Mechanical_Properties_of_Inch_Fasteners.pdf), which lists the same proof load
 
 ### Coarse pitches
 
@@ -163,8 +165,8 @@ I opened and read every source below on 2026-12-25, with these exceptions, which
 
 ### Preload fractions
 
-- [ ] Fi = 0.75·At·Sp for reusable connections. Machinery's Handbook, 31st ed., bolt preload section; and Shigley's Mechanical Engineering Design, 11th ed., ch. 8. From you.
-- [ ] Fi = 0.9·At·Sp for permanent connections. Machinery's Handbook, 31st ed., bolt preload section; and Shigley's Mechanical Engineering Design, 11th ed., ch. 8. From you.
+- [ ] Fi = 0.75·At·Sp for reusable connections. Machinery's Handbook, 31st ed., p. 1653, Fasteners section, “Torque and Tension in Fasteners — Tightening Bolts”; and Shigley's Mechanical Engineering Design, 11th ed., ch. 8. From you.
+- [ ] Fi = 0.9·At·Sp for permanent connections. Machinery's Handbook, 31st ed., p. 1653, Fasteners section, “Torque and Tension in Fasteners — Tightening Bolts”; and Shigley's Mechanical Engineering Design, 11th ed., ch. 8. From you.
 
 ### Nut factors
 
@@ -266,6 +268,12 @@ I opened and read every source below on 2026-12-25, with these exceptions, which
 - [ ] G, over 0.125 in: 11.6 Mpsi (80 GPa). Shigley's Mechanical Engineering Design, 11th ed., Table 10-5. From you.
 - [ ] Allowable shear, Ssy: 0.45 × Sut (static torsion, set not removed). Shigley's Mechanical Engineering Design, 11th ed., Table 10-6. From you.
 
+### Spring formulas
+
+- [ ] Spring rate: k = G·d⁴/(8·D³·Na). [NPTEL, Machine Design II (IIT Madras), module 4.2, Design of Coil Springs](https://archive.nptel.ac.in/content/storage2/courses/112106137/pdf/4_2.pdf), deflection and stiffness of the spring
+- [ ] Shear stress: τ = KB·8·F·D/(π·d³). [John, Mohan, and Wenger, Technical report on the design of extension springs for the 2-RRS-1-RRRR mechanism (engrXiv)](https://engrxiv.org/preprint/download/6183/10193/8603), eq. 2, p. 4. NPTEL has the same form, with the factor Ks or Kw in place of KB.
+- [ ] Bergsträsser factor: KB = (4C + 2)/(4C − 3), with C preferred from 4 to 12. [John, Mohan, and Wenger, Technical report on the design of extension springs for the 2-RRS-1-RRRR mechanism (engrXiv)](https://engrxiv.org/preprint/download/6183/10193/8603), eq. 2, p. 4
+
 ### Spring ends
 
 - [ ] Plain: Nt = Na, L0 = p·Na + d, Ls = d(Nt + 1). Shigley's Mechanical Engineering Design, 11th ed., Table 10-1. From you.
@@ -279,4 +287,4 @@ I opened and read every source below on 2026-12-25, with these exceptions, which
 - [ ] One end flat, the other pivoted: α = 0.707. Shigley's Mechanical Engineering Design, 11th ed., Table 10-2. From you.
 - [ ] Both ends pivoted: α = 1. Shigley's Mechanical Engineering Design, 11th ed., Table 10-2. From you.
 - [ ] One end clamped, the other free: α = 2. Shigley's Mechanical Engineering Design, 11th ed., Table 10-2. From you.
-- [ ] Absolutely stable if L0 < 2.63·D/α, for steel. Shigley's Mechanical Engineering Design, 11th ed., Table 10-2. From you.
+- [ ] Absolutely stable if L0 < 2.63·D/α, for steel. Shigley's Mechanical Engineering Design, 11th ed., Eq. (10-13). From you.

@@ -1,6 +1,6 @@
-# Design calcs
+# Mechanical Toolkit
 
-Mechanical design calculators and a tolerance stack-up tool that run in the browser. Every result shows its equations and references, so you can check it by hand.
+Mechanical Toolkit is a set of mechanical design calculators and a tolerance stack-up tool that run in the browser. Every result shows its equations and references, so you can check it by hand.
 
 **Live site: https://ewshu.github.io/mech-toolkit/**
 
@@ -43,13 +43,13 @@ Until every value in a material or table is ticked, it counts as unverified, and
 
 ### Main references
 
-- **Bolts:** ISO 898-1:1999 (read as IS 1367-3:2002), ISO 262:1998 (read as IS 4218-4:2001), SAE J429 as summarized by Portland Bolt, NASA RP-1228, and the Unbrako Engineering Guide
+- **Bolts:** ISO 898-1:1999 (read as IS 1367-3:2002), ISO 262:1998 (read as IS 4218-4:2001), SAE J429 as summarized by Portland Bolt and Fastenal, *Machinery's Handbook*, 31st ed., NASA RP-1228, and the Unbrako Engineering Guide
 - **Beams:** American Wood Council, Design Aid No. 6 (2005)
 - **Bearings:** ISO 281:1990 (read as IS 3824:2002), and the ISO 281:2007 reliability factors as published by JTEKT Koyo
 - **Fits:** ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied
-- **Springs:** *Shigley's Mechanical Engineering Design*, 11th ed.
+- **Springs:** *Shigley's Mechanical Engineering Design*, 11th ed., with the rate formula checked against NPTEL's *Machine Design II*
 - **Thermal expansion:** OpenStax, *University Physics Volume 2*
-- **Materials:** MIL-HDBK-5J, ASTM specifications, and manufacturer and materials databases, listed for each material in VERIFY.md
+- **Materials:** MIL-HDBK-5J, ASTM specifications, Shigley, and manufacturer and materials databases, listed for each material in VERIFY.md
 
 ## Run it locally
 

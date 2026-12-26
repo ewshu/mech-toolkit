@@ -11,7 +11,7 @@
     "delrin-design": { "title": "DuPont, Delrin acetal resin Design Guide, Module III, 230323C (95.1) (archived 2006-05-16)", "url": "https://web.archive.org/web/20060516093643/http://plastics.dupont.com/plastics/pdflit/americas/delrin/230323c.pdf" },
     "delrin-2006": { "title": "DuPont, Delrin Product and Property Guide (2006) (archived 2011-05-10)", "url": "https://web.archive.org/web/20110510215324/http://plastics.dupont.com/plastics/pdflit/americas/delrin/DELRIN_Prod_Prop_11_06.pdf" },
     "astm-b16": { "title": "ASTM B16-85, Free-Cutting Brass Rod, Bar and Shapes for Use in Screw Machines", "url": "https://archive.org/details/gov.law.astm.b16.1985" },
-    "azom-1018": { "title": "AZoM, AISI 1018 Carbon Steel (UNS G10180)", "url": "https://www.azom.com/article.aspx?ArticleID=9138" },
+    "shigley": { "title": "Shigley's Mechanical Engineering Design, 11th ed." },
     "mif-1018": { "title": "MakeItFrom, SAE-AISI 1018 (G10180) Carbon Steel", "url": "https://www.makeitfrom.com/material-properties/SAE-AISI-1018-G10180-Carbon-Steel" },
     "mif-a228": { "title": "MakeItFrom, ASTM A228 (SWP-A, K08500) Music Wire", "url": "https://makeitfrom.com/material-properties/ASTM-A228-SWP-A-K08500-Music-Wire" },
     "ovako-42crmo4": { "title": "Ovako, 42CrMo4 material data sheet (3 February 2026)", "url": "https://www.ovako.com/media/165/42crmo4.pdf" },
@@ -20,14 +20,14 @@
   "materials": [
     {
       "id": "1018-cd",
-      "name": "1018 cold-drawn steel (spec and size not stated)",
+      "name": "1018 cold-drawn bar, 18–32 mm",
       "verified": false,
       "E": { "value": 200, "unit": "GPa", "source": "matweb-1018", "check": "Cross-check: [AZoM](https://www.azom.com/article.aspx?ArticleID=9138) lists 205 GPa for cold-drawn 1018." },
       "G": { "value": 78, "unit": "GPa", "source": "matweb-1018", "check": "Cross-check: [AZoM](https://www.azom.com/article.aspx?ArticleID=9138) lists 80 GPa, as typical for steel." },
       "nu": { "value": 0.29, "unit": "", "source": "matweb-1018", "check": "Cross-check: [AZoM](https://www.azom.com/article.aspx?ArticleID=9138) lists 0.29 for cold-drawn 1018." },
       "alpha": { "value": 12, "unit": "ppm/K", "source": "mif-1018", "check": "MakeItFrom rounds to two significant figures. Cross-check: [AmesWeb](https://amesweb.info/Materials/Linear_Thermal_Expansion_Coefficient_of_Steel.aspx) lists 11.7 × 10⁻⁶/K for annealed 1020, 0 to 100 °C." },
       "density": { "value": 7.87, "unit": "g/cm^3", "source": "matweb-1018", "check": "Cross-check: [AZoM](https://www.azom.com/article.aspx?ArticleID=9138) lists 7.87 g/cm³." },
-      "yield": { "value": 370, "unit": "MPa", "basis": "typical", "appliesTo": "cold-drawn stock, size not stated", "source": "azom-1018", "check": "Cross-check: [Online Metals](https://www.onlinemetals.com/en/buy/carbon-steel/0-125-x-0-5-carbon-steel-rectangle-bar-1018-cold-finish/pid/4802) lists 54 ksi (372 MPa) for cold-finished bar." },
+      "yield": { "value": 370, "unit": "MPa", "basis": "estimated minimum", "appliesTo": "18 to 32 mm (3/4 to 1 1/4 in) bar", "source": "shigley", "where": "Table A-20", "check": "From you. Shigley takes this ASTM minimum from the 1986 SAE Handbook, and lists Sut as 440 MPa. Cross-checks: [AZoM](https://www.azom.com/article.aspx?ArticleID=9138) lists 370 MPa for cold-drawn 1018, and [Online Metals](https://www.onlinemetals.com/en/buy/carbon-steel/0-125-x-0-5-carbon-steel-rectangle-bar-1018-cold-finish/pid/4802) lists 54 ksi (372 MPa) for cold-finished bar." },
       "note": "Hot-rolled 1018 has a much lower yield strength."
     },
     {
@@ -112,7 +112,7 @@
       "nu": { "value": 0.321, "unit": "", "source": "isotropic" },
       "alpha": { "value": 11.4, "unit": "ppm/degF", "source": "cda-c360", "range": "mean, 68 to 572 °F" },
       "density": { "value": 0.307, "unit": "lb/in^3", "source": "cda-c360" },
-      "yield": { "value": 25, "unit": "ksi", "basis": "minimum", "appliesTo": "half-hard rod up to 1 in", "source": "astm-b16", "where": "Table 2, Rod, H02" },
+      "yield": { "value": 25, "unit": "ksi", "basis": "minimum", "appliesTo": "half-hard rod up to 1 in", "source": "astm-b16", "where": "Table 2, Rod, H02", "check": "Cross-checks: [Ferrobend](https://ferrobend.com/specifications/astm/bars-rods/b16-b16m)'s summary of B16/B16M (edition not stated) lists 25 ksi up to 1/2 in and over 1/2 to 1 in. The [Copper Development Association](https://alloys.copper.org/alloy/C36000) lists 25 ksi as typical below 1/2 in, and no yield at 3/4 in." },
       "note": "The minimum drops to 20 ksi for rod over 1 in to 2 in, and 15 ksi above that. Rectangular bar has its own minimums."
     },
     {

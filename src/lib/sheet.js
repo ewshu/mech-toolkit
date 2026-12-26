@@ -2,7 +2,7 @@
 // they can't disagree. Everything comes from the Result object.
 import { formatQuantity } from '@/engine/format'
 import { defaultUnit, unitLabel } from '@/engine/units'
-import { DISCLAIMER } from '@/lib/site'
+import { DISCLAIMER, SITE_NAME } from '@/lib/site'
 
 // Inputs get more figures than results: a sheet has to show the numbers that were used
 const INPUT_DIGITS = 6
@@ -74,6 +74,7 @@ export function sheetMarkdown(content, { titleBlock, date, link }) {
 
   return `${[
     `# ${plain(content.title)}`,
+    SITE_NAME,
     table(
       [{ name: 'Title block' }, { name: '' }],
       [...titleFields.map(({ key, label }) => [label, plain(titleBlock[key].trim())]), ['Date', date]],

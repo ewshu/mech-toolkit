@@ -7,6 +7,7 @@
     "rp1228": { "title": "NASA RP-1228, Fastener Design Manual (1990)", "url": "https://ntrs.nasa.gov/citations/19900009424" },
     "machinerys": { "title": "Machinery's Handbook, 31st ed." },
     "shigley": { "title": "Shigley's Mechanical Engineering Design, 11th ed." },
+    "fastenal": { "title": "Fastenal, Mechanical Properties of Inch Fasteners", "url": "https://crafter.fastenal.com/static-assets/pdfs/Mechanical_Properties_of_Inch_Fasteners.pdf" },
     "ames898": { "title": "AmesWeb, Metric Bolt Grades Chart", "url": "https://amesweb.info/Screws/metric-bolt-grades.aspx" }
   },
   "verified": false,
@@ -62,7 +63,8 @@
         { "upTo": 1.5, "value": 74 }
       ],
       "source": "j429",
-      "where": "mechanical requirements table, proof load"
+      "where": "mechanical requirements table, proof load",
+      "check": { "source": "fastenal", "note": "which lists the same proof load" }
     },
     {
       "id": "sae8",
@@ -74,7 +76,8 @@
         { "upTo": 1.5, "value": 120 }
       ],
       "source": "j429",
-      "where": "mechanical requirements table, proof load"
+      "where": "mechanical requirements table, proof load",
+      "check": { "source": "fastenal", "note": "which lists the same proof load" }
     }
   ],
   "coarsePitches": {
@@ -112,7 +115,7 @@
     { "value": 0.9, "use": "permanent connections" }
   ],
   "preloadSources": [
-    { "source": "machinerys", "where": "bolt preload section" },
+    { "source": "machinerys", "where": "p. 1653, Fasteners section, “Torque and Tension in Fasteners — Tightening Bolts”" },
     { "source": "shigley", "where": "ch. 8" }
   ],
   "nutFactors": [

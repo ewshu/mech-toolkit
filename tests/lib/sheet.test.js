@@ -65,6 +65,7 @@ describe('Markdown', () => {
       '# Beam: simply supported, center point load',
       '## Inputs', '## Equations', '## Results', '## Checks', '## Notes', '## References', '## Disclaimer', '## Live calculation',
     ])
+    expect(text.startsWith('# Beam: simply supported, center point load\n\nMechanical Toolkit\n\n')).toBe(true)
     expect(text).toContain('| Maximum deflection | $\\delta_{max}$ | 0.9766 | mm |')
     expect(text).toContain('$$\nI = \\frac{b h^3}{12}\n$$')
     expect(text).toContain('| Maximum deflection | 0.9766 | ≤ 2.778 | mm | Pass |')

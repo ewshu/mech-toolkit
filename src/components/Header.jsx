@@ -44,10 +44,10 @@ export default function Header({ wide = false }) {
           />
         </div>
         <nav aria-label="Main" className="mt-4 pb-2 border-b border-line">
-          {/* Pull the links left by their padding so "Solver" lines up with the name */}
+          {/* Pull the links left by their padding so the first one lines up with the name */}
           <div className="flex flex-wrap items-center gap-1 -ml-[10px]">
             <NavLink to="/" end className={navLinkClass}>
-              Solver
+              Mechanical Solvers
             </NavLink>
             <NavLink to="/stack-up" className={navLinkClass}>
               Stack-up

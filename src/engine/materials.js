@@ -12,7 +12,7 @@ export const materialProperties = {
 }
 
 // Materials with every property in SI. `yield` is null where one number would mislead; otherwise
-// `yieldBasis` ("minimum" or "typical") and `yieldAppliesTo` must be shown beside it.
+// `yieldBasis` ("minimum", "estimated minimum", or "typical") and `yieldAppliesTo` must be shown beside it.
 // `tensile` is { min, max } where the source gives a range, otherwise null.
 // `alphaRange` says which temperatures the expansion coefficient is a mean over, or null if not stated.
 // `verified` stays false until the owner has checked the values; see VERIFY.md.

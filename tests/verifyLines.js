@@ -82,7 +82,7 @@ export function fitLines({ source, corrigendum, tolerances, hole, shafts }) {
   }
 }
 
-export function springLines({ source, diameter, strength, moduli, allowable, ends, buckling }) {
+export function springLines({ source, sources, formulas, diameter, strength, moduli, allowable, ends, buckling }) {
   // The owner supplied these values, and nobody else has opened the book
   const from = (where) => `${source.title}, ${where}. From you.`
   const times = (count, unit) => (count === 1 ? unit : `${count}${unit}`)
@@ -97,6 +97,7 @@ export function springLines({ source, diameter, strength, moduli, allowable, end
       }),
       `Allowable shear, Ssy: ${allowable.fraction} × Sut (${allowable.condition}). ${from(allowable.where)}`,
     ],
+    'Spring formulas': formulas.map((entry) => `${entry.name}: ${entry.text}. ${cite(sources, entry)}${entry.check ? `. ${entry.check}` : ''}`),
     'Spring ends': ends.types.map(({ name, endCoils, pitchCoils, freeWires, solidCoils }) => {
       const Nt = endCoils ? `Na + ${endCoils}` : 'Na'
       const L0 = `${pitchCoils ? `p(Na + ${pitchCoils})` : 'p·Na'}${freeWires ? ` + ${times(freeWires, 'd')}` : ''}`
@@ -105,7 +106,7 @@ export function springLines({ source, diameter, strength, moduli, allowable, end
     }),
     'Spring buckling': [
       ...buckling.supports.map(({ name, alpha }) => `${name}: α = ${alpha}. ${from(buckling.where)}`),
-      `Absolutely stable if L0 < ${buckling.steel}·D/α, for steel. ${from(buckling.where)}`,
+      `Absolutely stable if L0 < ${buckling.steel.value}·D/α, for steel. ${from(buckling.steel.where)}`,
     ],
   }
 }

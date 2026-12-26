@@ -1,5 +1,14 @@
 {
   "source": { "title": "Shigley's Mechanical Engineering Design, 11th ed." },
+  "sources": {
+    "nptel": { "title": "NPTEL, Machine Design II (IIT Madras), module 4.2, Design of Coil Springs", "url": "https://archive.nptel.ac.in/content/storage2/courses/112106137/pdf/4_2.pdf" },
+    "engrxiv": { "title": "John, Mohan, and Wenger, Technical report on the design of extension springs for the 2-RRS-1-RRRR mechanism (engrXiv)", "url": "https://engrxiv.org/preprint/download/6183/10193/8603" }
+  },
+  "formulas": [
+    { "name": "Spring rate", "text": "k = G·d⁴/(8·D³·Na)", "source": "nptel", "where": "deflection and stiffness of the spring" },
+    { "name": "Shear stress", "text": "τ = KB·8·F·D/(π·d³)", "source": "engrxiv", "where": "eq. 2, p. 4", "check": "NPTEL has the same form, with the factor Ks or Kw in place of KB." },
+    { "name": "Bergsträsser factor", "text": "KB = (4C + 2)/(4C − 3), with C preferred from 4 to 12", "source": "engrxiv", "where": "eq. 2, p. 4" }
+  ],
   "verified": false,
   "material": "Music wire (ASTM A228)",
   "diameter": { "mm": [0.1, 6.5], "in": [0.004, 0.256], "where": "Table 10-4" },
@@ -25,7 +34,7 @@
   },
   "buckling": {
     "where": "Table 10-2",
-    "steel": 2.63,
+    "steel": { "value": 2.63, "where": "Eq. (10-13)" },
     "supports": [
       { "id": "flat", "name": "Both ends on flat parallel surfaces", "alpha": 0.5 },
       { "id": "flat-pivot", "name": "One end flat, the other pivoted", "alpha": 0.707 },

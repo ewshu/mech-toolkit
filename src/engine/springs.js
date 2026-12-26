@@ -105,7 +105,7 @@ export function solveSpring(inputs) {
   const solidForce = rate * travel
   const tensile = wireStrength(d)
   const allowable = fraction * tensile
-  const stableLength = (data.buckling.steel * D) / support.alpha
+  const stableLength = (data.buckling.steel.value * D) / support.alpha
 
   const warnings = []
   if (C < 4 || C > 12) {
@@ -151,7 +151,7 @@ export function solveSpring(inputs) {
       'S_{ut} = \\frac{A}{d^m}',
       `A = ${data.strength.A['MPa·mm^m']}\\ \\mathrm{MPa \\cdot mm}^m, \\quad m = ${data.strength.m}`,
       'S_{sy} = f S_{ut}',
-      `L_0 < \\frac{${data.buckling.steel} D}{\\alpha}`,
+      `L_0 < \\frac{${data.buckling.steel.value} D}{\\alpha}`,
     ],
     outputs: [
       primary('Spring rate', 'k', rate, 'springRate'),
@@ -178,8 +178,10 @@ export function solveSpring(inputs) {
       'The allowable stress is for wire that has not had the set removed. The stability limit is for steel.',
     ],
     references: [
+      ...data.formulas.map(({ name, source, where }) => `${data.sources[source].title}, ${where} (${name[0].toLowerCase()}${name.slice(1)})`),
       cite(data.ends.where, 'end types: coils, free length, and solid height'),
-      cite(data.buckling.where, 'end-condition constants and absolute stability'),
+      cite(data.buckling.where, 'end-condition constants'),
+      cite(data.buckling.steel.where, 'absolute stability'),
       cite(data.strength.where, 'tensile strength of music wire'),
       ...(manual ? [] : [cite(data.moduli.where, 'shear modulus by wire size')]),
       ...(fraction === allowableFraction ? [cite(data.allowable.where, 'allowable static torsional stress')] : []),
