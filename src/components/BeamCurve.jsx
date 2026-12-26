@@ -1,24 +1,11 @@
-import { useLayoutEffect, useRef, useState } from 'react'
 import { formatNumber } from '@/engine/format'
 import { defaultUnit, fromSI, unitLabel } from '@/engine/units'
+import { useWidth } from '@/lib/useWidth'
 
 const HEIGHT = 200
 const BASE = 84 // y of the unloaded beam
 const SAG = 60 // drawn size of the largest deflection
 const SIDE = 28
-
-// The width of the container, so text in the drawing stays 12 px on every screen
-function useWidth(initial) {
-  const ref = useRef(null)
-  const [width, setWidth] = useState(initial)
-  useLayoutEffect(() => {
-    if (typeof ResizeObserver === 'undefined') return undefined
-    const observer = new ResizeObserver(([entry]) => setWidth(Math.max(240, Math.round(entry.contentRect.width))))
-    observer.observe(ref.current)
-    return () => observer.disconnect()
-  }, [])
-  return [ref, width]
-}
 
 function Arrow({ x, from, to }) {
   return (

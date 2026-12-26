@@ -1,3 +1,5 @@
+import { fromSI, quantities } from './units.js'
+
 const superscripts = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' }
 
 // A number for display, to 4 significant figures: 0.9766, 46.88, 106,700, 1.737 × 10⁶
@@ -11,4 +13,16 @@ export function formatNumber(number, digits = 4) {
     return `${Number(mantissa)} × 10${power}`.replace('-', '−')
   }
   return value.toLocaleString('en-US', { maximumSignificantDigits: digits }).replace('-', '−')
+}
+
+// An SI value in the given unit, as text without the unit
+export function formatQuantity(value, unit, quantity) {
+  const { decimals, signed } = quantities[quantity]
+  const number = fromSI(value, unit, quantity)
+  if (decimals) {
+    const [minimumFractionDigits, maximumFractionDigits] = decimals[unit]
+    return number.toLocaleString('en-US', { minimumFractionDigits, maximumFractionDigits }).replace('-', '−')
+  }
+  const text = formatNumber(number)
+  return signed && number > 0 ? `+${text}` : text
 }

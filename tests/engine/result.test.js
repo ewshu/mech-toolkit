@@ -18,6 +18,7 @@ test('has every field in BUILD_SPEC section 4.2', () => {
     warnings: [],
     notes: [],
     diagram: null,
+    columns: null,
   })
 })
 

@@ -262,3 +262,74 @@ describe('bolt calculator', () => {
     expect(output('Bolt load')).toBe('38,600 N') // 36,099 + 0.25 × 10,000, to four figures
   })
 })
+
+describe('limits and fits calculator', () => {
+  const openFits = async (search = '') => {
+    open(`#/solver/fits${search}`)
+    await screen.findByRole('combobox', { name: 'Shaft letter' }, { timeout: 5000 })
+  }
+  const pick = (name, value) => fireEvent.change(screen.getByRole('combobox', { name }), { target: { value } })
+  const row = (name) => within(screen.getByRole('rowheader', { name }).closest('tr')).getAllByRole('cell').map((cell) => cell.textContent)
+
+  test('opens on the BUILD_SPEC test case', async () => {
+    await openFits()
+    expect(headline()).toBe('Clearance')
+    expect(output('Maximum clearance')).toBe('41 µm')
+    expect(output('Minimum clearance')).toBe('7 µm')
+    expect(output('Largest hole')).toBe('25.021 mm')
+    expect(output('Smallest hole')).toBe('25.000 mm')
+    expect(output('Hole upper deviation, ES')).toBe('+21 µm')
+    expect(output('Hole lower deviation, EI')).toBe('0 µm')
+    expect(output('Shaft lower deviation, ei')).toBe('−20 µm')
+    expect(screen.getByRole('img', { name: /hole 0 to \+21, shaft −20 to −7/ })).toBeTruthy()
+  })
+
+  test('an interference fit has negative clearances', async () => {
+    await openFits('?letter=p')
+    expect(headline()).toBe('Interference')
+    expect(output('Maximum clearance')).toBe('−1 µm')
+    expect(output('Minimum clearance')).toBe('−35 µm')
+  })
+
+  test('changing the letter moves to a grade the table has', async () => {
+    await openFits()
+    pick('Shaft letter', 'c')
+    expect(screen.getByRole('combobox', { name: 'Shaft grade' }).value).toBe('8')
+    expect(screen.getByRole('option', { name: '7' }).disabled).toBe(true)
+    expect(output('Shaft lower deviation, ei')).toBe('−143 µm')
+  })
+
+  test('a size the shaft class does not cover is explained', async () => {
+    await openFits('?letter=g&grade=10&d=50mm')
+    expect(headline()).toBe('Clearance')
+    type('Nominal size', '60')
+    expect(screen.getByText('ISO 286-2 has no g10 at this size. Use grade 5 to 8.')).toBeTruthy()
+    expect(screen.getByRole('combobox', { name: 'Shaft grade' }).getAttribute('aria-invalid')).toBe('true')
+    type('Nominal size', '501')
+    expect(screen.getByText(/up to 500 mm/)).toBeTruthy()
+  })
+
+  test('the fit at temperature sits next to the fit at 20 °C', async () => {
+    await openFits('?temp=on&T=-40degC')
+    expect(screen.getAllByRole('columnheader').map((cell) => cell.textContent)).toEqual(['At 20 °C', 'At −40 °C'])
+    expect(row('Fit type')).toEqual(['Clearance', 'Transition'])
+    expect(row('Smallest hole (mm)')[0]).toBe('25.000')
+    expect(screen.getByText(/becomes a transition fit/)).toBeTruthy()
+    type('Expansion coefficient, α hole', '12')
+    expect(screen.getByRole('combobox', { name: 'Hole material' }).value).toBe('')
+    expect(row('Fit type')).toEqual(['Clearance', 'Clearance'])
+    pick('Hole material', '7075-t6')
+    expect(Number(field('Expansion coefficient, α hole').value)).toBeCloseTo(22.86, 2) // 12.7 per °F × 1.8
+  })
+
+  test('imperial units show the results in inches and keep the size in mm', async () => {
+    await openFits('?d=80mm&temp=on')
+    fireEvent.click(screen.getByRole('radio', { name: 'Imperial' }))
+    await waitFor(() => expect(field('Operating temperature, T').value).toBe('176'))
+    expect(field('Nominal size').value).toBe('80')
+    expect(screen.getByText('= 3.14961 in')).toBeTruthy()
+    expect(screen.getAllByRole('columnheader')[0].textContent).toBe('At 68 °F')
+    expect(row('Smallest hole (in)')[0]).toBe('3.14961')
+    expect(output('Hole upper deviation, ES')).toBe('+1.181 mil') // 30 µm
+  })
+})

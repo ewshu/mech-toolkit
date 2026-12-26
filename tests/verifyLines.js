@@ -42,3 +42,37 @@ export function boltLines({ sources, classes, coarsePitches, nutFactors }) {
 export function bearingLines({ source, reliability }) {
   return { 'Reliability factors, a₁': reliability.map(({ percent, a1 }) => `${percent}%: ${a1}. ${link(source)}`) }
 }
+
+export function fitLines({ source, corrigendum, tolerances, hole, shafts }) {
+  const from = (where) => `${link(source)}, ${where}`
+  const range = (rows, i) => `${i === 0 ? 'Up' : `Over ${rows[i - 1].upTo}`} to ${rows[i].upTo} mm`
+  const signed = (value) => `${value > 0 ? '+' : ''}${value}`.replace('-', '−')
+  const correction = ({ letter, grade, over, upTo, limit, printed, corrected, where }) =>
+    `${where}, ${letter}${grade}, over ${over} to ${upTo} mm: ${limit} deviation corrected ${printed === null ? '' : `from ${signed(printed)} `}to ${signed(corrected)} µm. ${corrigendum.name}.`
+  const names = { es: 'upper deviation, es', ei: 'lower deviation, ei' }
+
+  return {
+    'Corrigendum items': [
+      ...corrigendum.applied.map((entry) => `${correction(entry)} Applied.`),
+      ...corrigendum.outsideRange.map((entry) => `${correction(entry)} Outside this calculator's range, so not applied.`),
+    ],
+    'Standard tolerances': tolerances.rows.map(({ values }, i, rows) => {
+      const list = values.map((value, n) => `IT${tolerances.grades[n]} ${value}`).join(', ')
+      return `${range(rows, i)}: ${list} µm. ${from(tolerances.where)}`
+    }),
+    'Fundamental deviations': [
+      `Hole H: lower deviation, EI, is 0 at every size. ${from(hole.where)}`,
+      ...shafts.map(({ letter, deviation, values, zeroFromGrade, where }) => {
+        if (deviation === 'both') return `Shaft ${letter}: half of IT each side of zero. ${from(where)}`
+        if (values.length === 1) return `Shaft ${letter}: ${names[deviation]}, is ${values[0].value} at every size. ${from(where)}`
+        const list = values.map(({ upTo, value }) => `to ${upTo} mm ${signed(value)}`).join(', ')
+        const zero = zeroFromGrade ? ` For grade ${zeroFromGrade} and up it is 0.` : ''
+        return `Shaft ${letter}: ${names[deviation]}, in µm: ${list}.${zero} ${from(where)}`
+      }),
+    ],
+    'Shaft grades in the tables': shafts.map(({ letter, tabulated, where }) => {
+      const list = tabulated.map((row, i) => `${tabulated.length > 1 ? `${range(tabulated, i).toLowerCase()}, ` : ''}${row.from} to ${row.to}`)
+      return `Shaft ${letter}: ${list.join('; ')}. ${from(where)}`
+    }),
+  }
+}

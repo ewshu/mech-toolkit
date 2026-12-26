@@ -12,6 +12,7 @@ const built = {
   '/solver/bolts': lazy(() => import('@/pages/Bolts')),
   '/solver/beam': lazy(() => import('@/pages/Beam')),
   '/solver/bearings': lazy(() => import('@/pages/Bearings')),
+  '/solver/fits': lazy(() => import('@/pages/Fits')),
   '/solver/thermal': lazy(() => import('@/pages/Thermal')),
 }
 

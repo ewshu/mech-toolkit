@@ -1,20 +1,28 @@
 # Values to verify
 
-Tick a box once you have checked that value against its source. If a value is wrong, correct it in `src/engine/data/` and here. When every box for a material is ticked, set `"verified": true` for it in `materials.json`. The bolt and bearing files each have one `"verified"` for the whole file. A test fails if this list and the data files disagree.
+Tick a box once you have checked that value against its source. If a value is wrong, correct it in `src/engine/data/` and here. When every box for a material is ticked, set `"verified": true` for it in `materials.json`. The bolt, bearing, and ISO 286 files each have one `"verified"` for the whole file. A test fails if this list and the data files disagree.
 
-I opened and read every source below on 2026-12-25, except MakeItFrom and Online Metals. Both refused automated access, so the values cited to them are the ones you gave me.
+I opened and read every source below on 2026-12-25, with these exceptions, which come from you:
+
+- MakeItFrom and Online Metals refused automated access. You checked both pages.
+- EN 10083-3, ISO 1:2022, ISO 14405-1, and the facts about the 2010 edition of ISO 286-2.
+- The list of items in ISO 286-2:1988/Cor 1:2006.
 
 ## Check these first
 
-- **1018 and music wire expansion, 12 × 10⁻⁶/K.** I could not open MakeItFrom, so please confirm both. It rounds to two significant figures, so the true value could be anywhere from 11.5 to 12.5.
-- **1018 yield, 370 MPa.** AZoM doesn't say whether this is a minimum, or for what size, so it is marked typical. I could not open the Online Metals page.
-- **42CrMo4 / 4140 round bar.** Ovako lists AISI 4140 as a similar grade, but the 750 MPa row is for its 42CrMo4 variants 6082 and 327A. Its SAE 4140 variant (6115) has a separate row: 940 MPa for 25 mm to under 60 mm. The 750 MPa is marked as lower yield strength (ReL), and the size range stops just short of 40 mm.
+- **ISO 286-2 corrigendum.** ISO 286-2:1988/Cor 1:2006 has four items. The list came from you; I have not seen the corrigendum. Only f9 is within the calculator's range (holes H6 to H11; shafts c to s, grades 5 to 11), and it is applied. All four are listed under "Limits and fits" below. If the calculator ever adds A, E, or R holes, apply the other three first.
+- **1018 and music wire expansion, 12 × 10⁻⁶/K.** You checked both. MakeItFrom rounds to two significant figures, so the true value could be anywhere from 11.5 to 12.5.
+- **1018 yield, 370 MPa.** AZoM doesn't say whether this is a minimum, or for what size, so it is marked typical. You checked the 54 ksi cross-check at Online Metals.
+- **42CrMo4 / 4140 round bar.** The 750 MPa is Ovako's lower yield strength (ReL) for its 42CrMo4 variants 6082 and 327A, and the size range stops just short of 40 mm. You confirmed that it matches the EN 10083-3 minimum. Ovako's 940 MPa row is for a separate special product (SB 4288 bar) and is not used.
 - **304 G, 76 GPa.** Calculated from the A240 page's E and ν = 0.27. That ν comes from a table for sheet and strip up to 0.187 in, not plate.
 - **304 yield, 205 MPa.** This is AZoM's listing of the ASTM A240 minimum. I did not have A240 itself.
 - **C360 yield, 25 ksi.** From the 1985 edition of ASTM B16, the only one I could open. Check it against the current edition.
 - **Delrin ν, 0.35.** Published for Delrin 500, not for 500P. G is calculated from it.
 - **Bolt proof strengths.** From the 1999 edition of ISO 898-1. Check them against the current edition.
 - **SAE J429 proof strengths.** From Portland Bolt's summary, not the standard.
+- **ISO 286 edition.** The tables are from ISO 286-2:1988. The current edition is ISO 286-2:2010, which replaced it, incorporated Cor 1:2006, and has its own Cor 1:2013. These values have not been checked against the 2010 tables.
+- **ISO 286 consistency check.** Every printed limit the calculator covers (1,051 classes and size ranges) is in `tests/data/iso286Printed.js`. A test checks that upper minus lower equals IT, and that each letter has the same fundamental deviation in every grade. There is one mismatch: f9 over 250 to 315 mm, printed as −185 where −56 less IT9 (130) is −186. k changes at grade 8, as the standard intends. js has no mismatches, because this edition prints exact halves such as ±10.5; rounding them down is an option it leaves to national standards. A misprint that shifted both limits in every grade alike would not show up in this check.
+- **ISO 286 shaft grades.** The lists cover grades 5 to 11 only. The tables go further for some letters.
 - **Reliability factors.** These are the ISO 281:2007 values, read from JTEKT Koyo's site. ISO 281:1990 lists lower ones.
 - **α for 6061, 7075, and Ti-6Al-4V.** Read from graphs, so good to about ± 0.1 × 10⁻⁶/°F.
 - **Preload fractions of 0.75 and 0.90.** The bolt page mentions these as common choices. They come from BUILD_SPEC.md, and I have no source for them.
@@ -23,12 +31,12 @@ I opened and read every source below on 2026-12-25, except MakeItFrom and Online
 
 ### 1018 cold-drawn steel (spec and size not stated)
 
-- [ ] E: 200 GPa. [MatWeb, AISI 1018 Steel, cold drawn (archived 2015-05-29)](https://web.archive.org/web/20150529142948/http://www.matweb.com:80/search/DataSheet.aspx?MatGUID=3a9cc570fbb24d119f08db22a53e2421)
-- [ ] G: 78 GPa. [MatWeb, AISI 1018 Steel, cold drawn (archived 2015-05-29)](https://web.archive.org/web/20150529142948/http://www.matweb.com:80/search/DataSheet.aspx?MatGUID=3a9cc570fbb24d119f08db22a53e2421)
-- [ ] ν: 0.29. [MatWeb, AISI 1018 Steel, cold drawn (archived 2015-05-29)](https://web.archive.org/web/20150529142948/http://www.matweb.com:80/search/DataSheet.aspx?MatGUID=3a9cc570fbb24d119f08db22a53e2421)
-- [ ] α: 12 × 10⁻⁶/K. [MakeItFrom, SAE-AISI 1018 (G10180) Carbon Steel](https://www.makeitfrom.com/material-properties/SAE-AISI-1018-G10180-Carbon-Steel). MakeItFrom rounds to two significant figures. Cross-check: [AmesWeb](https://amesweb.info/Materials/Linear_Thermal_Expansion_Coefficient_of_Steel.aspx) lists 11.7 × 10⁻⁶/K for annealed 1020, 0 to 100 °C.
-- [ ] Density: 7.87 g/cm³. [MatWeb, AISI 1018 Steel, cold drawn (archived 2015-05-29)](https://web.archive.org/web/20150529142948/http://www.matweb.com:80/search/DataSheet.aspx?MatGUID=3a9cc570fbb24d119f08db22a53e2421)
-- [ ] Yield: 370 MPa (typical: cold-drawn stock, size not stated). [AZoM, AISI 1018 Carbon Steel (UNS G10180)](https://www.azom.com/article.aspx?ArticleID=9138). Cross-check: [Online Metals](https://www.onlinemetals.com/en/buy/carbon-steel/0-125-x-0-5-carbon-steel-rectangle-bar-1018-cold-finish/pid/4802) lists 54 ksi (372 MPa) for cold-finished bar.
+- [ ] E: 200 GPa. [MatWeb, AISI 1018 Steel, cold drawn (archived 2015-05-29)](https://web.archive.org/web/20150529142948/http://www.matweb.com:80/search/DataSheet.aspx?MatGUID=3a9cc570fbb24d119f08db22a53e2421). Cross-check: [AZoM](https://www.azom.com/article.aspx?ArticleID=9138) lists 205 GPa for cold-drawn 1018.
+- [ ] G: 78 GPa. [MatWeb, AISI 1018 Steel, cold drawn (archived 2015-05-29)](https://web.archive.org/web/20150529142948/http://www.matweb.com:80/search/DataSheet.aspx?MatGUID=3a9cc570fbb24d119f08db22a53e2421). Cross-check: [AZoM](https://www.azom.com/article.aspx?ArticleID=9138) lists 80 GPa, as typical for steel.
+- [ ] ν: 0.29. [MatWeb, AISI 1018 Steel, cold drawn (archived 2015-05-29)](https://web.archive.org/web/20150529142948/http://www.matweb.com:80/search/DataSheet.aspx?MatGUID=3a9cc570fbb24d119f08db22a53e2421). Cross-check: [AZoM](https://www.azom.com/article.aspx?ArticleID=9138) lists 0.29 for cold-drawn 1018.
+- [x] α: 12 × 10⁻⁶/K. [MakeItFrom, SAE-AISI 1018 (G10180) Carbon Steel](https://www.makeitfrom.com/material-properties/SAE-AISI-1018-G10180-Carbon-Steel). MakeItFrom rounds to two significant figures. Cross-check: [AmesWeb](https://amesweb.info/Materials/Linear_Thermal_Expansion_Coefficient_of_Steel.aspx) lists 11.7 × 10⁻⁶/K for annealed 1020, 0 to 100 °C.
+- [ ] Density: 7.87 g/cm³. [MatWeb, AISI 1018 Steel, cold drawn (archived 2015-05-29)](https://web.archive.org/web/20150529142948/http://www.matweb.com:80/search/DataSheet.aspx?MatGUID=3a9cc570fbb24d119f08db22a53e2421). Cross-check: [AZoM](https://www.azom.com/article.aspx?ArticleID=9138) lists 7.87 g/cm³.
+- [x] Yield: 370 MPa (typical: cold-drawn stock, size not stated). [AZoM, AISI 1018 Carbon Steel (UNS G10180)](https://www.azom.com/article.aspx?ArticleID=9138). Cross-check: [Online Metals](https://www.onlinemetals.com/en/buy/carbon-steel/0-125-x-0-5-carbon-steel-rectangle-bar-1018-cold-finish/pid/4802) lists 54 ksi (372 MPa) for cold-finished bar.
 
 ### 4140 Q&T bolting steel (ASTM A193 B7, up to 2.5 in)
 
@@ -46,7 +54,7 @@ I opened and read every source below on 2026-12-25, except MakeItFrom and Online
 - [ ] ν: 0.3. [Ovako, 42CrMo4 material data sheet (3 February 2026)](https://www.ovako.com/media/165/42crmo4.pdf), other properties
 - [ ] α: 12 × 10⁻⁶/K (mean, 20 to 300 °C). [Ovako, 42CrMo4 material data sheet (3 February 2026)](https://www.ovako.com/media/165/42crmo4.pdf), other properties
 - [ ] Density: 7800 kg/m³. [Ovako, 42CrMo4 material data sheet (3 February 2026)](https://www.ovako.com/media/165/42crmo4.pdf), other properties
-- [ ] Yield: 750 MPa (minimum: +QT round bar, 25 mm to under 40 mm). [Ovako, 42CrMo4 material data sheet (3 February 2026)](https://www.ovako.com/media/165/42crmo4.pdf), mechanical properties, variants 6082 and 327A, +QT
+- [ ] Yield: 750 MPa (minimum: +QT round bar, 25 mm to under 40 mm). [Ovako, 42CrMo4 material data sheet (3 February 2026)](https://www.ovako.com/media/165/42crmo4.pdf), mechanical properties, variants 6082 and 327A, +QT. Cross-check: matches the EN 10083-3 minimum for 42CrMo4 +QT over 16 to 40 mm.
 - [ ] Tensile: 1000 to 1200 MPa. [Ovako, 42CrMo4 material data sheet (3 February 2026)](https://www.ovako.com/media/165/42crmo4.pdf), mechanical properties, variants 6082 and 327A, +QT
 
 ### 304 annealed sheet and plate (ASTM A240)
@@ -108,7 +116,7 @@ I opened and read every source below on 2026-12-25, except MakeItFrom and Online
 - [ ] E: 210 GPa. [MatWeb, ASTM A228 Steel (UNS K08500) (archived 2021-04-16)](https://web.archive.org/web/20210416165525/http://www.matweb.com/search/DataSheet.aspx?MatGUID=4bcaab41d4eb43b3824d9de31c2c6849)
 - [ ] G: 80 GPa. [MatWeb, ASTM A228 Steel (UNS K08500) (archived 2021-04-16)](https://web.archive.org/web/20210416165525/http://www.matweb.com/search/DataSheet.aspx?MatGUID=4bcaab41d4eb43b3824d9de31c2c6849)
 - [ ] ν: 0.313. [MatWeb, ASTM A228 Steel (UNS K08500) (archived 2021-04-16)](https://web.archive.org/web/20210416165525/http://www.matweb.com/search/DataSheet.aspx?MatGUID=4bcaab41d4eb43b3824d9de31c2c6849)
-- [ ] α: 12 × 10⁻⁶/K. [MakeItFrom, ASTM A228 (SWP-A, K08500) Music Wire](https://makeitfrom.com/material-properties/ASTM-A228-SWP-A-K08500-Music-Wire). MakeItFrom rounds to two significant figures.
+- [x] α: 12 × 10⁻⁶/K. [MakeItFrom, ASTM A228 (SWP-A, K08500) Music Wire](https://makeitfrom.com/material-properties/ASTM-A228-SWP-A-K08500-Music-Wire). MakeItFrom rounds to two significant figures.
 - [ ] Density: 7.8 g/cm³. [MatWeb, ASTM A228 Steel (UNS K08500) (archived 2021-04-16)](https://web.archive.org/web/20210416165525/http://www.matweb.com/search/DataSheet.aspx?MatGUID=4bcaab41d4eb43b3824d9de31c2c6849)
 
 ## Bolts
@@ -175,3 +183,59 @@ I opened and read every source below on 2026-12-25, except MakeItFrom and Online
 - [ ] 99.92%: 0.087. [JTEKT Koyo, Bearing Knowledge, section 5-2, Table 5-3 (ISO 281:2007 values, as given in JIS B 1518:2013)](https://koyo.jtekt.co.jp/en/support/bearing-knowledge/5-2000.html)
 - [ ] 99.94%: 0.08. [JTEKT Koyo, Bearing Knowledge, section 5-2, Table 5-3 (ISO 281:2007 values, as given in JIS B 1518:2013)](https://koyo.jtekt.co.jp/en/support/bearing-knowledge/5-2000.html)
 - [ ] 99.95%: 0.077. [JTEKT Koyo, Bearing Knowledge, section 5-2, Table 5-3 (ISO 281:2007 values, as given in JIS B 1518:2013)](https://koyo.jtekt.co.jp/en/support/bearing-knowledge/5-2000.html)
+
+## Limits and fits
+
+### Corrigendum items
+
+- [x] Table 20, f9, over 250 to 315 mm: lower deviation corrected from −185 to −186 µm. ISO 286-2:1988/Cor 1:2006. Applied.
+- [x] Table 2, A13, over 315 to 355 mm: upper deviation corrected from +2000 to +2090 µm. ISO 286-2:1988/Cor 1:2006. Outside this calculator's range, so not applied.
+- [x] Table 3, E8, over 80 to 120 mm: upper deviation corrected from +125 to +126 µm. ISO 286-2:1988/Cor 1:2006. Outside this calculator's range, so not applied.
+- [x] Table 11, R10, over 18 to 30 mm: upper deviation corrected to −28 µm. ISO 286-2:1988/Cor 1:2006. Outside this calculator's range, so not applied.
+
+### Standard tolerances
+
+- [ ] Up to 3 mm: IT5 4, IT6 6, IT7 10, IT8 14, IT9 25, IT10 40, IT11 60 µm. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 1, p. 4
+- [ ] Over 3 to 6 mm: IT5 5, IT6 8, IT7 12, IT8 18, IT9 30, IT10 48, IT11 75 µm. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 1, p. 4
+- [ ] Over 6 to 10 mm: IT5 6, IT6 9, IT7 15, IT8 22, IT9 36, IT10 58, IT11 90 µm. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 1, p. 4
+- [ ] Over 10 to 18 mm: IT5 8, IT6 11, IT7 18, IT8 27, IT9 43, IT10 70, IT11 110 µm. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 1, p. 4
+- [ ] Over 18 to 30 mm: IT5 9, IT6 13, IT7 21, IT8 33, IT9 52, IT10 84, IT11 130 µm. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 1, p. 4
+- [ ] Over 30 to 50 mm: IT5 11, IT6 16, IT7 25, IT8 39, IT9 62, IT10 100, IT11 160 µm. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 1, p. 4
+- [ ] Over 50 to 80 mm: IT5 13, IT6 19, IT7 30, IT8 46, IT9 74, IT10 120, IT11 190 µm. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 1, p. 4
+- [ ] Over 80 to 120 mm: IT5 15, IT6 22, IT7 35, IT8 54, IT9 87, IT10 140, IT11 220 µm. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 1, p. 4
+- [ ] Over 120 to 180 mm: IT5 18, IT6 25, IT7 40, IT8 63, IT9 100, IT10 160, IT11 250 µm. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 1, p. 4
+- [ ] Over 180 to 250 mm: IT5 20, IT6 29, IT7 46, IT8 72, IT9 115, IT10 185, IT11 290 µm. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 1, p. 4
+- [ ] Over 250 to 315 mm: IT5 23, IT6 32, IT7 52, IT8 81, IT9 130, IT10 210, IT11 320 µm. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 1, p. 4
+- [ ] Over 315 to 400 mm: IT5 25, IT6 36, IT7 57, IT8 89, IT9 140, IT10 230, IT11 360 µm. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 1, p. 4
+- [ ] Over 400 to 500 mm: IT5 27, IT6 40, IT7 63, IT8 97, IT9 155, IT10 250, IT11 400 µm. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 1, p. 4
+
+### Fundamental deviations
+
+- [ ] Hole H: lower deviation, EI, is 0 at every size. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 6, p. 12
+- [ ] Shaft c: upper deviation, es, in µm: to 3 mm −60, to 6 mm −70, to 10 mm −80, to 18 mm −95, to 30 mm −110, to 40 mm −120, to 50 mm −130, to 65 mm −140, to 80 mm −150, to 100 mm −170, to 120 mm −180, to 140 mm −200, to 160 mm −210, to 180 mm −230, to 200 mm −240, to 225 mm −260, to 250 mm −280, to 280 mm −300, to 315 mm −330, to 355 mm −360, to 400 mm −400, to 450 mm −440, to 500 mm −480. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 17, p. 23
+- [ ] Shaft d: upper deviation, es, in µm: to 3 mm −20, to 6 mm −30, to 10 mm −40, to 18 mm −50, to 30 mm −65, to 50 mm −80, to 80 mm −100, to 120 mm −120, to 180 mm −145, to 250 mm −170, to 315 mm −190, to 400 mm −210, to 500 mm −230. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 18, p. 24
+- [ ] Shaft f: upper deviation, es, in µm: to 3 mm −6, to 6 mm −10, to 10 mm −13, to 18 mm −16, to 30 mm −20, to 50 mm −25, to 80 mm −30, to 120 mm −36, to 180 mm −43, to 250 mm −50, to 315 mm −56, to 400 mm −62, to 500 mm −68. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 20, p. 26
+- [ ] Shaft g: upper deviation, es, in µm: to 3 mm −2, to 6 mm −4, to 10 mm −5, to 18 mm −6, to 30 mm −7, to 50 mm −9, to 80 mm −10, to 120 mm −12, to 180 mm −14, to 250 mm −15, to 315 mm −17, to 400 mm −18, to 500 mm −20. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 21, p. 27
+- [ ] Shaft h: upper deviation, es, is 0 at every size. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 22, p. 28
+- [ ] Shaft js: half of IT each side of zero. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 23, p. 29
+- [ ] Shaft k: lower deviation, ei, in µm: to 3 mm 0, to 6 mm +1, to 10 mm +1, to 18 mm +1, to 30 mm +2, to 50 mm +2, to 80 mm +2, to 120 mm +3, to 180 mm +3, to 250 mm +4, to 315 mm +4, to 400 mm +4, to 500 mm +5. For grade 8 and up it is 0. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 24, p. 30
+- [ ] Shaft m: lower deviation, ei, in µm: to 3 mm +2, to 6 mm +4, to 10 mm +6, to 18 mm +7, to 30 mm +8, to 50 mm +9, to 80 mm +11, to 120 mm +13, to 180 mm +15, to 250 mm +17, to 315 mm +20, to 400 mm +21, to 500 mm +23. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 25, p. 31
+- [ ] Shaft n: lower deviation, ei, in µm: to 3 mm +4, to 6 mm +8, to 10 mm +10, to 18 mm +12, to 30 mm +15, to 50 mm +17, to 80 mm +20, to 120 mm +23, to 180 mm +27, to 250 mm +31, to 315 mm +34, to 400 mm +37, to 500 mm +40. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 25, p. 31
+- [ ] Shaft p: lower deviation, ei, in µm: to 3 mm +6, to 6 mm +12, to 10 mm +15, to 18 mm +18, to 30 mm +22, to 50 mm +26, to 80 mm +32, to 120 mm +37, to 180 mm +43, to 250 mm +50, to 315 mm +56, to 400 mm +62, to 500 mm +68. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 26, p. 32
+- [ ] Shaft r: lower deviation, ei, in µm: to 3 mm +10, to 6 mm +15, to 10 mm +19, to 18 mm +23, to 30 mm +28, to 50 mm +34, to 65 mm +41, to 80 mm +43, to 100 mm +51, to 120 mm +54, to 140 mm +63, to 160 mm +65, to 180 mm +68, to 200 mm +77, to 225 mm +80, to 250 mm +84, to 280 mm +94, to 315 mm +98, to 355 mm +108, to 400 mm +114, to 450 mm +126, to 500 mm +132. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 27, p. 33
+- [ ] Shaft s: lower deviation, ei, in µm: to 3 mm +14, to 6 mm +19, to 10 mm +23, to 18 mm +28, to 30 mm +35, to 50 mm +43, to 65 mm +53, to 80 mm +59, to 100 mm +71, to 120 mm +79, to 140 mm +92, to 160 mm +100, to 180 mm +108, to 200 mm +122, to 225 mm +130, to 250 mm +140, to 280 mm +158, to 315 mm +170, to 355 mm +190, to 400 mm +208, to 450 mm +232, to 500 mm +252. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 28, p. 34
+
+### Shaft grades in the tables
+
+- [ ] Shaft c: 8 to 11. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 17, p. 23
+- [ ] Shaft d: 5 to 11. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 18, p. 24
+- [ ] Shaft f: up to 50 mm, 5 to 10; over 50 to 500 mm, 5 to 9. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 20, p. 26
+- [ ] Shaft g: up to 50 mm, 5 to 10; over 50 to 500 mm, 5 to 8. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 21, p. 27
+- [ ] Shaft h: 5 to 11. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 22, p. 28
+- [ ] Shaft js: 5 to 11. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 23, p. 29
+- [ ] Shaft k: 5 to 11. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 24, p. 30
+- [ ] Shaft m: up to 50 mm, 5 to 9; over 50 to 500 mm, 5 to 7. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 25, p. 31
+- [ ] Shaft n: up to 50 mm, 5 to 9; over 50 to 500 mm, 5 to 7. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 25, p. 31
+- [ ] Shaft p: up to 50 mm, 5 to 10; over 50 to 500 mm, 5 to 8. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 26, p. 32
+- [ ] Shaft r: up to 50 mm, 5 to 10; over 50 to 500 mm, 5 to 8. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 27, p. 33
+- [ ] Shaft s: up to 50 mm, 5 to 10; over 50 to 500 mm, 5 to 9. [ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied](https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf), Table 28, p. 34

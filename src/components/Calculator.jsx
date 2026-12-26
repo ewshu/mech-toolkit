@@ -30,10 +30,10 @@ export default function Calculator({ title, state, errors, solve, drawing, child
           </p>
         )}
         <div className="grid gap-8 pt-5 md:grid-cols-2">
-          <form className="space-y-3" onSubmit={(event) => event.preventDefault()}>
+          <form className="min-w-0 space-y-3" onSubmit={(event) => event.preventDefault()}>
             {children}
           </form>
-          <div className="space-y-3">
+          <div className="min-w-0 space-y-3">
             {result ? (
               <ResultPanel result={result} system={system} />
             ) : (

@@ -1,0 +1,296 @@
+{
+  "source": {
+    "title": "ISO 286-2:1988 (read as IS 919-2:1993) with Technical Corrigendum 1:2006 applied",
+    "note": "Of its four items, only f9 over 250 to 315 mm is within this calculator's range.",
+    "url": "https://law.resource.org/pub/in/bis/S01/is.919.2.1993.pdf"
+  },
+  "verified": false,
+  "corrigendum": {
+    "name": "ISO 286-2:1988/Cor 1:2006",
+    "applied": [
+      { "letter": "f", "grade": 9, "over": 250, "upTo": 315, "limit": "lower", "printed": -185, "corrected": -186, "where": "Table 20" }
+    ],
+    "outsideRange": [
+      { "letter": "A", "grade": 13, "over": 315, "upTo": 355, "limit": "upper", "printed": 2000, "corrected": 2090, "where": "Table 2" },
+      { "letter": "E", "grade": 8, "over": 80, "upTo": 120, "limit": "upper", "printed": 125, "corrected": 126, "where": "Table 3" },
+      { "letter": "R", "grade": 10, "over": 18, "upTo": 30, "limit": "upper", "printed": null, "corrected": -28, "where": "Table 11" }
+    ]
+  },
+  "tolerances": {
+    "where": "Table 1, p. 4",
+    "grades": [5, 6, 7, 8, 9, 10, 11],
+    "rows": [
+      { "upTo": 3, "values": [4, 6, 10, 14, 25, 40, 60] },
+      { "upTo": 6, "values": [5, 8, 12, 18, 30, 48, 75] },
+      { "upTo": 10, "values": [6, 9, 15, 22, 36, 58, 90] },
+      { "upTo": 18, "values": [8, 11, 18, 27, 43, 70, 110] },
+      { "upTo": 30, "values": [9, 13, 21, 33, 52, 84, 130] },
+      { "upTo": 50, "values": [11, 16, 25, 39, 62, 100, 160] },
+      { "upTo": 80, "values": [13, 19, 30, 46, 74, 120, 190] },
+      { "upTo": 120, "values": [15, 22, 35, 54, 87, 140, 220] },
+      { "upTo": 180, "values": [18, 25, 40, 63, 100, 160, 250] },
+      { "upTo": 250, "values": [20, 29, 46, 72, 115, 185, 290] },
+      { "upTo": 315, "values": [23, 32, 52, 81, 130, 210, 320] },
+      { "upTo": 400, "values": [25, 36, 57, 89, 140, 230, 360] },
+      { "upTo": 500, "values": [27, 40, 63, 97, 155, 250, 400] }
+    ]
+  },
+  "hole": { "letter": "H", "where": "Table 6, p. 12", "grades": [6, 7, 8, 9, 10, 11] },
+  "shafts": [
+    {
+      "letter": "c",
+      "deviation": "es",
+      "where": "Table 17, p. 23",
+      "tabulated": [{ "upTo": 500, "from": 8, "to": 11 }],
+      "values": [
+        { "upTo": 3, "value": -60 },
+        { "upTo": 6, "value": -70 },
+        { "upTo": 10, "value": -80 },
+        { "upTo": 18, "value": -95 },
+        { "upTo": 30, "value": -110 },
+        { "upTo": 40, "value": -120 },
+        { "upTo": 50, "value": -130 },
+        { "upTo": 65, "value": -140 },
+        { "upTo": 80, "value": -150 },
+        { "upTo": 100, "value": -170 },
+        { "upTo": 120, "value": -180 },
+        { "upTo": 140, "value": -200 },
+        { "upTo": 160, "value": -210 },
+        { "upTo": 180, "value": -230 },
+        { "upTo": 200, "value": -240 },
+        { "upTo": 225, "value": -260 },
+        { "upTo": 250, "value": -280 },
+        { "upTo": 280, "value": -300 },
+        { "upTo": 315, "value": -330 },
+        { "upTo": 355, "value": -360 },
+        { "upTo": 400, "value": -400 },
+        { "upTo": 450, "value": -440 },
+        { "upTo": 500, "value": -480 }
+      ]
+    },
+    {
+      "letter": "d",
+      "deviation": "es",
+      "where": "Table 18, p. 24",
+      "tabulated": [{ "upTo": 500, "from": 5, "to": 11 }],
+      "values": [
+        { "upTo": 3, "value": -20 },
+        { "upTo": 6, "value": -30 },
+        { "upTo": 10, "value": -40 },
+        { "upTo": 18, "value": -50 },
+        { "upTo": 30, "value": -65 },
+        { "upTo": 50, "value": -80 },
+        { "upTo": 80, "value": -100 },
+        { "upTo": 120, "value": -120 },
+        { "upTo": 180, "value": -145 },
+        { "upTo": 250, "value": -170 },
+        { "upTo": 315, "value": -190 },
+        { "upTo": 400, "value": -210 },
+        { "upTo": 500, "value": -230 }
+      ]
+    },
+    {
+      "letter": "f",
+      "deviation": "es",
+      "where": "Table 20, p. 26",
+      "tabulated": [{ "upTo": 50, "from": 5, "to": 10 }, { "upTo": 500, "from": 5, "to": 9 }],
+      "values": [
+        { "upTo": 3, "value": -6 },
+        { "upTo": 6, "value": -10 },
+        { "upTo": 10, "value": -13 },
+        { "upTo": 18, "value": -16 },
+        { "upTo": 30, "value": -20 },
+        { "upTo": 50, "value": -25 },
+        { "upTo": 80, "value": -30 },
+        { "upTo": 120, "value": -36 },
+        { "upTo": 180, "value": -43 },
+        { "upTo": 250, "value": -50 },
+        { "upTo": 315, "value": -56 },
+        { "upTo": 400, "value": -62 },
+        { "upTo": 500, "value": -68 }
+      ]
+    },
+    {
+      "letter": "g",
+      "deviation": "es",
+      "where": "Table 21, p. 27",
+      "tabulated": [{ "upTo": 50, "from": 5, "to": 10 }, { "upTo": 500, "from": 5, "to": 8 }],
+      "values": [
+        { "upTo": 3, "value": -2 },
+        { "upTo": 6, "value": -4 },
+        { "upTo": 10, "value": -5 },
+        { "upTo": 18, "value": -6 },
+        { "upTo": 30, "value": -7 },
+        { "upTo": 50, "value": -9 },
+        { "upTo": 80, "value": -10 },
+        { "upTo": 120, "value": -12 },
+        { "upTo": 180, "value": -14 },
+        { "upTo": 250, "value": -15 },
+        { "upTo": 315, "value": -17 },
+        { "upTo": 400, "value": -18 },
+        { "upTo": 500, "value": -20 }
+      ]
+    },
+    {
+      "letter": "h",
+      "deviation": "es",
+      "where": "Table 22, p. 28",
+      "tabulated": [{ "upTo": 500, "from": 5, "to": 11 }],
+      "values": [
+        { "upTo": 500, "value": 0 }
+      ]
+    },
+    {
+      "letter": "js",
+      "deviation": "both",
+      "where": "Table 23, p. 29",
+      "tabulated": [{ "upTo": 500, "from": 5, "to": 11 }],
+      "values": null
+    },
+    {
+      "letter": "k",
+      "deviation": "ei",
+      "where": "Table 24, p. 30",
+      "tabulated": [{ "upTo": 500, "from": 5, "to": 11 }],
+      "zeroFromGrade": 8,
+      "values": [
+        { "upTo": 3, "value": 0 },
+        { "upTo": 6, "value": 1 },
+        { "upTo": 10, "value": 1 },
+        { "upTo": 18, "value": 1 },
+        { "upTo": 30, "value": 2 },
+        { "upTo": 50, "value": 2 },
+        { "upTo": 80, "value": 2 },
+        { "upTo": 120, "value": 3 },
+        { "upTo": 180, "value": 3 },
+        { "upTo": 250, "value": 4 },
+        { "upTo": 315, "value": 4 },
+        { "upTo": 400, "value": 4 },
+        { "upTo": 500, "value": 5 }
+      ]
+    },
+    {
+      "letter": "m",
+      "deviation": "ei",
+      "where": "Table 25, p. 31",
+      "tabulated": [{ "upTo": 50, "from": 5, "to": 9 }, { "upTo": 500, "from": 5, "to": 7 }],
+      "values": [
+        { "upTo": 3, "value": 2 },
+        { "upTo": 6, "value": 4 },
+        { "upTo": 10, "value": 6 },
+        { "upTo": 18, "value": 7 },
+        { "upTo": 30, "value": 8 },
+        { "upTo": 50, "value": 9 },
+        { "upTo": 80, "value": 11 },
+        { "upTo": 120, "value": 13 },
+        { "upTo": 180, "value": 15 },
+        { "upTo": 250, "value": 17 },
+        { "upTo": 315, "value": 20 },
+        { "upTo": 400, "value": 21 },
+        { "upTo": 500, "value": 23 }
+      ]
+    },
+    {
+      "letter": "n",
+      "deviation": "ei",
+      "where": "Table 25, p. 31",
+      "tabulated": [{ "upTo": 50, "from": 5, "to": 9 }, { "upTo": 500, "from": 5, "to": 7 }],
+      "values": [
+        { "upTo": 3, "value": 4 },
+        { "upTo": 6, "value": 8 },
+        { "upTo": 10, "value": 10 },
+        { "upTo": 18, "value": 12 },
+        { "upTo": 30, "value": 15 },
+        { "upTo": 50, "value": 17 },
+        { "upTo": 80, "value": 20 },
+        { "upTo": 120, "value": 23 },
+        { "upTo": 180, "value": 27 },
+        { "upTo": 250, "value": 31 },
+        { "upTo": 315, "value": 34 },
+        { "upTo": 400, "value": 37 },
+        { "upTo": 500, "value": 40 }
+      ]
+    },
+    {
+      "letter": "p",
+      "deviation": "ei",
+      "where": "Table 26, p. 32",
+      "tabulated": [{ "upTo": 50, "from": 5, "to": 10 }, { "upTo": 500, "from": 5, "to": 8 }],
+      "values": [
+        { "upTo": 3, "value": 6 },
+        { "upTo": 6, "value": 12 },
+        { "upTo": 10, "value": 15 },
+        { "upTo": 18, "value": 18 },
+        { "upTo": 30, "value": 22 },
+        { "upTo": 50, "value": 26 },
+        { "upTo": 80, "value": 32 },
+        { "upTo": 120, "value": 37 },
+        { "upTo": 180, "value": 43 },
+        { "upTo": 250, "value": 50 },
+        { "upTo": 315, "value": 56 },
+        { "upTo": 400, "value": 62 },
+        { "upTo": 500, "value": 68 }
+      ]
+    },
+    {
+      "letter": "r",
+      "deviation": "ei",
+      "where": "Table 27, p. 33",
+      "tabulated": [{ "upTo": 50, "from": 5, "to": 10 }, { "upTo": 500, "from": 5, "to": 8 }],
+      "values": [
+        { "upTo": 3, "value": 10 },
+        { "upTo": 6, "value": 15 },
+        { "upTo": 10, "value": 19 },
+        { "upTo": 18, "value": 23 },
+        { "upTo": 30, "value": 28 },
+        { "upTo": 50, "value": 34 },
+        { "upTo": 65, "value": 41 },
+        { "upTo": 80, "value": 43 },
+        { "upTo": 100, "value": 51 },
+        { "upTo": 120, "value": 54 },
+        { "upTo": 140, "value": 63 },
+        { "upTo": 160, "value": 65 },
+        { "upTo": 180, "value": 68 },
+        { "upTo": 200, "value": 77 },
+        { "upTo": 225, "value": 80 },
+        { "upTo": 250, "value": 84 },
+        { "upTo": 280, "value": 94 },
+        { "upTo": 315, "value": 98 },
+        { "upTo": 355, "value": 108 },
+        { "upTo": 400, "value": 114 },
+        { "upTo": 450, "value": 126 },
+        { "upTo": 500, "value": 132 }
+      ]
+    },
+    {
+      "letter": "s",
+      "deviation": "ei",
+      "where": "Table 28, p. 34",
+      "tabulated": [{ "upTo": 50, "from": 5, "to": 10 }, { "upTo": 500, "from": 5, "to": 9 }],
+      "values": [
+        { "upTo": 3, "value": 14 },
+        { "upTo": 6, "value": 19 },
+        { "upTo": 10, "value": 23 },
+        { "upTo": 18, "value": 28 },
+        { "upTo": 30, "value": 35 },
+        { "upTo": 50, "value": 43 },
+        { "upTo": 65, "value": 53 },
+        { "upTo": 80, "value": 59 },
+        { "upTo": 100, "value": 71 },
+        { "upTo": 120, "value": 79 },
+        { "upTo": 140, "value": 92 },
+        { "upTo": 160, "value": 100 },
+        { "upTo": 180, "value": 108 },
+        { "upTo": 200, "value": 122 },
+        { "upTo": 225, "value": 130 },
+        { "upTo": 250, "value": 140 },
+        { "upTo": 280, "value": 158 },
+        { "upTo": 315, "value": 170 },
+        { "upTo": 355, "value": 190 },
+        { "upTo": 400, "value": 208 },
+        { "upTo": 450, "value": 232 },
+        { "upTo": 500, "value": 252 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- A dimension between two extension lines, in the site's ink color for light and dark browser themes -->
+  <style>
+    g { stroke: #111111; fill: #111111; }
+    @media (prefers-color-scheme: dark) { g { stroke: #F3EFE7; fill: #F3EFE7; } }
+  </style>
+  <g stroke-width="2.5" stroke-linecap="round">
+    <path d="M4 5v22M28 5v22M11 16h10" />
+    <path d="M6.5 16l7-4.5v9zM25.5 16l-7-4.5v9z" stroke="none" />
+  </g>
+</svg>

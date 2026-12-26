@@ -13,8 +13,9 @@ export function textItem(name, value) {
   return { name, symbol: '', value, quantity: 'text', unit: '' }
 }
 
-// The headline output. A result has exactly one.
+// The headline output. A result has exactly one. It can be text, such as the type of fit.
 export function primary(name, symbol, value, quantity) {
+  if (quantity === 'text') return { ...textItem(name, value), primary: true }
   return { ...item(name, symbol, value, quantity), primary: true }
 }
 
@@ -34,9 +35,11 @@ export function checkAtMost(label, value, limit, quantity = 'number') {
 
 // `notes` are assumptions that always apply; `warnings` are about these particular inputs.
 // `diagram` is optional data for a drawing.
-export function createResult({ title, inputs, equations, outputs, checks = [], warnings = [], notes = [], references, diagram = null }) {
+// `columns` ([{ value, quantity }]) heads a comparison, such as two temperatures. Outputs with `values`, one for
+// each column, belong to it, and their `value` is the first column's.
+export function createResult({ title, inputs, equations, outputs, checks = [], warnings = [], notes = [], references, diagram = null, columns = null }) {
   if (outputs.filter((output) => output.primary).length !== 1) {
     throw new Error(`"${title}" needs exactly one primary output`)
   }
-  return { title, inputs, equations, outputs, checks, warnings, notes, references, diagram }
+  return { title, inputs, equations, outputs, checks, warnings, notes, references, diagram, columns }
 }

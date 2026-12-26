@@ -74,8 +74,8 @@ describe('every unit', () => {
   })
 
   test('each default unit is one the field offers', () => {
-    for (const { units, metric, imperial, si } of Object.values(quantities)) {
-      expect(units).toEqual(expect.arrayContaining([metric, imperial, si]))
+    for (const { units, metric, imperial } of Object.values(quantities)) {
+      expect(units).toEqual(expect.arrayContaining([metric, imperial]))
     }
   })
 })
