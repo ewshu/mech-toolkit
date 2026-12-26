@@ -483,7 +483,8 @@ Each material has E, G, ν, α, density, and yield, plus a `source`. A material 
 - Sorted descending.
 
 **CSV**
-- Columns: `id,description,nominal,plus,minus,direction,distribution,k`.
+- Columns: `id,description,nominal,plus,minus,direction,distribution,k,unit`.
+- `unit` is `mm` or `in`. Export always writes it. On import every row must use the same unit; if the column is missing, ask before loading, with the current setting preselected.
 - Import validates every row and reports errors by row and column.
 - Export writes the same format.
 - Ship `examples/simple-gap.csv` containing the test case below.

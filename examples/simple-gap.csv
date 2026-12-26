@@ -1,0 +1,4 @@
+id,description,nominal,plus,minus,direction,distribution,k,unit
+H,Housing,50.00,0.10,-0.10,1,normal,3,mm
+A,Part A,20.00,0.05,-0.05,-1,normal,3,mm
+B,Part B,29.80,0.05,-0.05,-1,normal,3,mm
