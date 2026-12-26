@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Download, Upload } from 'lucide-react'
+import { Download, RotateCcw, Upload } from 'lucide-react'
 import Button from '@/components/Button'
 import SegmentedControl from '@/components/SegmentedControl'
 import { csvUnits, formatStackCsv, parseStackCsv } from '@/engine/stackup/csv'
@@ -18,8 +18,8 @@ function download(text, name) {
 }
 
 // Import and export buttons, with the unit question and any errors below them. `rows` are numbers in `unit`.
-// `onLoad(rows, unit, name)` gets a file's rows once its unit is known.
-export default function StackFile({ rows, canExport, unit, onLoad, children }) {
+// `onLoad(rows, unit, name)` gets a file's rows once its unit is known. `onReset` starts again with an empty stack.
+export default function StackFile({ rows, canExport, unit, onLoad, onReset, children }) {
   const picker = useRef(null)
   const question = useRef(null)
   const importButton = useRef(null)
@@ -75,6 +75,18 @@ export default function StackFile({ rows, canExport, unit, onLoad, children }) {
             }}
           >
             Export CSV
+          </Button>
+        )}
+        {rows.length > 0 && (
+          <Button
+            icon={RotateCcw}
+            onClick={() => {
+              setErrors([])
+              close() // this button is about to go, so the focus moves to Import CSV
+              onReset()
+            }}
+          >
+            Reset stack-up
           </Button>
         )}
       </div>

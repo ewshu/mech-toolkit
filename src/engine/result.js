@@ -37,9 +37,11 @@ export function checkAtMost(label, value, limit, quantity = 'number') {
 // `diagram` is optional data for a drawing.
 // `columns` ([{ value, quantity }]) heads a comparison, such as two temperatures. Outputs with `values`, one for
 // each column, belong to it, and their `value` is the first column's.
-export function createResult({ title, inputs, equations, outputs, checks = [], warnings = [], notes = [], references, diagram = null, columns = null }) {
+// `tables` ({ title, columns: [{ name, quantity }], rows }) are for inputs or results that come in rows, such as the
+// dimensions of a stack. Cells are SI values, text, or null for a cell that doesn't apply.
+export function createResult({ title, inputs, equations, outputs, checks = [], warnings = [], notes = [], references, diagram = null, columns = null, tables = [] }) {
   if (outputs.filter((output) => output.primary).length !== 1) {
     throw new Error(`"${title}" needs exactly one primary output`)
   }
-  return { title, inputs, equations, outputs, checks, warnings, notes, references, diagram, columns }
+  return { title, inputs, equations, outputs, checks, warnings, notes, references, diagram, columns, tables }
 }

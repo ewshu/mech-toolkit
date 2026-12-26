@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { HashRouter, Route, Routes } from 'react-router-dom'
+import PageGuard from '@/components/PageGuard'
 import { calculators, stackUp } from '@/lib/tools'
 import About from '@/pages/About'
 import Home from '@/pages/Home'
@@ -26,9 +27,11 @@ export default function App() {
         {[...calculators, stackUp].map(({ path, title }) => {
           const Tool = built[path]
           const element = Tool ? (
-            <Suspense fallback={<Loading title={title} />}>
-              <Tool />
-            </Suspense>
+            <PageGuard key={path} title={title}>
+              <Suspense fallback={<Loading title={title} />}>
+                <Tool />
+              </Suspense>
+            </PageGuard>
           ) : (
             <NotBuilt title={title} />
           )

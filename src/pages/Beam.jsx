@@ -3,7 +3,6 @@ import Calculator from '@/components/Calculator'
 import ChoiceRow from '@/components/ChoiceRow'
 import Field from '@/components/Field'
 import MaterialPicker from '@/components/MaterialPicker'
-import Section from '@/components/Section'
 import SelectField from '@/components/SelectField'
 import { beamCases, beamFields, beamSections, solveBeam, validateBeam } from '@/engine/beams'
 import { matchesMaterial, materials } from '@/engine/materials'
@@ -71,11 +70,7 @@ export default function Beam() {
       state={state}
       errors={errors}
       solve={() => solveBeam({ ...inputs, material })}
-      drawing={(result) => (
-        <Section title="Deflected shape">
-          <BeamCurve diagram={result.diagram} system={system} />
-        </Section>
-      )}
+      chart={{ title: 'Deflected shape', draw: (result) => <BeamCurve diagram={result.diagram} system={system} /> }}
     >
       <SelectField
         label="Load case"

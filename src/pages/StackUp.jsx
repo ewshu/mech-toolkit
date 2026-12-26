@@ -1,10 +1,11 @@
 import { useId, useState } from 'react'
-import { Plus, TriangleAlert, Undo2 } from 'lucide-react'
+import { FileText, Plus, TriangleAlert, Undo2 } from 'lucide-react'
 import Button from '@/components/Button'
-import CopyLinkButton from '@/components/CopyLinkButton'
+import CalcSheet from '@/components/CalcSheet'
 import Histogram from '@/components/Histogram'
 import Page from '@/components/Page'
 import ParetoBars from '@/components/ParetoBars'
+import ResultActions from '@/components/ResultActions'
 import Section from '@/components/Section'
 import SegmentedControl from '@/components/SegmentedControl'
 import StackFile from '@/components/StackFile'
@@ -14,13 +15,15 @@ import Working from '@/components/Working'
 import { formatNumber, formatQuantity } from '@/engine/format'
 import { sampleCounts, sampleWarning } from '@/engine/stackup/montecarlo'
 import { solveStack } from '@/engine/stackup/solve'
-import { newRow, nextId, readStack, withCsvRows } from '@/lib/stackState'
+import { emptyStack, newRow, nextId, readStack, systemFor, withCsvRows, withRows } from '@/lib/stackState'
 import { stackUp } from '@/lib/tools'
 import { useMonteCarlo } from '@/lib/useMonteCarlo'
+import { useSheet } from '@/lib/useSheet'
 import { useStack } from '@/lib/useStack'
 
 const { title } = stackUp
 const countLabels = { 10000: '10k', 100000: '100k', 1000000: '1M' }
+const PAGE_HEIGHT = 780 // px, a chart this tall still fits on Letter with its heading
 const bases = [
   { value: 'statistical', label: 'Statistical' },
   { value: 'worstCase', label: 'Worst case' },
@@ -117,8 +120,9 @@ function UndoNotice({ message, onUndo }) {
 }
 
 export default function StackUp() {
-  const { stack, source, undo, replaced, link, edit, showUnit, undoLast, undoReplace, openSaved } = useStack()
-  const { unit, rows } = stack
+  const { stack, source, undo, replaced, link, edit, showUnit, undoLast, undoReplace, openSaved, settleAddress } = useStack()
+  const sheet = useSheet(settleAddress)
+  const { unit, rows, file } = stack
   const read = readStack(stack)
   const { inputs, canSolve, canRun } = read
 
@@ -132,7 +136,7 @@ export default function StackUp() {
   const focusOn = (key, column) => setFocus({ cell: `${key}:${column}` })
 
   const set = (values) => edit((current) => ({ ...current, ...values }))
-  const setRows = (next, message) => edit((current) => ({ ...current, rows: next }), message)
+  const setRows = (next, message) => edit((current) => withRows(current, next), message)
 
   const addRow = () => {
     const row = newRow(rows)
@@ -158,8 +162,13 @@ export default function StackUp() {
     }
   }
 
+  const reset = () => {
+    edit((current) => emptyStack(current.unit), 'The stack-up was reset.')
+    setActive(null)
+  }
+
   const loadFile = (fileRows, fileUnit, name) => {
-    edit((current) => withCsvRows(current, fileRows, fileUnit), `Loaded ${fileRows.length} dimensions from ${name}, in ${fileUnit}.`)
+    edit((current) => withCsvRows(current, fileRows, fileUnit, name), `Loaded ${fileRows.length} dimensions from ${name}, in ${fileUnit}.`)
     showUnit(fileUnit)
   }
 
@@ -171,9 +180,43 @@ export default function StackUp() {
   const monteCarloRange = simulation && { min: simulation.lowPercentile, max: simulation.highPercentile, pass: simulation.pass }
   const waiting = !canRun ? 'Fix the seed to run the simulation.' : (error ?? `Running, ${Math.round(progress * 100)}% done`)
   const drawnRows = inputs.rows.map((row, i) => ({ ...row, key: rows[i].key }))
-  const shares = analysis?.contributions[basis] ?? []
-  const weights = []
-  for (const { index, share } of shares) weights[index] = share
+  const sharesOn = (chosen) => (analysis?.contributions[chosen] ?? []).map(({ index, share }) => ({ ...drawnRows[index], index, share }))
+  const weightsOf = (items) => {
+    const weights = []
+    for (const { index, share } of items) weights[index] = share
+    return weights
+  }
+  const shares = sharesOn(basis)
+  const loopNote = 'Heavier arrows contribute more. Short lengths are drawn longer than scale so they can be seen.'
+
+  if (sheet.open && result) {
+    // The sheet always uses the statistical basis, whichever one the page is showing
+    const printed = sharesOn('statistical')
+    return (
+      <CalcSheet
+        result={result}
+        system={systemFor[unit]}
+        charts={[
+          {
+            title: 'Dimension loop',
+            drawing: (
+              <>
+                <StackLoop rows={drawnRows} gap={analysis.nominal} unit={unit} weights={weightsOf(printed)} pageHeight={PAGE_HEIGHT} />
+                <p>{loopNote}</p>
+              </>
+            ),
+          },
+          { title: 'Contributions, as a share of the variance', drawing: <ParetoBars items={printed} label="Share of the variance" pageHeight={PAGE_HEIGHT} /> },
+          ...(simulation
+            ? [{ title: 'Simulated gaps', drawing: <Histogram simulation={simulation} limits={simulation.limits} unit={unit} printed /> }]
+            : []),
+        ]}
+        link={link()}
+        waiting={canRun && !simulation && !error ? `Waiting for the simulation, ${Math.round(progress * 100)}% done.` : null}
+        onClose={sheet.close}
+      />
+    )
+  }
 
   return (
     <Page title={title} wide>
@@ -189,6 +232,15 @@ export default function StackUp() {
         {source === 'broken' && (
           <p className="pt-3 font-sans text-[14px] text-warn">
             The stack in this link could not be read. The link may have been cut short, so ask for it again.
+          </p>
+        )}
+        {file && (
+          <p className="flex items-start gap-1.5 pt-3 font-sans text-[14px] text-text">
+            <FileText size={14} aria-hidden="true" className="mt-[3px] shrink-0 text-sub" />
+            <span className="min-w-0 break-words">
+              CSV file: <span className="font-medium text-ink">{file.name}</span>
+              {file.edited && <span className="text-sub"> (rows edited since import)</span>}
+            </span>
           </p>
         )}
         {rows.length === 0 ? (
@@ -207,7 +259,7 @@ export default function StackUp() {
             onEnterLast={addRow}
           />
         )}
-        <StackFile rows={read.typed} canExport={read.rowsValid} unit={unit} onLoad={loadFile}>
+        <StackFile rows={read.typed} canExport={read.rowsValid} unit={unit} onLoad={loadFile} onReset={reset}>
           <Button icon={Plus} onClick={addRow}>
             Add dimension
           </Button>
@@ -321,7 +373,7 @@ export default function StackUp() {
               </p>
             )}
             <div className="pt-3">
-              <CopyLinkButton getLink={link} />
+              <ResultActions sheet={result && sheet} getLink={link} />
             </div>
           </Section>
         </>
@@ -334,14 +386,12 @@ export default function StackUp() {
               rows={drawnRows}
               gap={analysis.nominal}
               unit={unit}
-              weights={weights}
+              weights={weightsOf(shares)}
               active={active}
               onActive={setActive}
               onPick={(key) => focusOn(key, 'nominal')}
             />
-            <p className="pt-1 font-sans text-[13px] text-sub">
-              Heavier arrows contribute more. Short lengths are drawn longer than scale so they can be seen.
-            </p>
+            <p className="pt-1 font-sans text-[13px] text-sub">{loopNote}</p>
           </Section>
           <Section title="Contributions">
             <div className="flex flex-wrap items-center justify-between gap-2 pt-3">
@@ -349,7 +399,7 @@ export default function StackUp() {
               <SegmentedControl label="Basis" options={bases} value={basis} onChange={setBasis} />
             </div>
             <ParetoBars
-              items={shares.map(({ index, share }) => ({ ...drawnRows[index], share }))}
+              items={shares}
               label={basis === 'statistical' ? 'Share of the variance' : 'Share of the worst-case tolerance'}
               active={active}
               onActive={setActive}

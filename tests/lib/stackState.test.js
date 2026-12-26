@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import { formatStackCsv, parseStackCsv } from '@/engine/stackup/csv'
 import { solveStack } from '@/engine/stackup/solve'
-import { convertStack, decodeStack, emptyStack, encodeStack, newRow, nextId, readStack, withCsvRows } from '@/lib/stackState'
+import { convertStack, decodeStack, emptyStack, encodeStack, newRow, nextId, readStack, withCsvRows, withRows } from '@/lib/stackState'
 
 const example = readFileSync('examples/simple-gap.csv', 'utf8')
 const load = (stack = emptyStack('mm')) => {
@@ -81,4 +81,16 @@ test('new rows get the first letter not in use', () => {
   expect(nextId([])).toBe('A')
   expect(newRow(load().rows).id).toBe('C') // the example uses H, A, and B
   expect(nextId(Array.from({ length: 26 }, (_, i) => ({ id: String.fromCharCode(65 + i) })))).toBe('D27')
+})
+
+test('the file name goes with the stack, and is optional in links', () => {
+  const stack = withCsvRows(emptyStack('mm'), parseStackCsv(example).rows, 'mm', 'gäp "v2".csv')
+  expect(decodeStack(encodeStack(stack)).file).toEqual({ name: 'gäp "v2".csv', edited: false })
+  const changed = withRows(stack, stack.rows.slice(1))
+  expect(decodeStack(encodeStack(changed)).file).toEqual({ name: 'gäp "v2".csv', edited: true })
+  expect(convertStack(stack, 'in').file).toEqual(stack.file)
+  expect(withRows(stack, []).file).toBeNull()
+  // A link from before files were named has no eighth part
+  expect(encodeStack({ ...stack, file: null }).length).toBeLessThan(encodeStack(stack).length)
+  expect(decodeStack(encodeStack({ ...stack, file: null }))).toMatchObject({ file: null, unit: 'mm' })
 })

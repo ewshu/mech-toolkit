@@ -17,15 +17,16 @@ function Arrow({ x1, x2, y, weight }) {
 }
 
 // The stack drawn as a chain of arrows that closes on the gap. `rows` are the engine's rows, each with a `key`.
-// `weights` are contributions from 0 to 1, by row. Choosing an arrow calls `onPick` with its row's key.
-export default function StackLoop({ rows, gap, unit, weights, active, onActive, onPick }) {
+// `weights` are contributions from 0 to 1, by row. Choosing an arrow calls `onPick` with its row's key; without
+// `onPick` it is only a picture. `pageHeight` is for a drawing that has to fit on paper.
+export default function StackLoop({ rows, gap, unit, weights, active, onActive, onPick, pageHeight }) {
   const [ref, width] = useWidth(800)
   const show = (value, quantity) => formatQuantity(value, unit, quantity)
   const names = rows.map((row) => shorten(row.id))
   const sizes = rows.map((row) => `${show(row.nominal, 'dimension')} ${show(row.plus, 'tolerance')}/${show(row.minus, 'tolerance')}`)
   const labels = names.map((name, i) => `${name} ${sizes[i]}`)
   const gapLabel = `Gap ${show(gap, 'dimension')} ${unit}`
-  const loop = layoutLoop({ rows, labels, gapLabel, width })
+  const loop = layoutLoop({ rows, labels, gapLabel, width, pageHeight })
   const halo = { paintOrder: 'stroke', stroke: 'var(--paper)', strokeWidth: 4, strokeLinejoin: 'round' }
 
   return (
@@ -34,7 +35,7 @@ export default function StackLoop({ rows, gap, unit, weights, active, onActive, 
         width={loop.width}
         height={loop.height}
         viewBox={`0 0 ${loop.width} ${loop.height}`}
-        role="group"
+        role={onPick ? 'group' : 'img'}
         aria-label={`Dimension loop with ${rows.length} dimensions, closing on a nominal gap of ${show(gap, 'dimension')} ${unit}`}
         className="block font-sans text-[12px] tabular-nums"
       >
@@ -48,21 +49,23 @@ export default function StackLoop({ rows, gap, unit, weights, active, onActive, 
           return (
             <g
               key={key}
-              role="button"
-              tabIndex={0}
-              aria-label={`${labels[i]}, ${rows[i].direction === 1 ? 'plus' : 'minus'} direction. Go to its row.`}
-              data-active={active === key || undefined}
-              onMouseEnter={() => onActive(key)}
-              onMouseLeave={() => onActive(null)}
-              onFocus={() => onActive(key)}
-              onBlur={() => onActive(null)}
-              onClick={() => onPick(key)}
-              onKeyDown={(event) => {
-                if (event.key !== 'Enter' && event.key !== ' ') return
-                event.preventDefault()
-                onPick(key)
-              }}
-              className="cursor-pointer"
+              {...(onPick && {
+                role: 'button',
+                tabIndex: 0,
+                'aria-label': `${labels[i]}, ${rows[i].direction === 1 ? 'plus' : 'minus'} direction. Go to its row.`,
+                'data-active': active === key || undefined,
+                onMouseEnter: () => onActive(key),
+                onMouseLeave: () => onActive(null),
+                onFocus: () => onActive(key),
+                onBlur: () => onActive(null),
+                onClick: () => onPick(key),
+                onKeyDown: (event) => {
+                  if (event.key !== 'Enter' && event.key !== ' ') return
+                  event.preventDefault()
+                  onPick(key)
+                },
+                className: 'cursor-pointer',
+              })}
             >
               <rect
                 x={left - 4}
@@ -72,7 +75,7 @@ export default function StackLoop({ rows, gap, unit, weights, active, onActive, 
                 rx="4"
                 fill={active === key ? 'var(--hover)' : 'transparent'}
               />
-              <Arrow {...arrow} weight={1 + 3.5 * weights[i]} />
+              <Arrow x1={arrow.x1} x2={arrow.x2} y={arrow.y} weight={1 + 3.5 * weights[i]} />
               <text
                 x={arrow.labelX}
                 y={arrow.y - 9}

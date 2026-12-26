@@ -74,6 +74,7 @@ export function useStack() {
     const next = stack.rows.length || edited ? `?s=${text}` : ''
     if (next === lastSearch.current) return undefined
     const timer = setTimeout(() => {
+      if (next === lastSearch.current) return
       lastSearch.current = next
       navigate({ search: next }, { replace: true })
     }, ADDRESS_DELAY)
@@ -114,6 +115,15 @@ export function useStack() {
     },
     undoLast: () => restore(state.undo.stack),
     undoReplace: () => restore(state.replaced, { replaced: undefined }),
+    // Brings the address bar up to date now, and returns its query string
+    settleAddress: () => {
+      const next = `?s=${text}`
+      if (next !== lastSearch.current) {
+        lastSearch.current = next
+        navigate({ search: next }, { replace: true })
+      }
+      return next
+    },
     openSaved: () => navigate({ search: '' }, { replace: true }),
   }
 }

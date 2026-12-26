@@ -209,6 +209,44 @@ describe('CSV', () => {
     expect(screen.getByRole('radio', { name: 'Metric' }).checked).toBe(true)
   })
 
+  test('the file is named above the table, says when its rows were edited, and survives a refresh', async () => {
+    await open()
+    expect(screen.queryByText(/^CSV file:/)).toBeNull()
+    await importFile(example, 'bearing-gap.csv')
+    const label = () => screen.queryByText(/^CSV file:/)?.textContent
+    await waitFor(() => expect(label()).toBe('CSV file: bearing-gap.csv'))
+    type('Upper limit (USL)', '0.3') // the limits aren't in the file
+    expect(label()).toBe('CSV file: bearing-gap.csv')
+    type('Nominal (mm), A', '21')
+    expect(label()).toBe('CSV file: bearing-gap.csv (rows edited since import)')
+    cleanup()
+    await open('#/stack-up')
+    expect(label()).toBe('CSV file: bearing-gap.csv (rows edited since import)')
+    await importFile(example, 'other.csv')
+    await waitFor(() => expect(label()).toBe('CSV file: other.csv'))
+  })
+
+  test('reset empties everything, keeps the unit, and can be undone', async () => {
+    await open()
+    expect(screen.queryByRole('button', { name: 'Reset stack-up' })).toBeNull()
+    await importFile(example.replaceAll(',mm', ',in'))
+    await waitFor(() => expect(ids()).toEqual(['H', 'A', 'B']))
+    type('Lower limit (LSL)', '0.1')
+    click('Reset stack-up')
+    expect(screen.getByText('Add the first dimension in your loop, or import a CSV.')).toBeTruthy()
+    expect(screen.queryByText(/^CSV file:/)).toBeNull()
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Import CSV' }))
+    expect(screen.getByRole('radio', { name: 'Imperial' }).checked).toBe(true)
+    click('Undo')
+    expect(ids()).toEqual(['H', 'A', 'B'])
+    expect(cell('Lower limit (LSL)').value).toBe('0.1')
+    expect(screen.getByText(/^CSV file:/).textContent).toBe('CSV file: gap.csv')
+    click('Reset stack-up')
+    click('Add dimension')
+    expect(cell('Lower limit (LSL)').value).toBe('')
+    expect(ids()).toEqual(['A'])
+  })
+
   test('mixed units and bad values are refused, by row and column', async () => {
     await open(linkFor())
     await importFile(example.replace('3,mm\nB', '3,in\nB').replace('29.80', 'abc'))

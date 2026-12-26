@@ -14,6 +14,7 @@ export function solveStack(inputs, simulation = null) {
   const { nominal, mean, worstCase, statistical } = analysis
   const statisticalName = statistical.isClassicRss ? 'RSS' : 'Statistical'
 
+  const share = (basis, row) => `${(analysis.contributions[basis].find(({ index }) => index === row).share * 100).toFixed(1)}%`
   const range = (name, min, max) => [
     item(`${name}, smallest gap`, '', min, 'limitOfSize'),
     item(`${name}, largest gap`, '', max, 'limitOfSize'),
@@ -37,6 +38,35 @@ export function solveStack(inputs, simulation = null) {
           ]
         : []),
     ],
+    tables: [
+      {
+        title: 'Dimensions and contributions',
+        columns: [
+          { name: 'Id', quantity: 'text' },
+          { name: 'Description', quantity: 'text' },
+          { name: 'Nominal', quantity: 'dimension' },
+          { name: 'Plus', quantity: 'tolerance' },
+          { name: 'Minus', quantity: 'tolerance' },
+          { name: 'Direction', quantity: 'text' },
+          { name: 'Distribution', quantity: 'text' },
+          { name: 'k', quantity: 'number' },
+          { name: 'Share of variance', quantity: 'text' },
+          { name: 'Share of worst case', quantity: 'text' },
+        ],
+        rows: rows.map((row, index) => [
+          row.id,
+          row.description,
+          row.nominal,
+          row.plus,
+          row.minus,
+          row.direction === 1 ? '+' : '−',
+          row.distribution === 'uniform' ? 'Uniform' : 'Normal',
+          row.distribution === 'uniform' ? null : row.k,
+          share('statistical', index),
+          share('worstCase', index),
+        ]),
+      },
+    ],
     equations: [
       '\\mu_{gap} = \\sum d_i \\left(x_i + \\tfrac{t_i^+ + t_i^-}{2}\\right)',
       'h_i = \\tfrac{t_i^+ - t_i^-}{2}',
@@ -51,13 +81,13 @@ export function solveStack(inputs, simulation = null) {
       item('Nominal gap', '', nominal, 'limitOfSize'),
       ...range('Worst case', worstCase.min, worstCase.max),
       ...range(`${statisticalName}, ±3σ`, statistical.min, statistical.max),
-      item('Standard deviation of the gap', '\\sigma_{gap}', statistical.sigma, 'clearance'),
+      item('Standard deviation of the gap', '\\sigma_{gap}', statistical.sigma, 'limitOfSize'),
       ...(simulation
         ? [
             ...range('Monte Carlo, middle 99.73%', simulation.lowPercentile, simulation.highPercentile),
             ...range('Monte Carlo, all samples', simulation.min, simulation.max),
             item('Monte Carlo mean', '', simulation.mean, 'limitOfSize'),
-            item('Monte Carlo standard deviation', '', simulation.sigma, 'clearance'),
+            item('Monte Carlo standard deviation', '', simulation.sigma, 'limitOfSize'),
             ...(simulation.outOfSpec ? [item('Out of spec, parts per million', '', simulation.outOfSpec.ppm, 'number')] : []),
             ...(simulation.cpk === null ? [] : [item('Cpk', 'C_{pk}', simulation.cpk, 'number')]),
           ]

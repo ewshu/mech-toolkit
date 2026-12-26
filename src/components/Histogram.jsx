@@ -11,8 +11,9 @@ const LEFT = 48
 const RIGHT = 12
 
 // The simulated gaps in 60 bins, with the parts beyond a limit in the warning color.
-// `simulation` is the result of simulateStack, and `limits` are the ones it was run with.
-export default function Histogram({ simulation, limits, unit }) {
+// `simulation` is the result of simulateStack, and `limits` are the ones it was run with. `printed` leaves out what
+// needs a pointer or keyboard.
+export default function Histogram({ simulation, limits, unit, printed = false }) {
   const [ref, width] = useWidth(800)
   const [hovered, setHovered] = useState(null)
   const { histogram, count, lowSigma, highSigma, outOfSpec } = simulation
@@ -90,8 +91,8 @@ export default function Histogram({ simulation, limits, unit }) {
         height={HEIGHT}
         viewBox={`0 0 ${width} ${HEIGHT}`}
         role="img"
-        tabIndex={0}
-        aria-label={`Histogram of ${count.toLocaleString('en-US')} simulated gaps, from ${show(simulation.min)} to ${show(simulation.max)} ${unit}, with ±3σ at ${show(lowSigma)} and ${show(highSigma)} ${unit}.${spec} Use the left and right arrow keys to read the bars.`}
+        tabIndex={printed ? undefined : 0}
+        aria-label={`Histogram of ${count.toLocaleString('en-US')} simulated gaps, from ${show(simulation.min)} to ${show(simulation.max)} ${unit}, with ±3σ at ${show(lowSigma)} and ${show(highSigma)} ${unit}.${spec}${printed ? '' : ' Use the left and right arrow keys to read the bars.'}`}
         onPointerMove={point}
         onPointerLeave={() => setHovered(null)}
         onKeyDown={step}
@@ -114,7 +115,7 @@ export default function Histogram({ simulation, limits, unit }) {
               y={y(samples)}
               width={Math.max(0.5, x(to) - x(from) - space)}
               height={BOTTOM - y(samples)}
-              fill={out ? 'var(--warn)' : 'var(--ink)'}
+              fill={out ? 'var(--warn)' : 'var(--bar, var(--ink))'}
               fillOpacity={hovered === i ? 1 : out ? 0.9 : 0.7}
               data-out={out || undefined}
             />
@@ -143,11 +144,15 @@ export default function Histogram({ simulation, limits, unit }) {
           Gap ({unit})
         </text>
       </svg>
-      <p aria-live="polite" className="pt-1 font-sans text-[13px] text-sub">
-        {bin
-          ? `${bin.samples.toLocaleString('en-US')} samples from ${show(bin.from)} to ${show(bin.from + binWidth)} ${unit}`
-          : 'Point at a bar to read its count.'}
-      </p>
+      {printed ? (
+        outOfSpec?.total > 0 && <p>The black bars are out of spec.</p>
+      ) : (
+        <p aria-live="polite" className="pt-1 font-sans text-[13px] text-sub">
+          {bin
+            ? `${bin.samples.toLocaleString('en-US')} samples from ${show(bin.from)} to ${show(bin.from + binWidth)} ${unit}`
+            : 'Point at a bar to read its count.'}
+        </p>
+      )}
     </div>
   )
 }

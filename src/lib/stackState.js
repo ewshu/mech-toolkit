@@ -1,6 +1,7 @@
 // The stack-up page's inputs as typed, and their round trip through the share link, autosave, and CSV.
 //
-// A stack is { unit, rows, lower, upper, count, seed }. `unit` is "mm" or "in" and applies to every length.
+// A stack is { unit, rows, lower, upper, count, seed, file }. `unit` is "mm" or "in" and applies to every length.
+// `file` is the CSV the rows came from, as { name, edited }, or null. `edited` means the rows no longer match it.
 // Row numbers are kept as text so nothing typed is lost. Each row also has a `key` that lasts while it is moved.
 import LZString from 'lz-string'
 import { fromSI, toSI } from '@/engine/units'
@@ -16,6 +17,7 @@ const saved = ['id', 'description', ...lengths, 'direction', 'distribution', 'k'
 const VERSION = 1
 const MOST_ROWS = 500
 const LONGEST_LINK = 200_000
+const LONGEST_NAME = 255
 
 let lastKey = 0
 const newKey = () => {
@@ -24,7 +26,7 @@ const newKey = () => {
 }
 
 export const emptyStack = (unit) => ({
-  unit, rows: [], lower: '', upper: '', count: defaultSampleCount, seed: String(defaultSeed),
+  unit, rows: [], lower: '', upper: '', count: defaultSampleCount, seed: String(defaultSeed), file: null,
 })
 
 // A, B, … Z, then D27, D28, …
@@ -109,13 +111,19 @@ export function convertStack(stack, unit) {
 }
 
 // Replaces the rows with those from a CSV file. The limits, which the file doesn't have, move to its unit.
-export function withCsvRows(stack, rows, unit) {
+export function withCsvRows(stack, rows, unit, name) {
   const texts = rows.map((row) => Object.fromEntries(saved.map((column) => [column, String(row[column])])))
-  return { ...convertStack(stack, unit), rows: texts.map((row) => newRow([], row)), before: undefined }
+  return { ...convertStack(stack, unit), rows: texts.map((row) => newRow([], row)), file: name ? { name, edited: false } : null, before: undefined }
 }
 
-export function encodeStack({ unit, rows, lower, upper, count, seed }) {
+// Replaces the rows with ones changed by hand
+export function withRows(stack, rows) {
+  return { ...stack, rows, file: stack.file && rows.length ? { ...stack.file, edited: true } : null }
+}
+
+export function encodeStack({ unit, rows, lower, upper, count, seed, file }) {
   const data = [VERSION, unit, lower, upper, count, seed, rows.map((row) => saved.map((column) => row[column]))]
+  if (file) data.push([file.name.slice(0, LONGEST_NAME), file.edited])
   return LZString.compressToEncodedURIComponent(JSON.stringify(data))
 }
 
@@ -124,14 +132,16 @@ export function encodeStack({ unit, rows, lower, upper, count, seed }) {
 export function decodeStack(text) {
   if (!text || text.length > LONGEST_LINK) return null
   try {
-    const [version, unit, lower, upper, count, seed, rows] = JSON.parse(LZString.decompressFromEncodedURIComponent(text))
+    const [version, unit, lower, upper, count, seed, rows, file] = JSON.parse(LZString.decompressFromEncodedURIComponent(text))
     const isText = (value) => typeof value === 'string'
     const isRow = (row) => Array.isArray(row) && row.length === saved.length && row.every(isText)
     if (version !== VERSION || !Object.hasOwn(systemFor, unit) || ![lower, upper, seed].every(isText)) return null
     if (!sampleCounts.includes(count) || !Array.isArray(rows) || rows.length > MOST_ROWS || !rows.every(isRow)) return null
+    // Links made before files were named don't have one
+    const isFile = Array.isArray(file) && isText(file[0]) && file[0].length <= LONGEST_NAME
     const read = rows.map((row) => newRow([], Object.fromEntries(saved.map((column, i) => [column, row[i]]))))
     if (!read.every((row) => ['1', '-1'].includes(row.direction) && distributions.includes(row.distribution))) return null
-    return { unit, rows: read, lower, upper, count, seed }
+    return { unit, rows: read, lower, upper, count, seed, file: isFile ? { name: file[0], edited: file[1] === true } : null }
   } catch {
     return null
   }

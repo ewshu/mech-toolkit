@@ -111,6 +111,115 @@
   }
 }
 
+/* The calc sheet: black on white, whatever the theme */
+.sheet {
+  color-scheme: light;
+  --paper: #FFFFFF;
+  --panel: #FFFFFF;
+  --ink: #000000;
+  --text: #000000;
+  --sub: #333333;
+  --rule: #777777;
+  --line: #999999;
+  --dash: #999999;
+  --beli: #000000;
+  --warn: #000000;
+  --bar: #999999; /* so out-of-spec bars, in black, stand out */
+  padding: 32px 36px;
+  background-color: #FFFFFF;
+  color: #000000;
+  font: 13px/1.45 Inter, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet h2 {
+  border-bottom: 1px solid #000000;
+  padding-bottom: 2px;
+  font-size: 14px;
+  font-weight: 600;
+  break-after: avoid;
+}
+
+.sheet table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sheet th,
+.sheet td {
+  padding: 2px 12px 2px 0;
+  border-bottom: 1px solid #CCCCCC;
+  vertical-align: baseline;
+}
+
+.sheet th:last-child,
+.sheet td:last-child {
+  padding-right: 0;
+}
+
+.sheet th {
+  font-weight: 400;
+  color: var(--sub);
+}
+
+.sheet th:not(.text-right) {
+  text-align: left;
+}
+
+.sheet .katex {
+  font-size: 1.1em;
+}
+
+.sheet .katex-display {
+  margin: 0.3em 0;
+}
+
+.sheet-title {
+  border: 1px solid #000000;
+  border-width: 1px 0 0 1px;
+}
+
+.sheet-title > * {
+  min-width: 0;
+  padding: 3px 8px 4px;
+  border: 1px solid #000000;
+  border-width: 0 1px 1px 0;
+}
+
+/* Drawings keep the size they print at, and shrink only to fit the screen or one page */
+.sheet-chart svg {
+  max-width: 100%;
+  max-height: 220mm;
+  height: auto;
+}
+
+.sheet table,
+.sheet tr,
+.sheet li,
+.sheet p,
+.sheet .katex-display,
+.sheet-title,
+.sheet-chart {
+  break-inside: avoid;
+}
+
+/* No paper size, so the print dialog's choice of Letter or A4 is used */
+@page {
+  margin: 15mm;
+}
+
+@media print {
+  /* In night mode the browser would otherwise paint the page margins dark */
+  html {
+    color-scheme: light !important;
+    background-color: #FFFFFF !important;
+  }
+
+  .sheet {
+    padding: 0;
+  }
+}
+
 /* Cream / night switch in the header, same as the portfolio */
 .theme-switch {
   position: relative;

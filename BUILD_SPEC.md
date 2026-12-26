@@ -231,6 +231,7 @@ Every engine calculation returns one object with these fields:
 - `checks`: label, value, limit, pass
 - `warnings`: strings
 - `references`: strings
+- `tables`: optional, for inputs or results that come in rows, such as the dimensions of a stack
 
 Calculator pages, calc sheets, and Markdown export all render from this object only. That way every calculator gets the same layout and exports for free.
 
@@ -507,6 +508,8 @@ Each material has E, G, ν, α, density, and yield, plus a `source`. A material 
 - Reorder, duplicate, and delete rows.
 - Direction as a +/− segmented control.
 - Row-level validation messages.
+- "Reset stack-up" clears the rows, limits, and simulation settings, with undo.
+- The name of the imported CSV shows above the table, and says if the rows were edited since. It is saved with the stack and its link.
 
 **Spec inputs**
 - LSL and USL for the gap.

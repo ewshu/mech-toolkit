@@ -20,10 +20,10 @@ function withDecimals(number, [minimumFractionDigits, maximumFractionDigits]) {
   return text.replace(/^-(?=[0.]+$)/, '').replace('-', '−') // no sign on a value that rounds to 0
 }
 
-// An SI value in the given unit, as text without the unit
-export function formatQuantity(value, unit, quantity) {
+// An SI value in the given unit, as text without the unit. `digits` is for quantities without fixed decimals.
+export function formatQuantity(value, unit, quantity, digits) {
   const { decimals, signed } = quantities[quantity]
   const number = fromSI(value, unit, quantity)
-  const text = decimals ? withDecimals(number, decimals[unit]) : formatNumber(number)
+  const text = decimals ? withDecimals(number, decimals[unit]) : formatNumber(number, digits)
   return signed && number > 0 ? `+${text}` : text
 }

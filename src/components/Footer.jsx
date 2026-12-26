@@ -1,4 +1,4 @@
-import { AUTHOR, GITHUB_URL, LINKEDIN_URL } from '@/lib/site'
+import { AUTHOR, DISCLAIMER, GITHUB_URL, LINKEDIN_URL } from '@/lib/site'
 
 // lucide's brand icons are deprecated, so these are the portfolio's SVG files.
 // Drawn as a mask so the icon takes the theme's text color.
@@ -24,7 +24,7 @@ export default function Footer() {
         <p>
           © {new Date().getFullYear()} {AUTHOR}
         </p>
-        <p>For preliminary design. Verify against the governing standard before release.</p>
+        <p>{DISCLAIMER}</p>
       </div>
       <div className="flex gap-3 sm:gap-4 sm:ml-4">
         <SocialLink href={GITHUB_URL} label="GitHub" icon="github.svg" />

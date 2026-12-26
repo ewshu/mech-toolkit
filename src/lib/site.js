@@ -1,4 +1,5 @@
 export const SITE_NAME = 'Design calcs'
+export const DISCLAIMER = 'For preliminary design. Verify against the governing standard before release.'
 export const AUTHOR = 'Eshwar Pamula'
 export const PORTFOLIO_URL = 'https://eshwarp.com'
 export const GITHUB_URL = 'https://github.com/ewshu'

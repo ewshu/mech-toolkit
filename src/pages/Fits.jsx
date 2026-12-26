@@ -2,7 +2,6 @@ import Calculator from '@/components/Calculator'
 import ChoiceRow from '@/components/ChoiceRow'
 import Field from '@/components/Field'
 import MaterialPicker from '@/components/MaterialPicker'
-import Section from '@/components/Section'
 import SelectField from '@/components/SelectField'
 import ToleranceZones from '@/components/ToleranceZones'
 import { fitFields, holeGrades, shaftGrades, shaftLetters, solveFit, tabulatedGrades, validateFit } from '@/engine/fits'
@@ -76,11 +75,7 @@ export default function Fits() {
       state={state}
       errors={errors}
       solve={() => solveFit({ ...forEngine(inputs), holeMaterial, shaftMaterial })}
-      drawing={(result) => (
-        <Section title="Tolerance zones">
-          <ToleranceZones diagram={result.diagram} system={system} />
-        </Section>
-      )}
+      chart={{ title: 'Tolerance zones', draw: (result) => <ToleranceZones diagram={result.diagram} system={system} /> }}
     >
       <Field
         name="d"

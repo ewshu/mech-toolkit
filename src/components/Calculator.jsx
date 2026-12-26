@@ -1,8 +1,10 @@
-import CopyLinkButton from '@/components/CopyLinkButton'
+import CalcSheet from '@/components/CalcSheet'
 import Page from '@/components/Page'
+import ResultActions from '@/components/ResultActions'
 import ResultPanel from '@/components/ResultPanel'
 import Section from '@/components/Section'
 import Working from '@/components/Working'
+import { useSheet } from '@/lib/useSheet'
 
 // Null when the numbers are so extreme that the answer overflows
 function attempt(solve) {
@@ -15,11 +17,24 @@ function attempt(solve) {
 
 // The layout every calculator shares: inputs (the children) beside the results, then the working.
 // `state` comes from useCalculatorState, `errors` from readInputs, and `solve` returns a Result.
-// `drawing(result)` is an optional section between the results and the equations.
-export default function Calculator({ title, state, errors, solve, drawing, children }) {
+// `chart` is an optional { title, draw(result) }, shown between the results and the equations and on the calc sheet.
+export default function Calculator({ title, state, errors, solve, chart, children }) {
   const { system, unknown } = state
   const hasErrors = Object.keys(errors).length > 0
   const result = hasErrors ? null : attempt(solve)
+  const sheet = useSheet()
+
+  if (sheet.open && result) {
+    return (
+      <CalcSheet
+        result={result}
+        system={system}
+        charts={chart ? [{ title: chart.title, drawing: chart.draw(result) }] : []}
+        link={window.location.href}
+        onClose={sheet.close}
+      />
+    )
+  }
 
   return (
     <Page title={title} wide>
@@ -43,13 +58,13 @@ export default function Calculator({ title, state, errors, solve, drawing, child
                   : 'These inputs give a number too large or too small to show. Check the values and units.'}
               </p>
             )}
-            <CopyLinkButton />
+            <ResultActions sheet={result && sheet} />
           </div>
         </div>
       </Section>
       {result && (
         <>
-          {drawing?.(result)}
+          {chart && <Section title={chart.title}>{chart.draw(result)}</Section>}
           <Working result={result} />
         </>
       )}
