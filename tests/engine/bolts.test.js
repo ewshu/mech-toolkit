@@ -4,6 +4,9 @@ import { boltClasses, metricSizes, nutFactors, proofStrength, solveBolt, validat
 import { boltLines } from '../verifyLines'
 import { verifySection } from '../verifySection'
 
+// Leaves out the notice that the data is still to be checked, which goes away once VERIFY.md is ticked
+const engineering = (warnings) => warnings.filter((text) => !text.includes('been checked against'))
+
 // 0.1% relative, per BUILD_SPEC section 6
 const close = (actual, expected) => expect(Math.abs(actual - expected)).toBeLessThanOrEqual(Math.abs(expected) * 0.001)
 const output = (result, symbol) => result.outputs.find((entry) => entry.symbol === symbol)?.value
@@ -29,7 +32,7 @@ describe('BUILD_SPEC case: M10 × 1.5, class 10.9', () => {
   test('gives the preload range for K ± 0.05', () => {
     close(output(result, 'F_{i,min}'), 28.88e3) // 36.1 × 0.20 / 0.25
     close(output(result, 'F_{i,max}'), 48.13e3) // 36.1 × 0.20 / 0.15, which is exactly the proof load
-    expect(result.warnings).toEqual([])
+    expect(engineering(result.warnings)).toEqual([])
     expect(solveBolt({ ...spec, fraction: 0.9 }).warnings[0]).toMatch(/past its proof load/)
   })
 

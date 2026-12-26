@@ -25,16 +25,21 @@ export function materialLines(entry, sources) {
     })
 }
 
-export function boltLines({ sources, classes, coarsePitches, nutFactors }) {
+export function boltLines({ sources, classes, coarsePitches, preloadFractions, preloadSources, nutFactors }) {
+  const crossCheck = ({ check }) => (check ? `. Cross-check: ${link(sources[check.source])}, ${check.note}` : '')
   return {
     'Proof strengths': classes.flatMap((entry) => {
       const unit = entry.thread === 'metric' ? 'mm' : 'in'
       return entry.proof.map(({ upTo, value }, i) => {
         const from = i === 0 ? entry.smallest : `over ${entry.proof[i - 1].upTo}`
-        return `${entry.name}, ${from} to ${upTo} ${unit}: ${value} ${entry.unit}. ${cite(sources, entry)}`
+        return `${entry.name}, ${from} to ${upTo} ${unit}: ${value} ${entry.unit}. ${cite(sources, entry)}${crossCheck(entry)}`
       })
     }),
     'Coarse pitches': coarsePitches.sizes.map(({ d, p }) => `M${d}: ${p} mm. ${cite(sources, coarsePitches)}`),
+    // The owner supplied these two sources
+    'Preload fractions': preloadFractions.map(
+      ({ value, use }) => `Fi = ${value}·At·Sp for ${use}. ${preloadSources.map((entry) => cite(sources, entry)).join('; and ')}. From you.`,
+    ),
     'Nut factors': nutFactors.map((entry) => `K = ${entry.K}: ${entry.condition}. ${cite(sources, entry)}`),
   }
 }

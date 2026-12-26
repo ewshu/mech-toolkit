@@ -5,6 +5,9 @@ import { printedLimits } from '../data/iso286Printed'
 import { fitLines } from '../verifyLines'
 import { verifySection } from '../verifySection'
 
+// Leaves out the notice that the data is still to be checked, which goes away once VERIFY.md is ticked
+const engineering = (warnings) => warnings.filter((text) => !text.includes('been checked against'))
+
 const output = (result, symbol) => result.outputs.find((entry) => entry.symbol === symbol)
 const um = (result, symbol) => output(result, symbol).value * 1e6
 const type = (result) => result.outputs.find((entry) => entry.primary).value
@@ -28,7 +31,7 @@ describe('BUILD_SPEC cases at 25 mm', () => {
     expect(output(result, 'D_{min}').value).toBeCloseTo(0.025, 12)
     expect(output(result, 'd_{max}').value).toBeCloseTo(0.024993, 12)
     expect(output(result, 'd_{min}').value).toBeCloseTo(0.02498, 12)
-    expect(result.warnings).toEqual([])
+    expect(engineering(result.warnings)).toEqual([])
     expect(result.columns).toBeNull()
   })
 
@@ -112,7 +115,7 @@ describe('fit at temperature', () => {
     expect(output(result, 'd_{max}').values[1]).toBeCloseTo(0.025010995, 9) // 24.993 × (1 + 12e-6 × 60)
     expect(output(result, 'C_{min}').values[1] * 1e6).toBeCloseTo(24.1, 1) // 35.1 − 10.995
     expect(output(result, 'C_{max}').values[1] * 1e6).toBeCloseTo(58.14, 1) // 25.056129 − 24.997986
-    expect(result.warnings).toEqual([])
+    expect(engineering(result.warnings)).toEqual([])
   })
 
   test('says when the type of fit changes', () => {

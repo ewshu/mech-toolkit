@@ -2,7 +2,7 @@ import Calculator from '@/components/Calculator'
 import ChoiceRow from '@/components/ChoiceRow'
 import Field from '@/components/Field'
 import SelectField from '@/components/SelectField'
-import { boltClasses, boltFields, metricSizes, nutFactors, solveBolt, validateBolt } from '@/engine/bolts'
+import { boltClasses, boltFields, metricSizes, nutFactors, preloadFractions, solveBolt, validateBolt } from '@/engine/bolts'
 import { readInputs } from '@/lib/calculatorState'
 import { calculators } from '@/lib/tools'
 import { useCalculatorState } from '@/lib/useCalculatorState'
@@ -34,7 +34,7 @@ const spec = {
       label: 'Preload fraction of proof load',
       quantity: 'number',
       default: { text: '0.75', unit: '' },
-      hint: 'Common choices are 0.75 for joints that will be taken apart and 0.90 for permanent ones.',
+      hint: `${preloadFractions.map(({ value, use }) => `${value} for ${use}`).join(', ')}.`,
     },
     K: { label: 'Nut factor, K', quantity: 'number', default: { text: '0.2', unit: '' } },
     dK: { label: 'Nut factor variation, ±', quantity: 'number', default: { text: '0.05', unit: '' } },

@@ -110,6 +110,7 @@ export function solveBearing(inputs) {
     references: ['IS 3824:2002, identical to ISO 281:1990 (basic rating life and equivalent load)', data.source.title],
   }
 
+  if (adjusted && !data.verified) result.warnings.push('The reliability factors have not been checked against their source yet.')
   if (P > 0.5 * C) {
     result.warnings.push('The equivalent load is more than half of C. ISO 281 says to ask the manufacturer whether the life formula still applies.')
   }

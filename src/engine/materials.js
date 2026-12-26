@@ -41,6 +41,12 @@ export const materials = data.materials.map((entry) => {
   return material
 })
 
+// One warning for each different material whose values are still to be checked. Null stands for typed-in values.
+export function unverifiedWarnings(...used) {
+  const names = used.filter((material) => material && !material.verified).map(({ name }) => name)
+  return [...new Set(names)].map((name) => `The properties listed for ${name} have not been checked against their sources yet.`)
+}
+
 // True while every value in `inputs` ({ E, Sy, alpha }, or some of them) is still this material's own,
 // allowing for rounding in the fields
 export function matchesMaterial(material, inputs) {

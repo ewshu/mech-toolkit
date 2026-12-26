@@ -28,6 +28,9 @@ export const boltClasses = data.classes.map((entry) => ({
   source: cite(entry),
 }))
 
+// [{ value, use }]
+export const preloadFractions = data.preloadFractions
+
 // [{ K, condition, source }]
 export const nutFactors = data.nutFactors.map(({ K, condition, ...from }) => ({ K, condition, source: cite(from) }))
 
@@ -152,12 +155,16 @@ export function solveBolt(inputs) {
         ? `${data.sources.iso898.title}, clause 8.2 (stress area, with the ISO thread depths filled in)`
         : `${data.sources.unbrako.title}, p. 85 (tensile stress areas per H-28, which this formula reproduces)`,
       `${data.sources.rp1228.title}, p. 17 (torque) and p. 13 (joint load)`,
+      ...(preloadFractions.some(({ value }) => value === fraction)
+        ? data.preloadSources.map((entry) => `${cite(entry)} (preload fraction)`)
+        : []),
     ],
   }
 
   if (highPreload > proofLoad * (1 + 1e-9)) {
     result.warnings.push('At the low end of the nut factor range, this torque takes the bolt past its proof load.')
   }
+  if (!data.verified) result.warnings.push('The bolt data has not been checked against its sources yet.')
 
   if (inputs.load === 'external') {
     const boltLoad = preload + C * P

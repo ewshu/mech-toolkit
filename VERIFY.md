@@ -7,7 +7,7 @@ I opened and read every source below on 2026-12-25, with these exceptions, which
 - MakeItFrom and Online Metals refused automated access. You checked both pages.
 - EN 10083-3, ISO 1:2022, ISO 14405-1, and the facts about the 2010 edition of ISO 286-2.
 - The list of items in ISO 286-2:1988/Cor 1:2006.
-- Every spring value, from Shigley's Mechanical Engineering Design, 11th ed. I have not opened the book.
+- Every spring value and the preload fractions, from Shigley's Mechanical Engineering Design, 11th ed., and Machinery's Handbook, 31st ed. I have not opened either book.
 
 ## Check these first
 
@@ -19,7 +19,7 @@ I opened and read every source below on 2026-12-25, with these exceptions, which
 - **304 yield, 205 MPa.** This is AZoM's listing of the ASTM A240 minimum. I did not have A240 itself.
 - **C360 yield, 25 ksi.** From the 1985 edition of ASTM B16, the only one I could open. Check it against the current edition.
 - **Delrin ν, 0.35.** Published for Delrin 500, not for 500P. G is calculated from it.
-- **Bolt proof strengths.** From the 1999 edition of ISO 898-1. Check them against the current edition.
+- **Bolt proof strengths.** From the 1999 edition of ISO 898-1. The current edition is ISO 898-1:2013. I have not seen it, but AmesWeb's chart cites it and lists the same proof stresses (580, 600, 830, and 970 MPa).
 - **SAE J429 proof strengths.** From Portland Bolt's summary, not the standard.
 - **ISO 286 edition.** The tables are from ISO 286-2:1988. The current edition is ISO 286-2:2010, which replaced it, incorporated Cor 1:2006, and has its own Cor 1:2013. These values have not been checked against the 2010 tables.
 - **ISO 286 consistency check.** Every printed limit the calculator covers (1,051 classes and size ranges) is in `tests/data/iso286Printed.js`. A test checks that upper minus lower equals IT, and that each letter has the same fundamental deviation in every grade. There is one mismatch: f9 over 250 to 315 mm, printed as −185 where −56 less IT9 (130) is −186. k changes at grade 8, as the standard intends. js has no mismatches, because this edition prints exact halves such as ±10.5; rounding them down is an option it leaves to national standards. A misprint that shifted both limits in every grade alike would not show up in this check.
@@ -28,7 +28,7 @@ I opened and read every source below on 2026-12-25, with these exceptions, which
 - **α for 6061, 7075, and Ti-6Al-4V.** Read from graphs, so good to about ± 0.1 × 10⁻⁶/°F.
 - **Spring formulas.** The rate, shear stress, and Bergsträsser factor are the ones in BUILD_SPEC.md section 5.5. I found no open source that states them to check against.
 - **Spring tensile strength.** The calculator uses A = 2211 MPa·mm^m in both unit systems. The 201 kpsi·in^m figure gives a strength about 0.2% higher, from rounding.
-- **Preload fractions of 0.75 and 0.90.** The bolt page mentions these as common choices. They come from BUILD_SPEC.md, and I have no source for them.
+- **Preload fractions of 0.75 and 0.90.** Both sources came from you. I have not opened either book, so the page or section is yours to confirm.
 
 ## Materials
 
@@ -126,10 +126,10 @@ I opened and read every source below on 2026-12-25, with these exceptions, which
 
 ### Proof strengths
 
-- [ ] Class 8.8, 1.6 to 16 mm: 580 MPa. [IS 1367-3:2002, identical to ISO 898-1:1999](https://law.resource.org/pub/in/bis/S01/is.1367.3.2002.pdf), Table 3, stress under proof load
-- [ ] Class 8.8, over 16 to 39 mm: 600 MPa. [IS 1367-3:2002, identical to ISO 898-1:1999](https://law.resource.org/pub/in/bis/S01/is.1367.3.2002.pdf), Table 3, stress under proof load
-- [ ] Class 10.9, 1.6 to 39 mm: 830 MPa. [IS 1367-3:2002, identical to ISO 898-1:1999](https://law.resource.org/pub/in/bis/S01/is.1367.3.2002.pdf), Table 3, stress under proof load
-- [ ] Class 12.9, 1.6 to 39 mm: 970 MPa. [IS 1367-3:2002, identical to ISO 898-1:1999](https://law.resource.org/pub/in/bis/S01/is.1367.3.2002.pdf), Table 3, stress under proof load
+- [ ] Class 8.8, 1.6 to 16 mm: 580 MPa. [IS 1367-3:2002, identical to ISO 898-1:1999](https://law.resource.org/pub/in/bis/S01/is.1367.3.2002.pdf), Table 3, stress under proof load. Cross-check: [AmesWeb, Metric Bolt Grades Chart](https://amesweb.info/Screws/metric-bolt-grades.aspx), which cites ISO 898-1:2013 and lists the same proof stress
+- [ ] Class 8.8, over 16 to 39 mm: 600 MPa. [IS 1367-3:2002, identical to ISO 898-1:1999](https://law.resource.org/pub/in/bis/S01/is.1367.3.2002.pdf), Table 3, stress under proof load. Cross-check: [AmesWeb, Metric Bolt Grades Chart](https://amesweb.info/Screws/metric-bolt-grades.aspx), which cites ISO 898-1:2013 and lists the same proof stress
+- [ ] Class 10.9, 1.6 to 39 mm: 830 MPa. [IS 1367-3:2002, identical to ISO 898-1:1999](https://law.resource.org/pub/in/bis/S01/is.1367.3.2002.pdf), Table 3, stress under proof load. Cross-check: [AmesWeb, Metric Bolt Grades Chart](https://amesweb.info/Screws/metric-bolt-grades.aspx), which cites ISO 898-1:2013 and lists the same proof stress
+- [ ] Class 12.9, 1.6 to 39 mm: 970 MPa. [IS 1367-3:2002, identical to ISO 898-1:1999](https://law.resource.org/pub/in/bis/S01/is.1367.3.2002.pdf), Table 3, stress under proof load. Cross-check: [AmesWeb, Metric Bolt Grades Chart](https://amesweb.info/Screws/metric-bolt-grades.aspx), which cites ISO 898-1:2013 and lists the same proof stress
 - [ ] SAE grade 5, 0.25 to 1 in: 85 ksi. [Portland Bolt, SAE J429](https://www.portlandbolt.com/technical/specifications/sae-j429/), mechanical requirements table, proof load
 - [ ] SAE grade 5, over 1 to 1.5 in: 74 ksi. [Portland Bolt, SAE J429](https://www.portlandbolt.com/technical/specifications/sae-j429/), mechanical requirements table, proof load
 - [ ] SAE grade 8, 0.25 to 1.5 in: 120 ksi. [Portland Bolt, SAE J429](https://www.portlandbolt.com/technical/specifications/sae-j429/), mechanical requirements table, proof load
@@ -160,6 +160,11 @@ I opened and read every source below on 2026-12-25, with these exceptions, which
 - [ ] M33: 3.5 mm. [IS 4218-4:2001, identical to ISO 262:1998](https://law.resource.org/pub/in/bis/S01/is.4218.4.2001.pdf), Table 1, coarse pitch
 - [ ] M36: 4 mm. [IS 4218-4:2001, identical to ISO 262:1998](https://law.resource.org/pub/in/bis/S01/is.4218.4.2001.pdf), Table 1, coarse pitch
 - [ ] M39: 4 mm. [IS 4218-4:2001, identical to ISO 262:1998](https://law.resource.org/pub/in/bis/S01/is.4218.4.2001.pdf), Table 1, coarse pitch
+
+### Preload fractions
+
+- [ ] Fi = 0.75·At·Sp for reusable connections. Machinery's Handbook, 31st ed., bolt preload section; and Shigley's Mechanical Engineering Design, 11th ed., ch. 8. From you.
+- [ ] Fi = 0.9·At·Sp for permanent connections. Machinery's Handbook, 31st ed., bolt preload section; and Shigley's Mechanical Engineering Design, 11th ed., ch. 8. From you.
 
 ### Nut factors
 

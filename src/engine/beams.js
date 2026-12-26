@@ -1,5 +1,6 @@
 // Straight beams with one span: deflection, bending moment, and bending stress.
 // All inputs and outputs are in SI. Deflection is positive downward.
+import { unverifiedWarnings } from './materials.js'
 import { checkAtLeast, checkAtMost, createResult, item, primary, textItem } from './result.js'
 
 const { PI } = Math
@@ -215,9 +216,7 @@ export function solveBeam(inputs) {
     result.warnings.push('The deflection is more than a tenth of the span, so small-deflection theory is not accurate here.')
   }
   if (material) {
-    if (!material.verified) {
-      result.warnings.push(`The properties listed for ${material.name} have not been checked against their sources yet.`)
-    }
+    result.warnings.push(...unverifiedWarnings(material))
     result.references.push(`Modulus of elasticity: ${material.sources.E}`)
     if (Sy !== undefined && material.sources.yield) {
       result.references.push(`Yield strength (${material.yieldBasis}, ${material.yieldAppliesTo}): ${material.sources.yield}`)

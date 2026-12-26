@@ -4,7 +4,10 @@
     "iso262": { "title": "IS 4218-4:2001, identical to ISO 262:1998", "url": "https://law.resource.org/pub/in/bis/S01/is.4218.4.2001.pdf" },
     "j429": { "title": "Portland Bolt, SAE J429", "url": "https://www.portlandbolt.com/technical/specifications/sae-j429/" },
     "unbrako": { "title": "Unbrako Engineering Guide", "url": "https://unbrako.com/images/downloads/engguide.pdf" },
-    "rp1228": { "title": "NASA RP-1228, Fastener Design Manual (1990)", "url": "https://ntrs.nasa.gov/citations/19900009424" }
+    "rp1228": { "title": "NASA RP-1228, Fastener Design Manual (1990)", "url": "https://ntrs.nasa.gov/citations/19900009424" },
+    "machinerys": { "title": "Machinery's Handbook, 31st ed." },
+    "shigley": { "title": "Shigley's Mechanical Engineering Design, 11th ed." },
+    "ames898": { "title": "AmesWeb, Metric Bolt Grades Chart", "url": "https://amesweb.info/Screws/metric-bolt-grades.aspx" }
   },
   "verified": false,
   "classes": [
@@ -19,7 +22,8 @@
         { "upTo": 39, "value": 600 }
       ],
       "source": "iso898",
-      "where": "Table 3, stress under proof load"
+      "where": "Table 3, stress under proof load",
+      "check": { "source": "ames898", "note": "which cites ISO 898-1:2013 and lists the same proof stress" }
     },
     {
       "id": "10.9",
@@ -31,7 +35,8 @@
         { "upTo": 39, "value": 830 }
       ],
       "source": "iso898",
-      "where": "Table 3, stress under proof load"
+      "where": "Table 3, stress under proof load",
+      "check": { "source": "ames898", "note": "which cites ISO 898-1:2013 and lists the same proof stress" }
     },
     {
       "id": "12.9",
@@ -43,7 +48,8 @@
         { "upTo": 39, "value": 970 }
       ],
       "source": "iso898",
-      "where": "Table 3, stress under proof load"
+      "where": "Table 3, stress under proof load",
+      "check": { "source": "ames898", "note": "which cites ISO 898-1:2013 and lists the same proof stress" }
     },
     {
       "id": "sae5",
@@ -101,6 +107,14 @@
       { "d": 39, "p": 4 }
     ]
   },
+  "preloadFractions": [
+    { "value": 0.75, "use": "reusable connections" },
+    { "value": 0.9, "use": "permanent connections" }
+  ],
+  "preloadSources": [
+    { "source": "machinerys", "where": "bolt preload section" },
+    { "source": "shigley", "where": "ch. 8" }
+  ],
   "nutFactors": [
     { "K": 0.2, "condition": "As-received steel bolts in steel holes", "source": "unbrako", "where": "p. 62" },
     { "K": 0.15, "condition": "Cadmium-plated steel bolts", "source": "unbrako", "where": "p. 62" },

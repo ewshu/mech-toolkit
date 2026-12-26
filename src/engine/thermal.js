@@ -1,5 +1,6 @@
 // Thermal expansion of uniform parts. All inputs and outputs are in SI.
 // A positive temperature change is heating; a negative stress is compression.
+import { unverifiedWarnings } from './materials.js'
 import { checkAtMost, createResult, item, primary, textItem } from './result.js'
 
 export const thermalModes = {
@@ -110,9 +111,11 @@ export function solveThermal(inputs) {
   const errors = Object.values(validateThermal(inputs))
   if (errors.length) throw new Error(errors.join('. '))
   const { name } = thermalModes[inputs.mode]
+  const { warnings = [], ...result } = solvers[inputs.mode](inputs)
   return createResult({
     title: `Thermal expansion: ${name.toLowerCase()}`,
     references: [expansionReference],
-    ...solvers[inputs.mode](inputs),
+    ...result,
+    warnings: [...warnings, ...unverifiedWarnings(inputs.material, inputs.mode === 'mismatch' ? inputs.material2 : null)],
   })
 }

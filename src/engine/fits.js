@@ -1,6 +1,7 @@
 // ISO 286 limits and fits, and what happens to a fit away from 20 °C.
 // Inputs and outputs are in SI. The tables are in micrometres, so the arithmetic is too, which keeps it exact.
 import data from './data/iso286.json'
+import { unverifiedWarnings } from './materials.js'
 import { createResult, item, primary, textItem } from './result.js'
 
 export const largestSize = 0.5 // m
@@ -128,6 +129,8 @@ export function solveFit(inputs) {
     const article = states[1].type === 'Interference' ? 'an' : 'a'
     warnings.push(`At the operating temperature this becomes ${article} ${states[1].type.toLowerCase()} fit.`)
   }
+  if (!data.verified) warnings.push('The ISO 286 table values have not been checked against their source yet.')
+  if (heated) warnings.push(...unverifiedWarnings(inputs.holeMaterial, inputs.shaftMaterial))
 
   return createResult({
     title: `Limits and fits: ${holeClass}/${shaftClass}`,
